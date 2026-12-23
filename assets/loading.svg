@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="324" viewBox="0 0 1040 324" role="img" aria-labelledby="title desc">
+  <title id="title">Time to 65,485 DirectStorage completions on iPad Pro M5</title>
+  <desc id="desc">Build 136 took 667.1 seconds. Build 139 took 508.6 seconds. The difference is 158.5 seconds, or 23.8 percent less time.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="0.45"><stop stop-color="#10182d"/><stop offset="1" stop-color="#201731"/></linearGradient>
+    <linearGradient id="pink"><stop stop-color="#ad86f4"/><stop offset="1" stop-color="#ff92bb"/></linearGradient>
+    <linearGradient id="cyan"><stop stop-color="#409ac7"/><stop offset="1" stop-color="#63eed8"/></linearGradient>
+  </defs>
+  <rect width="1040" height="324" rx="18" fill="url(#bg)"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="42" y="45" fill="#b0bfd6" font-size="16" font-weight="bold" letter-spacing="2.5">LEONIDANEXT   /   IPAD PRO M5</text>
+    <text x="40" y="89" fill="#faf8ff" font-size="32" font-weight="bold">65,485 DirectStorage requests</text>
+    <text x="997" y="79" text-anchor="end" fill="#63eed8" font-size="49" font-weight="bold">−23.8%</text>
+    <path d="M42 113H998" stroke="#48455e"/>
+    <g stroke="#44455e" stroke-width="1" stroke-dasharray="4 5"><path d="M266 138V265M386 138V265M506 138V265M626 138V265M746 138V265M866 138V265"/></g>
+    <path stroke="#8898b5" d="M146 138V265"/>
+    <rect x="146" y="154" width="800.52" height="37" rx="4" fill="url(#pink)"/>
+    <rect x="146" y="216" width="610.32" height="37" rx="4" fill="url(#cyan)"/>
+    <g fill="#faf8ff" font-size="24" font-weight="bold"><text x="42" y="181">136</text><text x="42" y="243">139</text></g>
+    <g fill="#14192d" text-anchor="end" font-size="22" font-weight="bold"><text x="930" y="180">667.1 s</text><text x="740" y="242">508.6 s</text></g>
+    <path d="M769 228V241M769 234.5H782M934 228V241M934 234.5H921" stroke="#80c0c3" stroke-width="1.6"/>
+    <text x="852" y="242" text-anchor="middle" font-size="21" font-weight="bold" fill="#82eadb">−158.5 s</text>
+    <g font-size="17" text-anchor="middle" fill="#bdc6db">
+      <text x="146" y="294">0</text><text x="266" y="294">100</text><text x="386" y="294">200</text><text x="506" y="294">300</text><text x="626" y="294">400</text><text x="746" y="294">500</text><text x="866" y="294">600</text><text x="986" y="294">700 s</text>
+    </g>
+  </g>
+</svg>

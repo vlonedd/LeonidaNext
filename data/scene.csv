@@ -1,0 +1,16 @@
+build,device,window,metric,value,unit,scope
+136,iPad Pro M5,13979,present_interval,16.605,s,Time between Present calls
+136,iPad Pro M5,13979,deferred_lists,14.671,s,Work and waiting combined
+136,iPad Pro M5,13979,direct_skips,288,calls,Pipeline unavailable - cause unresolved
+136,iPad Pro M5,13982,frame_pause,107.55,s,Observed pause
+136,iPad Pro M5,13982,pipeline_wait_coverage,96.30,s,At least one thread waiting
+136,iPad Pro M5,run,peak_sampled_footprint,12257.72,MiB,Sample maximum before termination
+136,iPad Pro M5,run,completed_directstorage_requests,104753,requests,Last confirmed total
+139,iPad Pro M5,13777,direct_mesh_failures,933,calls,Direct draws only
+139,iPad Pro M5,13777,indirect_mesh_requests,3206,requests,Outcomes not established
+139,iPad Pro M5,13778-13780,frame_rate,0.090,fps,Partial scene - no new pipeline builds recorded
+139,iPad Pro M5,13778-13780,deferred_lists_share,74.5,percent,Processing and waiting combined
+139,iPad Pro M5,13785,frame_duration,109.88,s,Includes stalls
+139,iPad Pro M5,13785,pipeline_wait_samples,210,samples,214 observations in total
+139,iPad Pro M5,DS-91645,footprint,11051.3,MiB,One sample
+139,iPad Pro M5,run,completed_directstorage_requests,107063,requests,Confirmed lower bound
