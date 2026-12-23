@@ -2,7 +2,7 @@
 
 **GTA VI on iPad Pro M5** · Local execution on iPadOS · Experimental
 
-[Русская версия](README.ru.md)  ·  [Frame gallery](docs/GALLERY.md)  ·  [Build history](docs/BUILDS.md)  ·  [Measurements](docs/MEASUREMENTS.md)
+[Project website](https://vlonedd.github.io/LeonidaNext/) · [Русская версия](README.ru.md)  ·  [Frame gallery](docs/GALLERY.md)  ·  [Build history](docs/BUILDS.md)  ·  [Measurements](docs/MEASUREMENTS.md)
 
 On **23 December 2026**, a physical iPad Pro M5 reached the opening cutscene of *Grand Theft Auto VI*. Two lines of dialogue appeared. The camera moved and the lighting changed. The iPad ran the game and rendered the frames locally, without a video stream from a PC, console or cloud service.
 
