@@ -1,4 +1,4 @@
-# LeonidaNext
+# LeonidaNext — GTA 6 на iPad Pro M5
 
 **GTA VI на iPad Pro M5** · Локальный запуск на iPadOS · Экспериментальный проект
 
