@@ -164,3 +164,21 @@ Two overlapping DirectStorage operations spent almost all their time in decompre
 All 118,193 inspected audio blocks matched immediately after copying into the ring buffer. The input already contained 24,837 repeated non-silent blocks. Audio quality remains unverified.
 
 Все 118 193 проверенных звуковых блока совпали сразу после копирования в кольцевой буфер. На входе уже было 24 837 повторов ненулевых блоков. Качество воспроизведения ещё предстоит проверить.
+
+## 163 · Short display test / Проверка показа
+
+The short test lacked confirmation of a displayed image. There was no game run. Build 164 retained the same executables and repeated the display check under its own build number.
+
+В короткой пробе не удалось подтвердить вывод изображения на экран. Игрового запуска не было. В 164 сохранили тот же набор исполняемых файлов и провели отдельную проверку показа.
+
+## 164 · Loading checkpoint / Контрольная точка загрузки
+
+Build 164 passed 65,485 completed storage requests in 366.81 seconds. The guest later stopped at a breakpoint. The process had reached 12,091.47 MiB on its memory ledger. The available evidence does not identify the condition that triggered the breakpoint.
+
+Сборка 164 прошла отметку в 65 485 завершённых запросов за 366,81 с. Позже сработала точка останова в гостевой программе. К тому времени системный счётчик пика памяти процесса достиг 12 091,47 МиБ. По доступным данным нельзя определить, какое условие вызвало остановку.
+
+## 165 · Street lighting / Освещение улицы
+
+For the first 23 frames with at least 120 draws each, skipped compute dispatches fell from 479 in 164 to zero in 165. The car body disappeared later. With both ray tracing helpers enabled, the driver recorded nonempty acceleration structures. All 49 reports together covered 72,808 draws with no recorded skips. Camera positions and run lengths differ. The last task ledger sample in 165 was 12,254.05 MiB. The system termination report recorded 12,288 MiB. These readings were taken at different times.
+
+В первых 23 кадрах со 120 и более отрисовками число пропущенных вызовов compute упало с 479 в сборке 164 до нуля в 165. Позднее из кадра пропал кузов машины. При включении двух вспомогательных шейдеров трассировки драйвер зарегистрировал непустые структуры ускорения. Во всех 49 отчётах насчитали 72 808 отрисовок без пропусков. Ракурсы и длительность запусков различались. В 165 последний замер пика памяти задачи показал 12 254,05 МиБ. В момент завершения система зафиксировала 12 288 МиБ. Замеры сделаны в разное время.

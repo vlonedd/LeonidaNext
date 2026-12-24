@@ -188,3 +188,72 @@ build,device,window,metric,value,unit,scope
 162,iPad Pro M5,audio_observations,checked_blocks,118193,blocks,Compared immediately after copy
 162,iPad Pro M5,audio_observations,copy_mismatches,0,blocks,All observed streams
 162,iPad Pro M5,audio_observations,repeated_input,24837,blocks,Repeated nonquiet input before ring write
+164,iPad Pro M5,DS-65623,elapsed,366.81,s,First observation at or above 65485 completions
+164,iPad Pro M5,DS-65623,phys_footprint,8383.23,MiB,Nearby budget sample
+164,iPad Pro M5,observed_run,last_storage_count,156291,requests,Last completed request count in observer
+164,iPad Pro M5,observed_run,peak_sampled_footprint,12047.20,MiB,Frequent budget samples
+164,iPad Pro M5,observed_run,peak_ledger_footprint,12091.47,MiB,Task high-water mark
+164,iPad Pro M5,observed_run,jit_generation_changes,214,changes,After initial grant
+164,iPad Pro M5,observed_run,frame_records,107,rows,Selected log rows
+164,iPad Pro M5,observed_run,draws,140915,calls,Recorded draws across these rows
+164,iPad Pro M5,observed_run,compute_skips,2700,calls,Indirect compute
+164,iPad Pro M5,observed_run,mesh_skips,0,calls,Indirect mesh
+164,iPad Pro M5,observed_run,direct_failures,0,calls,Direct failures counted separately
+165,iPad Pro M5,DS-65495,elapsed,418.58,s,First observation at or above 65485 completions
+165,iPad Pro M5,DS-65495,phys_footprint,8956.72,MiB,Nearby budget sample
+165,iPad Pro M5,observed_run,last_storage_count,109645,requests,Last completed request count in observer
+165,iPad Pro M5,observed_run,peak_sampled_footprint,12221.67,MiB,Frequent budget samples
+165,iPad Pro M5,observed_run,peak_ledger_footprint,12254.05,MiB,Task high-water mark
+165,iPad Pro M5,observed_run,jit_generation_changes,164,changes,After initial grant
+165,iPad Pro M5,observed_run,frame_records,49,rows,Selected log rows
+165,iPad Pro M5,observed_run,draws,72808,calls,Recorded draws across these rows
+165,iPad Pro M5,observed_run,compute_skips,0,calls,Indirect compute
+165,iPad Pro M5,observed_run,mesh_skips,0,calls,Indirect mesh
+165,iPad Pro M5,observed_run,direct_failures,0,calls,Direct failures counted separately
+164,iPad Pro M5,12178-12179,interval_time,7358968,us,Guest time across the intervals
+164,iPad Pro M5,12178-12179,command_prefix,6033847,us,Includes inline work and waiting
+164,iPad Pro M5,12178-12179,gpu_span_sum,113344819,ns,Recorded GPU spans may overlap
+164,iPad Pro M5,12178-12179,visible_rate_low,0.132563,Hz,Lower bound from capture interval
+164,iPad Pro M5,12178-12179,visible_rate_high,0.184683,Hz,Upper bound from capture interval
+164,iPad Pro M5,12182-12183,interval_time,7560874,us,Guest time across the intervals
+164,iPad Pro M5,12182-12183,command_prefix,5931965,us,Includes inline work and waiting
+164,iPad Pro M5,12182-12183,gpu_span_sum,127135826,ns,Recorded GPU spans may overlap
+164,iPad Pro M5,12182-12183,visible_rate_low,0.125665,Hz,Lower bound from capture interval
+164,iPad Pro M5,12182-12183,visible_rate_high,0.167763,Hz,Upper bound from capture interval
+164,iPad Pro M5,12189-12190,interval_time,5294677,us,Guest time across the intervals
+164,iPad Pro M5,12189-12190,command_prefix,4582182,us,Includes inline work and waiting
+164,iPad Pro M5,12189-12190,gpu_span_sum,145482486,ns,Recorded GPU spans may overlap
+164,iPad Pro M5,12189-12190,visible_rate_low,0.16947,Hz,Lower bound from capture interval
+164,iPad Pro M5,12189-12190,visible_rate_high,0.222938,Hz,Upper bound from capture interval
+164,iPad Pro M5,12194-12195,interval_time,2893483,us,Guest time across the intervals
+164,iPad Pro M5,12194-12195,command_prefix,2653285,us,Includes inline work and waiting
+164,iPad Pro M5,12194-12195,gpu_span_sum,63777657,ns,Recorded GPU spans may overlap
+164,iPad Pro M5,12194-12195,visible_rate_low,0.3007,Hz,Lower bound from capture interval
+164,iPad Pro M5,12194-12195,visible_rate_high,0.390019,Hz,Upper bound from capture interval
+164,iPad Pro M5,12249-12253,interval_time,14675502,us,Guest time across the intervals
+164,iPad Pro M5,12249-12253,command_prefix,12617792,us,Includes inline work and waiting
+164,iPad Pro M5,12249-12253,gpu_span_sum,322644682,ns,Recorded GPU spans may overlap
+164,iPad Pro M5,12249-12253,visible_rate_low,0.277025,Hz,Lower bound from capture interval
+164,iPad Pro M5,12249-12253,visible_rate_high,0.300987,Hz,Upper bound from capture interval
+165,iPad Pro M5,13266-13267,interval_time,9012947,us,Guest time across the intervals
+165,iPad Pro M5,13266-13267,command_prefix,7864756,us,Includes inline work and waiting
+165,iPad Pro M5,13266-13267,gpu_span_sum,198656695,ns,Recorded GPU spans may overlap
+165,iPad Pro M5,13266-13267,visible_rate_low,0.088242,Hz,Lower bound from capture interval
+165,iPad Pro M5,13266-13267,visible_rate_high,0.117093,Hz,Upper bound from capture interval
+165,iPad Pro M5,13272-13274,interval_time,15686078,us,Guest time across the intervals
+165,iPad Pro M5,13272-13274,command_prefix,11962063,us,Includes inline work and waiting
+165,iPad Pro M5,13272-13274,gpu_span_sum,519612727,ns,Recorded GPU spans may overlap
+165,iPad Pro M5,13272-13274,visible_rate_low,0.162447,Hz,Lower bound from capture interval
+165,iPad Pro M5,13272-13274,visible_rate_high,0.183369,Hz,Upper bound from capture interval
+164,iPad Pro M5,DS-100697,elapsed,849.52,s,First sample at or above 100000 completions
+164,iPad Pro M5,DS-100697,phys_footprint,10902.58,MiB,Nearby budget sample
+164,iPad Pro M5,first_23_heavy,compute_skips,479,calls,All indirect compute skips in first 23 heavy reports
+164,iPad Pro M5,first_23_heavy,draws,73295,calls,First 23 reports with at least 120 draws each
+164,iPad Pro M5,task_observer,peak_sampled_footprint,12022.05,MiB,Lower frequency task samples
+165,iPad Pro M5,DS-100350,elapsed,1006.79,s,First sample at or above 100000 completions
+165,iPad Pro M5,DS-100350,phys_footprint,11846.72,MiB,Nearby budget sample
+165,iPad Pro M5,first_23_heavy,compute_skips,0,calls,All indirect compute skips in first 23 heavy reports
+165,iPad Pro M5,first_23_heavy,draws,72531,calls,First 23 reports with at least 120 draws each
+165,iPad Pro M5,task_observer,peak_sampled_footprint,12150.59,MiB,Lower frequency task samples
+165,iPad Pro M5,system_termination,accounted_pages,786432,pages,16 KiB pages in the system memory report
+165,iPad Pro M5,system_termination,accounted_memory,12288,MiB,Process limit termination

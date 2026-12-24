@@ -273,3 +273,54 @@ The later sequence from 12885 to 12898 failed the visual change threshold. All 1
 The two completed operations lasted 180.65 s and 173.38 s. Their combined span was 181.01 s after accounting for overlap. They spent 2.28 ms reading data in total. Both wrote decompressed data directly to the destination. The same pairs of input and output sizes used a temporary buffer in build 161. Matching lengths alone cannot establish identical contents or a speedup.
 
 Две операции заняли 180,65 и 173,38 с. С учётом перекрытия прошло 181,01 с. Суммарно на чтение ушло 2,28 мс. Обе операции распаковывали данные сразу в память назначения. В 161 для тех же пар размеров входа и выхода использовался временный буфер. Совпадение размеров не доказывает идентичность данных или ускорение.
+
+### 164–165 · iPad Pro M5
+
+The checkpoint is the first sample at or above 65,485 completed DirectStorage requests. The peak covers the sampled run. We compared the first 23 recorded frames with at least 120 draws each. They contained 73,295 draws in 164 and 72,531 in 165.
+
+Отметка соответствует первому замеру после 65 485 завершённых запросов DirectStorage. Пик взят за весь период наблюдения. Для сравнения взяли первые 23 кадра со 120 и более отрисовками в каждом. В 164 таких отрисовок было 73 295, в 165 — 72 531.
+
+| Build | First count | Time, s | Footprint, MiB | Last count | Peak budget sample, MiB | Ledger peak, MiB | FEX changes |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 164 | 65,623 | 366.81 | 8,383.23 | 156,291 | 12,047.20 | 12,091.47 | 214 |
+| 165 | 65,495 | 418.58 | 8,956.72 | 109,645 | 12,221.67 | 12,254.05 | 164 |
+
+| Build | All logged rows | Draws | Indirect compute skips | Mesh skips | Direct failures | Compute skips in 23 frames |
+|---|---:|---:|---:|---:|---:|---:|
+| 164 | 107 | 140,915 | 2,700 | 0 | 0 | 479 |
+| 165 | 49 | 72,808 | 0 | 0 | 0 | 0 |
+
+The last task ledger sample in 165 was 12,254.05 MiB. The system termination report recorded 12,288 MiB. These readings were taken at different times.
+
+В 165 последний замер пика памяти задачи показал 12 254,05 МиБ. В момент завершения система зафиксировала 12 288 МиБ. Замеры сделаны в разное время.
+
+#### First sample after 100,000 completions / Первый замер после 100 000 запросов
+
+| Build | First count | Elapsed, s | Nearby footprint, MiB |
+|---|---:|---:|---:|
+| 139 | 100,725 | 1,167.10 | 11,574.44 |
+| 164 | 100,697 | 849.52 | 10,902.58 |
+| 165 | 100,350 | 1,006.79 | 11,846.72 |
+
+At this checkpoint 165 took 157.27 s longer than 164 and used 944.14 MiB more. Request counts identify a loading stage. They do not guarantee identical content.
+
+На этой отметке 165 понадобилось на 157,27 с больше, чем 164. Расход памяти вырос на 944,14 МиБ. Число запросов указывает на стадию загрузки. Состав данных мог отличаться.
+
+#### Visible changes / Видимые смены кадра
+
+In windows without recorded pipeline work, eight changes in 164 took 37.78 s and three in 165 took 24.70 s. These give 0.212 and 0.121 frames/s on the guest clock. Different shots and sample sizes prevent attributing the difference to lighting.
+
+На участках без зарегистрированной работы с конвейерами восемь смен кадра в 164 заняли 37,78 с, три в 165 — 24,70 с. По времени игры это 0,212 и 0,121 кадра/с. Разные ракурсы и объём выборки не позволяют приписать разницу освещению.
+
+| Build | Intervals | Guest time, s | Command list prefix, s | Inline work inside prefix, s | Submit preparation, s | GPU duration sum, s |
+|---|---:|---:|---:|---:|---:|---:|
+| 164 | 8 | 37.784 | 31.819 | 20.577 | 3.914 | 0.772 |
+| 165 | 3 | 24.699 | 19.827 | 16.409 | 3.899 | 0.718 |
+
+The CSV lists the individual intervals confirmed by screen captures. Two changes around a white frame and missing geometry are excluded from the 165 timing. GPU spans can overlap and cannot be added to CPU time.
+
+В CSV перечислены отдельные интервалы, проверенные по экрану. Из оценки 165 исключены два интервала с пересветом и исчезновением геометрии. Отрезки работы GPU могут перекрываться. Их нельзя складывать со временем CPU.
+
+Both runs filled all 16 mixer slots during an interruption. Subsequent requests failed. Audio recovery remains open.
+
+В обоих запусках во время приостановки звука заполнились все 16 слотов микшера. Следующие запросы получили отказ. Восстановление вывода звука ещё предстоит проверить.

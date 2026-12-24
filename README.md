@@ -2,9 +2,9 @@
 
 # LeonidaNext — GTA 6 on iPad Pro M5
 
-**Build 162　·　24 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
+**Build 165　·　24 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
 
-**Build 162 rendered the opening cutscene on iPad Pro M5. The car and city came into view, then the picture barely moved during a long loading stall.** The game ended with a guest exception. Lighting and missing objects are still visible problems. Player control in the world remains unconfirmed.
+**Build 165 lit the street and red car in the opening cutscene on iPad Pro M5.** A later frame washed out, then the driver appeared without the car body. iPadOS ended the run at the 12,288 MiB process limit. We have yet to reach playable control.
 
 **Device captures · Build 157** — Select a frame to open the full image.
 
@@ -18,12 +18,29 @@
 
 ## What changed
 
+- **165 · Street lighting returns.** For the first 23 frames with at least 120 draws each, skipped compute dispatches fell from 479 in 164 to zero in 165. The car body disappeared later.
+- **164 · A faster checkpoint.** Build 164 passed 65,485 completed storage requests in 366.81 seconds. The guest later stopped at a breakpoint.
+- **163 · Display check incomplete.** The short test lacked confirmation of a displayed image. There was no game run.
 - **162 · Two requests took 181 seconds together.** Two overlapping DirectStorage operations spent almost all their time in decompression, including output writes. The game later returned to the launcher while a third request was still active.
 - **161 · A faster loading checkpoint.** Build 161 reached the storage checkpoint in 392.83 s. A dark rectangle covered part of the city view. iPadOS later stopped the app at its memory limit.
 - **160 · Reached the loading checkpoint 37.11 s sooner.** The first sample past 65,485 DirectStorage completions came at 420.09 s, down from 457.20 s in 159. We captured a CPU profile during the cutscene on the M5.
 - **159 · Two characters and a new interior.** Both characters appear by the car. After the credits, the camera reveals a person behind a counter. Lighting still drops out.
 - **158 · Faster early loading.** The first 4,200 storage operations took about 6 seconds, down from 146. The car scene still took about 15 seconds per frame.
 - **157 · The street comes into view.** In build 154 the credits sat on black. Now the street, car and palms are visible, and the city lights shine through the credits.
+
+### Builds 164 and 165 on iPad Pro M5
+
+| Metric | 164 | 165 |
+| :--- | ---: | ---: |
+| Time at checkpoint, s | 366.81 | 418.58 |
+| Footprint at checkpoint, MiB | 8,383.23 | 8,956.72 |
+| Peak budget sample, MiB | 12,047.20 | 12,221.67 |
+| Compute skips in 23 frames | 479 | 0 |
+| How the run ended | 0x80000003 | Memory limit |
+
+The checkpoint is the first sample at or above 65,485 completed DirectStorage requests. The peak covers the sampled run. We compared the first 23 recorded frames with at least 120 draws each. They contained 73,295 draws in 164 and 72,531 in 165.
+
+Three visible changes in build 165 took **24.70 seconds**. The CPU spent 19.83 seconds getting command lists ready, including 16.41 seconds processing them on the calling thread. In windows without recorded pipeline work, eight changes in 164 took 37.78 s and three in 165 took 24.70 s. These give 0.212 and 0.121 frames/s on the guest clock. Different shots and sample sizes prevent attributing the difference to lighting.
 
 ### Builds 160–162 on iPad Pro M5
 
@@ -53,7 +70,7 @@ In one shot of the palms, two visible frame changes took **14.32 seconds**. Obta
 
 ² Short samples by the car in 157, 158 and 160, inside it in 159. The street in 159 measured 0.068 FPS. Camera angles differ, so a frame rate improvement remains unconfirmed.
 
-[Measurements for 157–162](docs/MEASUREMENTS.md#madeira)　 / 　[CSV through 162](data/madeira.csv)　 / 　[Interactive comparison](https://vlonedd.github.io/LeonidaNext/#performance)
+[Measurements for 157–165](docs/MEASUREMENTS.md#madeira)　 / 　[CSV through 165](data/madeira.csv)　 / 　[Interactive comparison](https://vlonedd.github.io/LeonidaNext/#performance)
 
 ### Where the 30.30 seconds went by the car
 
@@ -62,9 +79,21 @@ Across two frame intervals without new pipeline compilation, build 160 spent **2
 In a 15-second Time Profiler recording, about **45% of CPU samples** landed in a wait in `enter_jit` and **14%** in the FEX allocator lock. These percentages cover all threads. The next step is to identify which waits delayed the frame.
 
 <details>
-<summary><b>Technical notes · Builds 154–162</b></summary>
+<summary><b>Technical notes · Builds 154–165</b></summary>
+
+## 24 December 2026 · Builds 163–165
+
+**165.** With both ray tracing helpers enabled, the driver recorded nonempty acceleration structures. All 49 reports together covered 72,808 draws with no recorded skips. Camera positions and run lengths differ.
+
+**164.** The process had reached 12,091.47 MiB on its memory ledger. The available evidence does not identify the condition that triggered the breakpoint.
+
+**163.** Build 164 retained the same executables and repeated the display check under its own build number.
+
+The last task ledger sample in 165 was 12,254.05 MiB. The system termination report recorded 12,288 MiB. These readings were taken at different times. Both runs filled all 16 mixer slots during an interruption. Subsequent requests failed. Audio recovery remains open.
 
 ## 24 December 2026 · Builds 161 and 162
+
+**Build 162 rendered the opening cutscene on iPad Pro M5. The car and city came into view, then the picture barely moved during a long loading stall.** The game ended with a guest exception. Lighting and missing objects are still visible problems. Player control in the world remains unconfirmed.
 
 Build 161 reached the storage checkpoint in 392.83 s. A dark rectangle covered part of the city view. iPadOS later stopped the app at its memory limit. The monitor saw 190,882 completed storage requests. File-backed memory and GPU allocations can overlap in the process totals.
 
