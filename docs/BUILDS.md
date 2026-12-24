@@ -210,3 +210,9 @@ The iPad Pro M5 displayed the street, the car and its passengers. Four consecuti
 The opening scene on iPad Pro M5 showed the street, car and passengers. Five consecutive changes took 39.705 seconds. A later daylight shot still had a dark foreground. Across 40 complete reports the game recorded 98,928 draws with no reported skips. The first 23 heavy reports contained 73,747 draws. The process ledger peaked at 11,996.78 MiB and iPadOS ended the process at its memory limit.
 
 На iPad Pro M5 видны улица, автомобиль и пассажиры. Пять последовательных смен кадра заняли 39,705 с. В последующей дневной сцене остался тёмный передний план. В 40 полных отчётах игра зарегистрировала 98 928 отрисовок без пропусков. Из них 73 747 пришлись на первые 23 тяжёлых отчёта. Пик памяти процесса составил 11 996,78 МиБ. iPadOS завершила процесс по индивидуальному лимиту.
+
+## 170 · Night street / Ночная улица
+
+On iPad Pro M5, five visible changes in the opening scene took 31.890 seconds. This run grouped more descriptor accesses and used wider writes. No new pipeline work or draw skips were recorded in the sample. The characters and car were visible. A dark area remained in the next exterior shot. The OS confirmed the process memory limit after frame 16165.
+
+На iPad Pro M5 пять видимых смен кадра первой сцены заняли 31,890 с. В этой версии расширена группировка обращений к дескрипторам и применены широкие записи. На измеренном участке нет зарегистрированных компиляций и пропусков отрисовки. Видны персонажи и автомобиль. На следующем общем плане осталась тёмная область. После кадра 16165 система подтвердила завершение по лимиту памяти процесса.

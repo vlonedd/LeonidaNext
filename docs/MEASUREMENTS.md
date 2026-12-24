@@ -406,3 +406,22 @@ Times cover the whole sample except the mean. GPU work may overlap. Memory cover
 Frames 14129–14134 changed visibly without new guest pipeline work. Guest timing gives 0.12593 FPS. The GPU spans may overlap. Both samples have different camera angles and workloads. The process peak covers the full run. At steps 11–13 the preparation time was 3.054 seconds. At steps 21–23 it was 3.692 seconds. Both groups included pipeline activity and are excluded from the frame rate estimate as complete groups.
 
 Между кадрами 14129 и 14134 изображение менялось без новой работы гостевого компилятора. По времени гостя получилось 0,12593 FPS. Интервалы GPU могут перекрываться. В двух сериях различаются ракурсы и объём работы. Пик памяти измерен за весь запуск. На шагах 11–13 подготовка отправки заняла 3,054 с, на шагах 21–23 она заняла 3,692 с. В обеих тройках была активность конвейеров. Для оценки FPS взяты только последовательные интервалы без такой активности.
+
+## 170 · Five observed changes / Пять видимых смен
+
+| Metric / Показатель | 169 | 170 |
+| --- | ---: | ---: |
+| Frame range / Кадры | 14129–14134 | 16139–16144 |
+| Time / Время, s | 39.705 | 31.890 |
+| Capture bounds / По снимкам, FPS | 0.1228–0.1302 | 0.1496–0.1591 |
+| Command lists / Получение списков, s | 18.886 | 19.410 |
+| Caller work inside / Из них на вызывающем потоке, s | 13.201 | 11.719 |
+| Submission preparation / Подготовка отправки, s | 9.089 | 3.963 |
+| GPU span sum / Сумма интервалов GPU, s | 1.160 | 0.874 |
+| Draws / Отрисовки | 11,275 | 15,474 |
+| Recorded draw skips / Пропуски | 0 | 0 |
+| Run ledger peak / Пик за запуск, MiB | 11,996.78 | 11,999.95 |
+
+Camera angles and workloads differ. In 170 the time recorded after the submission lock and before preparation totalled 686 ms. Of 778 ms in early copy signals, 768 ms fell within the two Metal calls to commit the residency set and request residency. The timings are nested. GPU spans can overlap. Capture bounds describe observed image changes.
+
+Ракурсы и нагрузка различаются. В 170 между захватом блокировки и началом подготовки отправки зарегистрировано 686 мс. Из 778 мс в ранних сигналах очереди копирования 768 мс пришлись на два вызова Metal для обновления набора ресурсов и запроса резидентности. Замеры вложены друг в друга. Интервалы GPU могут перекрываться. Границы FPS получены по видимым сменам изображения.

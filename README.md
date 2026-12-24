@@ -2,17 +2,17 @@
 
 # LeonidaNext — GTA 6 on iPad Pro M5
 
-**Build 169 results　·　24 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
+**Build 170 results　·　24 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
 
-**Five visible changes in the opening cutscene took 39.70 seconds on iPad Pro M5, about 0.126 FPS.** The camera followed the car and its passengers. A later daylight shot still showed a dark surface in the foreground.
+**Five visible changes in the night scene took 31.89 seconds on iPad Pro M5, about 0.157 FPS.** The characters moved down a street and the camera later followed a car. A dark area obscured the bottom of the next exterior shot.
 
-| Cutscene · 169 | Submission preparation | End of run |
+| Cutscene · 170 | Submission preparation | End of run |
 | :--- | :--- | :--- |
-| **0.126 FPS** · 5 visible changes | **1.82 s** of 7.94 s per interval | **12 GiB** · iPadOS process limit |
+| **0.157 FPS** · 5 visible changes | **0.79 s** of 6.38 s per interval | **12 GiB** · iPadOS process limit |
 
-**Command lists accounted for 18.89 seconds of the sample.** The calling thread spent 13.20 seconds of that time processing lists itself. Preparing submission took another 9.09 seconds. The game reported 11,275 draws and no skips during the five intervals.
+**Obtaining command lists took 19.41 seconds.** The caller spent 11.72 seconds of that time processing lists itself. Preparing submissions took 3.96 seconds across the five intervals.
 
-Build 168 averaged 9.11 seconds per interval. The two runs showed different camera angles and draw counts. The measurements cannot isolate the effect of a single change.
+In build 169 the same number of visible changes took 39.70 seconds. Camera angles and workloads differed. Neither run approaches the sustained 5 FPS target.
 
 **Device captures · Build 157** — Select a frame to open the full image.
 
