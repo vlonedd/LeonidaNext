@@ -28,3 +28,18 @@ build,device,window,metric,value,unit,scope
 157,iPad Pro M5,first_comparable_frame,skips_without_ready_pipeline,0,calls,Game run - 615 in build 154 frame 16015
 157,iPad Pro M5,cutscene_3_intervals,estimated_cutscene_fps,0.071,FPS,Four captures matched to the log - no new pipeline compilation - zero Metal presentation timestamps
 157,iPad Pro M5,opening_credits,peak_phys_footprint,11219,MiB,Peak through opening credits only
+157,iPad Pro M5,loading,footprint_at_65585,8398.09,MiB,First sampled crossing of 65485 retired requests
+157,iPad Pro M5,first_comparable_frame,recorded_draws,10282,calls,Guest counter at frame 14768
+157,iPad Pro M5,first_comparable_frame,direct_failures,0,calls,Guest counter at frame 14768
+157,iPad Pro M5,cutscene_3_intervals,guest_total,42046512,us,Intervals ending at 14780 through 14782
+157,iPad Pro M5,cutscene_3_intervals,command_prefix,22726634,us,Wall time for the stage including waits
+157,iPad Pro M5,cutscene_3_intervals,submission_preparation,15510497,us,May overlap other threads
+157,iPad Pro M5,large_zlib_request,output,17825792,bytes,17 MiB in one DirectStorage request
+157,iPad Pro M5,large_zlib_request,source_read,1787500,ns,Source read within the request
+157,iPad Pro M5,large_zlib_request,inflate,191662839800,ns,Inside the destination write interval
+157,iPad Pro M5,final_observation,retired,149893,requests,Last DirectStorage sample
+157,iPad Pro M5,final_observation,peak_phys_footprint,12270.44,MiB,Highest recorded process ledger peak
+157,iPad Pro M5,final_observation,min_sampled_headroom,39.87,MiB,At a sampling instant before termination
+157,iPad Pro M5,final_observation,mesh_encoded,81380,calls,Last periodic driver summary
+157,iPad Pro M5,final_observation,mesh_skipped,0,calls,Two mesh checks only
+157,iPad Pro M5,final_observation,last_completed_present_buffer,14858,frame,Not a display timestamp

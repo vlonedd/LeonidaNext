@@ -56,6 +56,7 @@ In build 139 the sample at 91,645 completions was 11,051.3 MiB. Comparing this o
 | 139 | 8,872.88 MiB at 65,584 | No matched sample | Partial scenery |
 | 154 | 8,511.19 MiB at 65,586 | 201 failed out of 654 | Text over black, then Jetsam |
 | 155 | 8,404.47 MiB at first crossing | 680 ready out of 680 | Game watchdog before first confirmed 3D frame |
+| 157 | 8,398.09 MiB at 65,585 | All 680 requests from 155 became ready across multiple frames | Street, dialogue and credits, then Jetsam |
 
 **Matching requests.** We matched pipeline descriptions by content across builds. All 201 requests rejected in the 154 batch were ready in 155. These 201 are part of the 680. Madeira may compile a native pipeline later, so this count alone cannot show whether a dispatch ran or a pixel changed.
 
@@ -93,6 +94,18 @@ The game reached the first comparable frame after the stall in 155. All 201 prev
 **Скорость катсцены.** Сверили четыре снимка с журналом и подтвердили изменение изображения за пределами счётчика, субтитров и кнопок. На трёх последовательных интервалах без новых компиляций получилось около 14 секунд на кадр (0,071 FPS). Метки показа Metal были нулевыми, поэтому оценка опирается на снимки и журнал. В 139 было видно меньше геометрии. По этим коротким отрезкам нельзя судить об изменении скорости при одинаковой нагрузке. К вступительным титрам пик памяти достиг 11 219 МиБ.
 
 [Download madeira.csv / Скачать замеры](../data/madeira.csv)
+
+### 157 · Timing and memory at exit / Время кадра и память к завершению
+
+From frame 14,779 to 14,782, the guest reported three intervals of 14.185512, 14.581462 and 13.279538 s. The total was 42.046512 s. Four foreground captures showed changes in 2,908, 3,357 and 3,930 of 14,229 sampled points in the scene. We required a difference of at least eight levels in one color channel. The times between capture requests and responses put the sampled rate between 0.0708 and 0.0751 changes per second. There was no reliable display clock for this sequence.
+
+The command-list prefix stage accounted for 22.73 s across those intervals and submission preparation for 15.51 s. Work can overlap other threads. These measurements do not isolate GPU execution. DirectStorage request 144,874 separately spent 191.663 s in decompression for 17 MiB of output. Source reading took 1.79 ms. Frames continued during that request.
+
+The 11,219 MiB figure refers to the first credits checkpoint. The highest recorded process footprint later reached 12,270.44 MiB. The smallest sampled headroom was 39.87 MiB. The two extrema come from separate counters. Neither gives the exact amount in use at termination. The last periodic driver report recorded 81,380 encoded mesh commands and zero skips in its two mesh checks. It does not count all visible objects.
+
+От кадра 14 779 до 14 782 три интервала заняли 42,046512 с. На сетке из 14 229 точек вне интерфейса и субтитров последовательно изменились 2 908, 3 357 и 3 930 точек. Для зачёта требовалось изменение хотя бы одного канала на восемь уровней. На получение готовой части командных списков пришлось 22,73 с, на подготовку отправки — 15,51 с. Работа других потоков может перекрываться с этими интервалами.
+
+У запроса DirectStorage 144 874 чтение заняло 1,79 мс, распаковка 17 МиБ — 191,663 с. В это время игра продолжала формировать кадры. После первых титров максимум учёта процесса вырос до 12 270,44 МиБ. Минимальный измеренный запас равен 39,87 МиБ. Это разные показатели, точного замера в момент завершения нет. В последней сводке драйвера зафиксированы 81 380 закодированных mesh-команд без пропусков по двум проверкам mesh. Корректность каждого объекта требует отдельной проверки.
 
 ## Next run
 

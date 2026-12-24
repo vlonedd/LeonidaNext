@@ -21,6 +21,8 @@ Select any capture for the original **2048 × 1411** image.
 
 **About 14 seconds per frame (0.071 FPS)** in the sequence by the car. We matched four captures to the log across three consecutive intervals without new pipeline compilation. Player control remains unverified.
 
+**iPadOS ended the run at the per-process memory limit.** The last DirectStorage snapshot showed 149,893 completed requests, up from 128,908 in 154. The highest recorded process footprint was 12,270.44 MiB. One 17 MiB output took 191.67 s to decompress while the scene continued to render.
+
 ### What changed since build 154
 
 **Build 154 reached five lines of dialogue and the opening credits.** We kept the VODKA executable from 139 and switched the D3D12 renderer to Madeira. The text advanced, but the palms and fragments of scenery visible in 139 disappeared. The background stayed black. We have no reliable scene FPS for this run.

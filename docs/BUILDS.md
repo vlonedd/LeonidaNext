@@ -79,7 +79,7 @@ We kept the VODKA executable from build 139 and changed the D3D12 renderer. Thes
 | 155 | Support for longer root signatures let D3D12 accept all 201 previously failing compute requests in the matched batch. | The game watchdog ended the run after 913 s. The cause of the preceding stall remains open. |
 | 156 | The M5 passed five GPU checks, all 12 test frames and the memory checks. The test verified 13 pipeline records and 16 shader containers in 97 ms. | Standalone replay stopped at the first game compute pipeline. The test skipped initialization of the shader replacement directory. The game was never launched. |
 | 157 · Replay | Standalone replay opened the shader replacement directory and created nine compute, two mesh and two vertex pipelines on the M5. All 13 returned Metal objects. | Replay took 37.46 s. It did not issue the game draws or reproduce the command queue that stalled in 155. |
-| 157 · Game | The game passed the point where 155 stalled. A [street scene](GALLERY.md#07--street) shows a character, a red sedan, palm trees and a building. A [second angle](GALLERY.md#08--driver) shows the driver and a subtitle. | The first comparable frame logged 26 skipped indirect compute commands, down from 641 in 154. Three cutscene intervals averaged about 14 seconds per frame. The run reached the opening credits with city lights visible behind them. [Two silhouettes](GALLERY.md#09--after-credits) appeared in the next shot. |
+| 157 · Game | The game passed the point where 155 stalled. A [street scene](GALLERY.md#07--street) shows a character, a red sedan, palm trees and a building. A [second angle](GALLERY.md#08--driver) shows the driver and a subtitle. | The first comparable frame logged 26 skipped indirect compute commands, down from 641 in 154. Three cutscene intervals averaged about 14 seconds per frame. The run reached the opening credits with city lights visible behind them. [Two silhouettes](GALLERY.md#09--after-credits) appeared in the next shot. iPadOS ended the process at its memory limit. |
 
 ### What failed in the standalone test
 
@@ -104,6 +104,12 @@ Build 156 separates queue waits, compilation and execution. It also tests earlie
 В 157 проверка тех же 13 записей и 16 контейнеров заняла 90,29 мс. После открытия каталога замен M5 за 37,46 с создал девять вычислительных и четыре графических конвейера Metal. Два графических конвейера используют mesh-шейдеры, ещё два используют вершинные. Все восемь прежних отказов 154 прошли с 34–40 параметрами. Последний запрос compute перед остановкой 155 отдельно занял 2,62 с. Повтор не воспроизводит состояние очередей, исполнение игровых команд и нагрузку остальных потоков.
 
 В игровом запуске 157 удалось пройти место остановки 155. На первом сопоставимом кадре число пропущенных косвенных команд compute снизилось с 641 до 26. На [снимке с iPad](GALLERY.md#07--street) видны персонаж, красный седан, пальмы и дом с освещёнными окнами. В [следующем ракурсе](GALLERY.md#08--driver) видны водитель и субтитры. На трёх интервалах получилось около 14 секунд на кадр. Игра дошла до вступительных титров. За ними появились силуэт, небо и огни города. К этому моменту пик памяти достиг 11 219 МиБ. [После титров](GALLERY.md#09--after-credits) видны силуэты двух персонажей и новая реплика.
+
+### End of run 157 / Завершение 157
+
+The last completed presentation command buffer was 14,858. The guest had started frame 14,859. The last DirectStorage sample exceeded the 154 total by 20,985 requests. The system recorded a per-process memory termination. Independent system records matched the same process and time. There was no separate JetsamEvent report for that time in the device archive.
+
+Последний завершённый командный буфер показа относится к кадру 14 858. Игра начала кадр 14 859. По последнему замеру DirectStorage завершено на 20 985 запросов больше, чем в 154. Записи launchd и ReportSystemMemory совпали по процессу и моменту завершения. Причина — лимит памяти процесса. Отдельного файла JetsamEvent для этого момента в архиве устройства не было.
 
 Отдельно проверяем, какие буферы Wine действительно разместил в файле. Счётчик 154 учёл 251 МиБ принятых Metal буферов. Реальную экономию памяти ещё нужно измерить.
 
