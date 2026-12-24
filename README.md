@@ -2,17 +2,17 @@
 
 # LeonidaNext — GTA 6 on iPad Pro M5
 
-**Build 170 results　·　24 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
+**Build 170 · 25 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
 
-**Five visible changes in the night scene took 31.89 seconds on iPad Pro M5, about 0.157 FPS.** The characters moved down a street and the camera later followed a car. A dark area obscured the bottom of the next exterior shot.
+**The iPad Pro M5 renders a night street, characters and a car.** The opening cutscene changes camera angles and shows subtitles. The lower part of the next city shot stays dark. Player control in the game world remains unconfirmed.
 
-| Cutscene · 170 | Submission preparation | End of run |
+| Cutscene · 16139–16144 | Draws in sample | End of run |
 | :--- | :--- | :--- |
-| **0.157 FPS** · 5 visible changes | **0.79 s** of 6.38 s per interval | **12 GiB** · iPadOS process limit |
+| **0.157 FPS** · 6.38 s per change | **15,474** · 0 recorded skips | **12 GiB** · iPadOS limit after frame 16165 |
 
-**Obtaining command lists took 19.41 seconds.** The caller spent 11.72 seconds of that time processing lists itself. Preparing submissions took 3.96 seconds across the five intervals.
+Obtaining command lists took **19.41 of 31.89 seconds** across five visible changes. Submission preparation took **3.96 seconds**, down from 9.09 in build 169. Camera angles and draw counts differed.
 
-In build 169 the same number of visible changes took 39.70 seconds. Camera angles and workloads differed. Neither run approaches the sustained 5 FPS target.
+[Builds 165–170](#m5-165-170) · [Metal timings](docs/MEASUREMENTS.md#metal-170) · [CSV data](data/madeira.csv)
 
 **Device captures · Build 157** — Select a frame to open the full image.
 
@@ -23,6 +23,25 @@ In build 169 the same number of visible changes took 39.70 seconds. Camera angle
 [**Slide between 154 and 157 →**](https://vlonedd.github.io/LeonidaNext/#compare) · [All captures](docs/GALLERY.md) · [Build history](docs/BUILDS.md) · [Measurements](docs/MEASUREMENTS.md)
 
 > Independent compatibility research. No playable release, game files, IPA or source distribution.
+
+<a name="m5-165-170"></a>
+
+## Opening cutscene on M5 · 165–170
+
+| Build | Visible changes | Total, s | Seconds per change | FPS |
+| ---: | ---: | ---: | ---: | ---: |
+| 170 | 5 | 31.890 | 6.38 | 0.157 |
+| 169 | 5 | 39.705 | 7.94 | 0.126 |
+| 168 | 4 | 36.435 | 9.11 | 0.110 |
+| 167 | 3 | 20.559 | 6.85 | 0.146 |
+| 166 | 3 | 26.330 | 8.78 | 0.114 |
+| 165 | 3 | 24.699 | 8.23 | 0.121 |
+
+Starting at frame 16138 instead of 16139 gives **0.156 FPS** across six changes in build 170. Both samples end at frame 16144 in the same run. Sustained 5 FPS remains a goal.
+
+**Where the time went in 170.** Obtaining lists averaged 3.88 seconds per change, including 2.34 seconds of processing on the calling thread. Submission preparation averaged another 0.79 seconds. Across all five changes, two Metal calls accounted for 768 of the 778 ms spent on early copy queue signals. Those 768 ms are already included in the timings.
+
+[Build history](docs/BUILDS.md) · [Compare on the site](https://vlonedd.github.io/LeonidaNext/#performance)
 
 ## What changed in 165
 
@@ -41,9 +60,9 @@ Two helper shaders enabled the driver to build ray tracing acceleration structur
 
 **Memory.** At the first sample past 100,000 requests, build 165 used **944.14 MiB more** and reached the checkpoint 157.27 s later. The contents of those requests may differ. At termination, iPadOS recorded 12,288 MiB. The table shows the peak observed during periodic sampling.
 
-### Where the 8.23 seconds per frame went
+### 165 · Where the 8.23 seconds per frame went
 
-The game clock recorded three visible frame changes in 24.699 s in build 165. Preparing command lists took **19.827 s (80.3%)**. Within that time, the submission thread spent 16.409 s processing commands itself. The next step is to measure how often resource binding rebuilds identical descriptor tables.
+The game clock recorded three visible frame changes in 24.699 s in build 165. Preparing command lists took **19.827 s (80.3%)**. Within that time, the submission thread spent 16.409 s processing commands itself.
 
 Screen captures confirmed the visible changes. We excluded two intervals affected by overexposure and missing geometry. Camera angles and sample sizes differ between builds 164 and 165, so the effect of ray tracing on FPS remains unknown.
 

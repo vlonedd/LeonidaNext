@@ -425,3 +425,27 @@ Frames 14129–14134 changed visibly without new guest pipeline work. Guest timi
 Camera angles and workloads differ. In 170 the time recorded after the submission lock and before preparation totalled 686 ms. Of 778 ms in early copy signals, 768 ms fell within the two Metal calls to commit the residency set and request residency. The timings are nested. GPU spans can overlap. Capture bounds describe observed image changes.
 
 Ракурсы и нагрузка различаются. В 170 между захватом блокировки и началом подготовки отправки зарегистрировано 686 мс. Из 778 мс в ранних сигналах очереди копирования 768 мс пришлись на два вызова Metal для обновления набора ресурсов и запроса резидентности. Замеры вложены друг в друга. Интервалы GPU могут перекрываться. Границы FPS получены по видимым сменам изображения.
+
+<a name="metal-170"></a>
+
+### 170 · Checking the sample boundaries / Проверка границ замера
+
+| Frames / Кадры | Changes / Смены | Time / Время, s | FPS | Captures / По снимкам, FPS | Draws / Отрисовки |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 16139–16144 | 5 | 31.890 | 0.157 | 0.150–0.159 | 15,474 |
+| 16138–16144 | 6 | 38.486 | 0.156 | 0.152–0.160 | 18,775 |
+
+The longer sample includes the entire shorter one. Count each visible transition once. Neither sample recorded a draw skip or new pipeline compilation. The comparison with 169 uses five changes per build.
+
+Длинный отрезок включает короткий целиком. Переходы между кадрами учитываем один раз. На обоих отрезках журнал не показал пропусков отрисовки или новых компиляций конвейеров. Для сравнения с 169 берём по пять переходов.
+
+### Metal residency · 170
+
+| Scope / Выборка | Early copy signals / Ранние сигналы, ms | Timed work / Из них, ms |
+| --- | ---: | ---: |
+| 16139–16144 | 778 | 768 · `commit` + `requestResidency` |
+| First 29 early signals / Первые 29 ранних сигналов | 1,634 | 1,621 · Residency update / Обновление резидентности |
+
+The first row measures two Metal calls. The second covers the residency update as a whole across a separate selection of signals. The samples may overlap. In the five-change sample the calls account for 98.7% of signal time. Their combined duration is equivalent to 2.4% of elapsed time. Work on other threads can overlap, so the timings alone cannot predict an FPS gain.
+
+В первой строке измерены два вызова Metal. Во второй учтено всё обновление резидентности на другой выборке сигналов. Выборки могут пересекаться. На отрезке из пяти переходов два вызова заняли 98,7% времени сигналов. Их суммарная длительность составляет 2,4% от времени всего отрезка. Работа других потоков может идти параллельно, поэтому по этим цифрам нельзя предсказать прирост FPS.

@@ -216,3 +216,7 @@ The opening scene on iPad Pro M5 showed the street, car and passengers. Five con
 On iPad Pro M5, five visible changes in the opening scene took 31.890 seconds. This run grouped more descriptor accesses and used wider writes. No new pipeline work or draw skips were recorded in the sample. The characters and car were visible. A dark area remained in the next exterior shot. The OS confirmed the process memory limit after frame 16165.
 
 На iPad Pro M5 пять видимых смен кадра первой сцены заняли 31,890 с. В этой версии расширена группировка обращений к дескрипторам и применены широкие записи. На измеренном участке нет зарегистрированных компиляций и пропусков отрисовки. Видны персонажи и автомобиль. На следующем общем плане осталась тёмная область. После кадра 16165 система подтвердила завершение по лимиту памяти процесса.
+
+Starting one frame earlier gave six changes in 38.486 seconds, or 0.156 FPS. [Both samples](MEASUREMENTS.md#metal-170) come from the same run. The last city view still had a dark lower region. Two system records for the same process, from ReportSystemMemory and launchd, confirmed the memory limit. No separate JetsamEvent file was available.
+
+Если начать на кадр раньше, получим шесть переходов за 38,486 с, или 0,156 FPS. [Оба замера](MEASUREMENTS.md#metal-170) относятся к одному запуску. На последнем городском плане нижняя часть изображения осталась тёмной. Завершение по лимиту памяти подтвердили записи ReportSystemMemory и launchd для одного процесса. Отдельного файла JetsamEvent в выгрузке не было.
