@@ -2,17 +2,17 @@
 
 # LeonidaNext — GTA 6 on iPad Pro M5
 
-**Build 168 results　·　24 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
+**Build 169 results　·　24 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
 
-**The opening cutscene ran at about 0.110 FPS across four visible changes on iPad Pro M5.** The camera moved from the street to the red car. The image later turned nearly white. The measured sequence ends before that transition.
+**Five visible changes in the opening cutscene took 39.70 seconds on iPad Pro M5, about 0.126 FPS.** The camera followed the car and its passengers. A later daylight shot still showed a dark surface in the foreground.
 
-| Cutscene · 168 | Submission preparation | End of run |
+| Cutscene · 169 | Submission preparation | End of run |
 | :--- | :--- | :--- |
-| **0.110 FPS** · 4 visible changes | **2.94 s** of 9.11 s per frame | **12 GiB** · iPadOS process limit |
+| **0.126 FPS** · 5 visible changes | **1.82 s** of 7.94 s per interval | **12 GiB** · iPadOS process limit |
 
-**Preparing the submission took longer than getting the command lists.** Across four intervals the game spent 11.75 seconds preparing the submission and 7.91 seconds obtaining lists. We traced much of the preparation time to assembling upload data and submitting copies.
+**Command lists accounted for 18.89 seconds of the sample.** The calling thread spent 13.20 seconds of that time processing lists itself. Preparing submission took another 9.09 seconds. The game reported 11,275 draws and no skips during the five intervals.
 
-The previous sample averaged 6.85 seconds per frame. Build 168 averaged 9.11 seconds with a different draw workload. Independent screen captures put the new sample at 0.109–0.112 FPS. Memory pressure ended the run.
+Build 168 averaged 9.11 seconds per interval. The two runs showed different camera angles and draw counts. The measurements cannot isolate the effect of a single change.
 
 **Device captures · Build 157** — Select a frame to open the full image.
 

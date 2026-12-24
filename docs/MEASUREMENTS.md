@@ -386,3 +386,23 @@ A separate comparison used matching worker limits and 8,812 vs 9,230 draws. The 
 Times cover the whole sample except the mean. GPU work may overlap. Memory covers each full run. The game log showed no new pipeline work in either sample. Neither sample establishes sustained FPS. For equal scene steps 11–13, submission preparation took 5.168 s in 166 and 4.533 s in 167. The 7.507 s in 167 came from later steps 21–23. At these later steps in 168, upload block assembly occupied 5.833 s across 30 calls. Different workloads prevent isolating a single change.
 
 Время приведено за всю серию, кроме среднего. Работа GPU может перекрываться. Пик памяти измерен за весь запуск. В обеих сериях игра не зарегистрировала новой работы с конвейерами. Устойчивую частоту пока не подтвердили. На одинаковых шагах 11–13 подготовка отправки заняла 5,168 с в 166 и 4,533 с в 167. Время 7,507 с в 167 относится к более поздним шагам 21–23. На тех же поздних шагах в 168 сборка блоков для загрузки заняла 5,833 с за 30 вызовов. Разная нагрузка не позволяет выделить эффект одного изменения.
+
+## 169 · Opening cutscene on M5 / Первая катсцена на M5
+
+| Metric / Показатель | 168 | 169 |
+| --- | ---: | ---: |
+| Visible changes / Смены кадра | 4 | 5 |
+| Interval series / Серия, s | 36.435 | 39.705 |
+| Frame rate from visible samples / По снимкам, FPS | 0.1091–0.1122 | 0.1228–0.1302 |
+| Mean interval / Среднее, s | 9.11 | 7.94 |
+| Command lists / Списки команд, s | 7.912 | 18.886 |
+| Within lists, caller / Внутри списков, вызывающий поток, s | 5.427 | 13.201 |
+| Submission preparation / Подготовка отправки, s | 11.753 | 9.089 |
+| GPU spans / Сумма интервалов GPU, s | 0.846 | 1.160 |
+| Draws / Отрисовки | 12,359 | 11,275 |
+| Skips / Пропуски | 0 | 0 |
+| Process peak / Пик памяти процесса, MiB | 12,147.41 | 11,996.78 |
+
+Frames 14129–14134 changed visibly without new guest pipeline work. Guest timing gives 0.12593 FPS. The GPU spans may overlap. Both samples have different camera angles and workloads. The process peak covers the full run. At steps 11–13 the preparation time was 3.054 seconds. At steps 21–23 it was 3.692 seconds. Both groups included pipeline activity and are excluded from the frame rate estimate as complete groups.
+
+Между кадрами 14129 и 14134 изображение менялось без новой работы гостевого компилятора. По времени гостя получилось 0,12593 FPS. Интервалы GPU могут перекрываться. В двух сериях различаются ракурсы и объём работы. Пик памяти измерен за весь запуск. На шагах 11–13 подготовка отправки заняла 3,054 с, на шагах 21–23 она заняла 3,692 с. В обеих тройках была активность конвейеров. Для оценки FPS взяты только последовательные интервалы без такой активности.

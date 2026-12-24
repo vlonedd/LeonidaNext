@@ -204,3 +204,9 @@ The probe used thread-local slot 9, while the game used 72. The driver verified 
 The iPad Pro M5 displayed the street, the car and its passengers. Four consecutive changes took 36.435 s. Later near-white frames were excluded. The process memory ledger peaked at 12,147.41 MiB before iPadOS ended the run. The first 23 heavy reports contained 85,809 draws with no reported compute skips.
 
 На iPad Pro M5 видны улица, автомобиль и пассажиры. Четыре последовательные смены кадра заняли 36,435 с. Последующие почти белые кадры исключены. Пик памяти процесса достиг 12 147,41 МиБ. iPadOS завершила запуск по лимиту процесса. В первых 23 тяжёлых отчётах было 85 809 отрисовок без зарегистрированных пропусков compute.
+
+## 169 · Five changes in the car scene / Пять смен кадра в сцене с автомобилем
+
+The opening scene on iPad Pro M5 showed the street, car and passengers. Five consecutive changes took 39.705 seconds. A later daylight shot still had a dark foreground. Across 40 complete reports the game recorded 98,928 draws with no reported skips. The first 23 heavy reports contained 73,747 draws. The process ledger peaked at 11,996.78 MiB and iPadOS ended the process at its memory limit.
+
+На iPad Pro M5 видны улица, автомобиль и пассажиры. Пять последовательных смен кадра заняли 39,705 с. В последующей дневной сцене остался тёмный передний план. В 40 полных отчётах игра зарегистрировала 98 928 отрисовок без пропусков. Из них 73 747 пришлись на первые 23 тяжёлых отчёта. Пик памяти процесса составил 11 996,78 МиБ. iPadOS завершила процесс по индивидуальному лимиту.
