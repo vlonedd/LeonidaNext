@@ -236,3 +236,40 @@ For the next graphics comparison, record the following together.
 | Dropped, repeated, blank and incomplete frames | Report them alongside timings so missing work cannot masquerade as a speedup. |
 
 Отдельно сохраняем исходные интервалы показа и причины пропусков. Для сравнения нужны одинаковый участок диалога, близкие настройки и явно указанное состояние кэша.
+
+### 160–162 · iPad Pro M5
+
+First sample at or above 65,485 completed DirectStorage requests. Peak values here use frequent process samples. The task high-water mark is reported separately. Cache state, camera angles and run length varied.
+
+Берём первый замер после 65 485 завершённых запросов DirectStorage. Пик в таблице получен по частой выборке памяти процесса. Максимум из системного учёта задачи приведён отдельно. Состояние кэша, ракурсы и длительность запусков различались.
+
+| Build | First count | Time, s | Footprint, MiB | Last count | Peak sample, MiB | Ledger peak, MiB | FEX changes |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 160 | 65,564 | 420.09 | 8,329.76 | 157,381 | 11,556.77 | 11,716.30 | 218 |
+| 161 | 65,488 | 392.83 | 8,389.00 | 190,882 | 12,230.94 | 12,293.84 | 212 |
+| 162 | 65,490 | 401.10 | 8,418.92 | 158,367 | 11,905.81 | 11,975.47 | 211 |
+
+| Build | Logged rows | Draws | Indirect compute skips | Mesh skips | Direct failures |
+|---|---:|---:|---:|---:|---:|
+| 160 | 157 | 124,278 | 1,940 | 0 | 0 |
+| 161 | 131 | 169,432 | 4,120 | 0 | 1 |
+| 162 | 151 | 180,132 | 5,223 | 0 | 0 |
+
+The table covers short samples with consecutive visible changes. No new pipeline work appeared in the guest records in these intervals. The views differ, so the rates describe those shots only. Each sample uses a host log, a guest log and timestamped foreground captures. GPU intervals may overlap. Draw counts alone cannot establish image quality.
+
+В таблице представлены короткие серии последовательных изменений изображения. В этих интервалах журнал гостя не зарегистрировал новой работы с конвейерами. Мы сверили время снимков активного приложения с журналами процесса и игры. Ракурсы различаются. Интервалы GPU могут перекрываться. По числу отрисовок нельзя судить о качестве изображения.
+
+| Build · shot | Frame range | Changes | Observed rate, Hz | Wall, s | Command prefix, s | GPU spans, ms |
+|---|---|---:|---:|---:|---:|---:|
+| 160 · car / машина | 13261–13263 | 2 | 0.065–0.072 | 30.303 | 22.411 | 299 |
+| 161 · city / город | 12259–12262 | 3 | 0.134–0.141 | 21.502 | 14.671 | 321 |
+| 162 · palms / пальмы | 12827–12829 | 2 | 0.134–0.143 | 14.317 | 12.272 | 167 |
+| 162 · skyline / панорама | 12834–12836 | 2 | 0.212–0.230 | 9.215 | 8.242 | 168 |
+
+The later sequence from 12885 to 12898 failed the visual change threshold. All 13 intervals were excluded. In 162 two completed requests accounted for most of the recorded service time. A third was still active when the game returned to the launcher.
+
+В более поздней серии 12885–12898 изменения изображения оставались ниже порога. Все 13 интервалов исключены. В 162 на два завершённых запроса пришлось больше половины зарегистрированного времени обслуживания. Третий ещё выполнялся при возврате в лаунчер.
+
+The two completed operations lasted 180.65 s and 173.38 s. Their combined span was 181.01 s after accounting for overlap. They spent 2.28 ms reading data in total. Both wrote decompressed data directly to the destination. The same pairs of input and output sizes used a temporary buffer in build 161. Matching lengths alone cannot establish identical contents or a speedup.
+
+Две операции заняли 180,65 и 173,38 с. С учётом перекрытия прошло 181,01 с. Суммарно на чтение ушло 2,28 мс. Обе операции распаковывали данные сразу в память назначения. В 161 для тех же пар размеров входа и выхода использовался временный буфер. Совпадение размеров не доказывает идентичность данных или ускорение.

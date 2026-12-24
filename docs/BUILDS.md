@@ -142,3 +142,25 @@ Two consecutive frames by the car in build 159 involved about two million Wine m
 In 39 heavy frame intervals across builds 157–159, the submitting thread spent 254.47 of 257.27 cumulative seconds waiting for command lists. With one or two background workers allowed, it picked up no lists itself. A scheduling change passed tests on the Mac. Its effect on iPad frame times is still unknown.
 
 В 39 тяжёлых интервалах сборок 157–159 поток отправки провёл в ожидании командных списков 254,47 из 257,27 с суммарного времени подготовки префикса. При лимите в один или два фоновых потока он сам не взял ни одного списка. Поправка к планировщику прошла проверку на Mac. Её влияние на время кадра на iPad пока неизвестно.
+
+## 160 · Command preparation / Подготовка команд
+
+In build 160, two intervals by the car took 30.30 s. The guest recorded no new pipeline work. Obtaining ready commands took 22.41 s. The game returned to the launcher with a breakpoint exception. A separate CPU profile covered a different shot.
+
+В 160 два интервала у автомобиля заняли 30,30 с. Новых запросов конвейеров в журнале гостя не было. На получение готовых команд ушло 22,41 с. Игра вернулась в лаунчер с исключением точки останова. Отдельный профиль CPU снят на другом плане.
+
+## 161 · City view / Панорама города
+
+Build 161 reached the storage checkpoint in 392.83 s. A dark rectangle covered part of the city view. iPadOS later stopped the app at its memory limit. The monitor saw 190,882 completed storage requests. File-backed memory and GPU allocations can overlap in the process totals.
+
+Сборка 161 дошла до контрольной точки за 392,83 с. На панораме города часть кадра перекрывал тёмный прямоугольник. Позже iPadOS завершила процесс по лимиту памяти. Последний замер показал 190 882 завершённых запроса. Файловые отображения и графические выделения могут учитывать одни и те же страницы.
+
+## 162 · Overlapping storage requests / Параллельные запросы DirectStorage
+
+Two overlapping DirectStorage operations spent almost all their time in decompression, including output writes. The game later returned to the launcher while a third request was still active. A guest exception ended the run. In the final recorded frame, three threads polled the same pending request. Its last recorded wait was 98.31 s. Whether it triggered the exception is still unknown.
+
+Две операции DirectStorage шли параллельно. Почти всё время заняли распаковка и запись результата. Позже игра вернулась в лаунчер во время третьего запроса. Игра завершилась с исключением. На последнем кадре три потока опрашивали один незавершённый запрос. Последняя длительность ожидания составила 98,31 с. Причинная связь с исключением пока не доказана.
+
+All 118,193 inspected audio blocks matched immediately after copying into the ring buffer. The input already contained 24,837 repeated non-silent blocks. Audio quality remains unverified.
+
+Все 118 193 проверенных звуковых блока совпали сразу после копирования в кольцевой буфер. На входе уже было 24 837 повторов ненулевых блоков. Качество воспроизведения ещё предстоит проверить.

@@ -2,9 +2,9 @@
 
 # LeonidaNext — GTA 6 on iPad Pro M5
 
-**Build 160　·　24 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
+**Build 162　·　24 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
 
-On iPad Pro M5, **build 160 rendered the opening cutscene of GTA VI locally and reached the credits**. The character, car and building are visible. Two frame intervals by the car averaged **15.15 seconds per frame**. Lighting flickers and parts of the scene disappear when the camera moves. Player control remains unconfirmed.
+**Build 162 rendered the opening cutscene on iPad Pro M5. The car and city came into view, then the picture barely moved during a long loading stall.** The game ended with a guest exception. Lighting and missing objects are still visible problems. Player control in the world remains unconfirmed.
 
 **Device captures · Build 157** — Select a frame to open the full image.
 
@@ -18,12 +18,28 @@ On iPad Pro M5, **build 160 rendered the opening cutscene of GTA VI locally and 
 
 ## What changed
 
+- **162 · Two requests took 181 seconds together.** Two overlapping DirectStorage operations spent almost all their time in decompression, including output writes. The game later returned to the launcher while a third request was still active.
+- **161 · A faster loading checkpoint.** Build 161 reached the storage checkpoint in 392.83 s. A dark rectangle covered part of the city view. iPadOS later stopped the app at its memory limit.
 - **160 · Reached the loading checkpoint 37.11 s sooner.** The first sample past 65,485 DirectStorage completions came at 420.09 s, down from 457.20 s in 159. We captured a CPU profile during the cutscene on the M5.
 - **159 · Two characters and a new interior.** Both characters appear by the car. After the credits, the camera reveals a person behind a counter. Lighting still drops out.
 - **158 · Faster early loading.** The first 4,200 storage operations took about 6 seconds, down from 146. The car scene still took about 15 seconds per frame.
 - **157 · The street comes into view.** In build 154 the credits sat on black. Now the street, car and palms are visible, and the city lights shine through the credits.
 
-### On the same iPad Pro M5
+### Builds 160–162 on iPad Pro M5
+
+| Metric | 160 | 161 | 162 |
+| :--- | ---: | ---: | ---: |
+| Time at checkpoint, s | 420.09 | 392.83 | 401.10 |
+| Footprint there, MiB | 8,329.76 | 8,389.00 | 8,418.92 |
+| Peak sampled footprint, MiB | 11,556.77 | 12,230.94 | 11,905.81 |
+| Last request count | 157,381 | 190,882 | 158,367 |
+| Run ended with | 0x80000003 | Memory limit | 0xc0000005 |
+
+First sample at or above 65,485 completed DirectStorage requests. Peak values here use frequent process samples. The task high-water mark is reported separately. Cache state, camera angles and run length varied.
+
+In one shot of the palms, two visible frame changes took **14.32 seconds**. Obtaining commands took 12.27 seconds. Recorded GPU spans totalled 167 ms and may overlap. The two changes by the palms measured 0.134–0.143 visible changes per second. This is one short sample. The denser car shot in build 160 is a different workload.
+
+### On the same iPad Pro M5 · 157–160
 
 | Metric | 157 | 158 | 159 | **160** |
 | :--- | ---: | ---: | ---: | ---: |
@@ -37,7 +53,7 @@ On iPad Pro M5, **build 160 rendered the opening cutscene of GTA VI locally and 
 
 ² Short samples by the car in 157, 158 and 160, inside it in 159. The street in 159 measured 0.068 FPS. Camera angles differ, so a frame rate improvement remains unconfirmed.
 
-[Measurements for 157–159](docs/MEASUREMENTS.md#madeira)　 / 　[CSV through 159](data/madeira.csv)　 / 　[Interactive comparison](https://vlonedd.github.io/LeonidaNext/#performance)
+[Measurements for 157–162](docs/MEASUREMENTS.md#madeira)　 / 　[CSV through 162](data/madeira.csv)　 / 　[Interactive comparison](https://vlonedd.github.io/LeonidaNext/#performance)
 
 ### Where the 30.30 seconds went by the car
 
@@ -46,9 +62,19 @@ Across two frame intervals without new pipeline compilation, build 160 spent **2
 In a 15-second Time Profiler recording, about **45% of CPU samples** landed in a wait in `enter_jit` and **14%** in the FEX allocator lock. These percentages cover all threads. The next step is to identify which waits delayed the frame.
 
 <details>
-<summary><b>Technical notes · Builds 154–160</b></summary>
+<summary><b>Technical notes · Builds 154–162</b></summary>
+
+## 24 December 2026 · Builds 161 and 162
+
+Build 161 reached the storage checkpoint in 392.83 s. A dark rectangle covered part of the city view. iPadOS later stopped the app at its memory limit. The monitor saw 190,882 completed storage requests. File-backed memory and GPU allocations can overlap in the process totals.
+
+The two completed operations lasted 180.65 s and 173.38 s. Their combined span was 181.01 s after accounting for overlap. They spent 2.28 ms reading data in total. Both wrote decompressed data directly to the destination. The same pairs of input and output sizes used a temporary buffer in build 161. Matching lengths alone cannot establish identical contents or a speedup. A guest exception ended the run. In the final recorded frame, three threads polled the same pending request. Its last recorded wait was 98.31 s. Whether it triggered the exception is still unknown.
+
+All 118,193 inspected audio blocks matched immediately after copying into the ring buffer. The input already contained 24,837 repeated non-silent blocks. Audio quality remains unverified.
 
 ## 24 December 2026 · Build 160
+
+On iPad Pro M5, **build 160 rendered the opening cutscene of GTA VI locally and reached the credits**. The character, car and building are visible. Two frame intervals by the car averaged **15.15 seconds per frame**. Lighting flickers and parts of the scene disappear when the camera moves. Player control remains unconfirmed.
 
 - **Frames.** The game log recorded two frame intervals by the red car in 30.30 s. Capture timing gave 0.065–0.072 FPS. A separate sample without new pipeline compilation took 37.59 s for three intervals (about 0.080 FPS).
 - **Graphics.** All 1,940 recorded compute skips occurred while binding an unavailable ray tracing acceleration structure. Before the scene began, the compiler rejected `Load4` in the position copy shader and VODKA disabled construction of those structures. A fix passed a standalone test but was disabled in the game run. Its effect on lighting remains unverified.
