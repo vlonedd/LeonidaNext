@@ -200,6 +200,28 @@ In build 157, DirectStorage request 144,874 took 191.666 s for a 17 MiB output. 
 
 В 157 запрос DirectStorage 144 874 с выходом 17 МиБ занял 191,666 с. На чтение входа ушло 1,79 мс. Время распаковки включает запись результата. Размер превышал предел быстрого пути 16 МиБ. Три потока 374 раза опросили очередь с одним и тем же первым запросом. В 94 из 95 наблюдений он был единственным активным. Исключили две соседние крупные передачи и ещё по одному интервалу с каждой стороны. Осталось 1 276 выборочных записей по возраставшим адресам на протяжении 14,82 МиБ. В выборках нет номера потока и точного начала буфера. Картина согласуется с повторной обработкой записей, но по ней нельзя установить стоимость каждой операции. Ускорение этого запроса на M5 пока не измерено.
 
+### 157–159 · When the submission thread can help / Когда поток отправки может взять список
+
+The queue starts with four background workers. A per-frame limit can reduce the number allowed to translate command lists. In the default shortest-list path, the submitting thread checked how many workers were alive before helping. The background workers obeyed the lower limit. That can leave the submitter waiting even when it could translate a queued list.
+
+Пул запускает четыре фоновых потока. В каждом кадре лимит одновременного перевода может снижаться. При выборе самого короткого списка отправитель ждал занятости всех живых работников. Фоновые потоки уже учитывали меньший лимит кадра. В таком состоянии отправитель мог продолжать ждать даже при наличии подходящего списка.
+
+| Build / Сборка | Limit / Лимит | Intervals / Интервалы | Pending / Не завершено | Taken by submitter / Взято отправителем | Prefix, s / Префикс, с | Wait, s / Ожидание, с |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 157 | 1 | 11 | 1,420 | 0 | 77.436 | 76.627 |
+| 157 | 2 | 12 | 1,016 | 0 | 65.920 | 65.690 |
+| 157 | 4 | 8 | 300 | 239 | 44.676 | 37.935 |
+| 158 | 1 | 6 | 796 | 0 | 39.683 | 39.073 |
+| 158 | 2 | 5 | 425 | 0 | 34.208 | 33.684 |
+| 158 | 4 | 4 | 96 | 67 | 17.709 | 15.800 |
+| 159 | 1 | 2 | 267 | 0 | 14.214 | 14.209 |
+| 159 | 2 | 3 | 321 | 0 | 25.803 | 25.187 |
+| 159 | 4 | 4 | 111 | 84 | 24.364 | 9.303 |
+
+iPad Pro M5. Consecutive intervals with an unchanged limit, at least 120 recorded draws, pending work and no recorded pipeline activity. Wait is included in prefix time. The totals sum submissions, which can overlap or cross a frame boundary. Pending includes lists already in progress. The samples do not show how many lists were available at each check. Workloads vary across rows. This comparison cannot predict an FPS gain or determine the best worker count.
+
+На iPad Pro M5 отобраны последовательные интервалы с неизменным лимитом, как минимум 120 зарегистрированными отрисовками, незавершёнными списками и без зарегистрированной активности конвейеров. Ожидание входит во время получения префикса. Отправки могут пересекаться и переходить через границу кадра. Часть незавершённых списков уже обрабатывалась. Сколько из них в момент проверки можно было взять из очереди, неизвестно. Нагрузка различалась. По этой таблице нельзя предсказать прирост FPS или выбрать лучшее число потоков.
+
 ## Next run
 
 For the next graphics comparison, record the following together.

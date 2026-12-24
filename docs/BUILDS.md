@@ -138,3 +138,7 @@ The 26 skipped indirect compute calls cover the first heavy frame. Across 151 re
 Two consecutive frames by the car in build 159 involved about two million Wine memory checks. Timings can overlap across threads. In build 157, three threads kept polling the same queue during the 191.67 s DirectStorage stall. Neither later run reached that request.
 
 За два соседних кадра у автомобиля в 159 Wine выполнил около двух миллионов проверок памяти. Время работы потоков может пересекаться. В 157 во время задержки DirectStorage на 191,67 с три потока опрашивали одну и ту же очередь. В 158 и 159 до этого запроса не дошли.
+
+In 39 heavy frame intervals across builds 157–159, the submitting thread spent 254.47 of 257.27 cumulative seconds waiting for command lists. With one or two background workers allowed, it picked up no lists itself. A scheduling change passed tests on the Mac. Its effect on iPad frame times is still unknown.
+
+В 39 тяжёлых интервалах сборок 157–159 поток отправки провёл в ожидании командных списков 254,47 из 257,27 с суммарного времени подготовки префикса. При лимите в один или два фоновых потока он сам не взял ни одного списка. Поправка к планировщику прошла проверку на Mac. Её влияние на время кадра на iPad пока неизвестно.

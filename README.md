@@ -15,6 +15,8 @@ The 26 skipped indirect compute calls cover the first heavy frame. Across 151 re
 
 Two consecutive frames by the car in build 159 involved about two million Wine memory checks. Timings can overlap across threads. In build 157, three threads kept polling the same queue during the 191.67 s DirectStorage stall. Neither later run reached that request.
 
+In 39 heavy frame intervals across builds 157–159, the submitting thread spent 254.47 of 257.27 cumulative seconds waiting for command lists. With one or two background workers allowed, it picked up no lists itself. A scheduling change passed tests on the Mac. Its effect on iPad frame times is still unknown.
+
 ## 24 December 2026 · Build 158
 
 **Faster loading, earlier memory limit.** The first frame sample after 4,200 timed storage operations arrived in 6.04 s, down from 146.27 s. The car scene still took about 15 seconds per frame. The game reached the city credits, then iPadOS stopped it at the process memory limit. The last sample showed 125,923 completed requests, down from 149,893 in build 157. Build 157 remains the reference for scene progress. Cache contents differed between runs.

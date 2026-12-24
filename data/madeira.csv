@@ -112,3 +112,21 @@ build,device,window,metric,value,unit,scope
 159,iPad Pro M5,car_ending_12680,wine_low_duration_sum_lower,679,ms,Overlapping threads possible and rounded to milliseconds
 159,iPad Pro M5,car_ending_12680,wine_low_checks_upper,995328,checks,Bracketing samples around one visible frame interval
 159,iPad Pro M5,car_ending_12680,wine_low_duration_sum_upper,1111,ms,Overlapping threads possible and rounded to milliseconds
+159,iPad Pro M5,stable_limit_1,intervals,2,intervals,At least 120 draws and pending work without recorded pipeline activity. Wait included in prefix. Totals may overlap.
+159,iPad Pro M5,stable_limit_1,pending,267,lists,At least 120 draws and pending work without recorded pipeline activity. Wait included in prefix. Totals may overlap.
+159,iPad Pro M5,stable_limit_1,translated_by_submitter,0,lists,At least 120 draws and pending work without recorded pipeline activity. Wait included in prefix. Totals may overlap.
+159,iPad Pro M5,stable_limit_1,prefix_total,14213605,us,At least 120 draws and pending work without recorded pipeline activity. Wait included in prefix. Totals may overlap.
+159,iPad Pro M5,stable_limit_1,wait_total,14209463,us,At least 120 draws and pending work without recorded pipeline activity. Wait included in prefix. Totals may overlap.
+159,iPad Pro M5,stable_limit_1,wait_calls,2654,calls,At least 120 draws and pending work without recorded pipeline activity. Wait included in prefix. Totals may overlap.
+159,iPad Pro M5,stable_limit_2,intervals,3,intervals,At least 120 draws and pending work without recorded pipeline activity. Wait included in prefix. Totals may overlap.
+159,iPad Pro M5,stable_limit_2,pending,321,lists,At least 120 draws and pending work without recorded pipeline activity. Wait included in prefix. Totals may overlap.
+159,iPad Pro M5,stable_limit_2,translated_by_submitter,0,lists,At least 120 draws and pending work without recorded pipeline activity. Wait included in prefix. Totals may overlap.
+159,iPad Pro M5,stable_limit_2,prefix_total,25803213,us,At least 120 draws and pending work without recorded pipeline activity. Wait included in prefix. Totals may overlap.
+159,iPad Pro M5,stable_limit_2,wait_total,25187498,us,At least 120 draws and pending work without recorded pipeline activity. Wait included in prefix. Totals may overlap.
+159,iPad Pro M5,stable_limit_2,wait_calls,3366,calls,At least 120 draws and pending work without recorded pipeline activity. Wait included in prefix. Totals may overlap.
+159,iPad Pro M5,stable_limit_4,intervals,4,intervals,At least 120 draws and pending work without recorded pipeline activity. Wait included in prefix. Totals may overlap.
+159,iPad Pro M5,stable_limit_4,pending,111,lists,At least 120 draws and pending work without recorded pipeline activity. Wait included in prefix. Totals may overlap.
+159,iPad Pro M5,stable_limit_4,translated_by_submitter,84,lists,At least 120 draws and pending work without recorded pipeline activity. Wait included in prefix. Totals may overlap.
+159,iPad Pro M5,stable_limit_4,prefix_total,24363912,us,At least 120 draws and pending work without recorded pipeline activity. Wait included in prefix. Totals may overlap.
+159,iPad Pro M5,stable_limit_4,wait_total,9303367,us,At least 120 draws and pending work without recorded pipeline activity. Wait included in prefix. Totals may overlap.
+159,iPad Pro M5,stable_limit_4,wait_calls,1458,calls,At least 120 draws and pending work without recorded pipeline activity. Wait included in prefix. Totals may overlap.
