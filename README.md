@@ -2,17 +2,17 @@
 
 # LeonidaNext — GTA 6 on iPad Pro M5
 
-**Build 166 results　·　24 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
+**Build 167 results　·　24 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
 
-**The iPad Pro M5 showed more of the opening cutscene.** Build 166 rendered a lit street, a red car and moving characters. After the camera turned toward the city, parts of the scene disappeared. Player control in the game world remains unconfirmed.
+**The opening cutscene took 20.56 seconds for three visible changes on iPad Pro M5.** The driver, red car and street were visible. The image darkened and part of the background later disappeared. iPadOS ended the run at its memory limit.
 
-| Cutscene · 166 | Command list preparation | End of run |
+| Cutscene · 167 | Command list preparation | End of run |
 | :--- | :--- | :--- |
-| **0.114 FPS** · 3 visible changes | **6.80 s** of 8.78 s per frame | **12 GiB** · iPadOS process limit |
+| **0.146 FPS** · 3 visible changes | **3.44 s** of 6.85 s per frame | **12 GiB** · iPadOS process limit |
 
-**More frames, a slower sample.** We recorded 41 frames with at least 120 draws, up from 23 in 165. Three visible changes took 26.33 s, up from 24.70 s at a different camera angle. The task peaked at 12,275.30 MiB. The smaller ray tracing position pool did not prevent another memory termination.
+**Less time getting command lists, more time preparing submission.** In the two short samples, command lists took 10.33 seconds in 167 and 20.40 in 166. Submission preparation rose from 5.17 to 7.51 seconds. The camera and draw counts differed. These samples cannot isolate the effect of one change.
 
-The position pool changed from 512 to 256 MiB. The cache limit also changed, and new audio clients wait while output is paused. Audio data reached the monitored stages. Audibility remains unverified.
+The game used an extended thread-local storage slot. The standard access path let the driver batch commands and skip repeated state changes. Independent captures put the visible rate between 0.139 and 0.148 FPS. A sustained rate remains unverified.
 
 **Device captures · Build 157** — Select a frame to open the full image.
 

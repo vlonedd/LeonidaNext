@@ -188,3 +188,13 @@ For the first 23 frames with at least 120 draws each, skipped compute dispatches
 The M5 rendered the lit street, red car and moving characters. The camera turned toward the city before multiple objects disappeared. The run reached 41 frames with at least 120 draws each, up from 23 in 165. Three visible transitions took 26.33 seconds, compared with 24.70 seconds in 165. The camera and draw counts differed. The process again reached its memory limit.
 
 На M5 видны освещённая улица, красная машина и движущиеся персонажи. После поворота камеры к городу часть объектов исчезла. Получили 41 кадр со 120 и более отрисовками. В 165 было 23. Три видимые смены кадра заняли 26,33 с против 24,70 с в 165. Ракурс и число команд различались. Процесс снова достиг лимита памяти.
+
+## 167 · Opening cutscene / Первая катсцена
+
+The M5 displayed the driver, red car and street. Image detail decreased after this sequence. We excluded a later frame with incomplete scenery. iPadOS ended the process at its memory limit. The last sampled headroom of 751.66 MiB preceded the system decision.
+
+The probe used thread-local slot 9, while the game used 72. The driver verified standard access to the extended slot. The probe exercised all four combinations of batching and state deduplication. Heavy frames did not provide a full matched comparison across the four modes.
+
+На M5 в первой катсцене появились водитель, красная машина и улица. Затем изображение потеряло часть деталей. Более поздний кадр с неполным окружением в замер не вошёл. iPadOS завершила процесс при достижении лимита памяти. Последний замер запаса 751,66 МиБ предшествовал этому решению.
+
+В пробе драйвер получил слот 9, в игре 72. Штатное чтение расширенного слота прошло проверку. В пробе проверили четыре сочетания пакетирования и устранения повторов состояния. Для сравнения всех четырёх вариантов на тяжёлых кадрах сопоставимых данных не хватило.

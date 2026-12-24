@@ -33,9 +33,9 @@
 <main>
 <div class="hero"><div class="wrap lead">
 <div class="intro">
-<div class="edition"><b>Сборка 166</b> 24 декабря 2026</div>
+<div class="edition"><b>Сборка 167</b> 24 декабря 2026</div>
 <h1>GTA 6 <br><em>на iPad</em></h1>
-<p>В 166 камера повернулась с освещённой улицы к городу. Затем часть объектов исчезла. Три видимые смены кадра заняли 26,33 секунды.</p>
+<p>Три смены кадра заняли 20,56 с. В кадре видны водитель и улица. Затем изображение потемнело и пропала часть фона.</p>
 <p class="status">Управление в мире пока не подтверждено. Публичной сборки нет.</p>
 <div class="actions"><a href="#latest" class="primary">Что изменилось <span>↓</span></a><a href="#compare">До и после <span>→</span></a></div>
 </div>
@@ -48,14 +48,14 @@
 <section class="wrap" id="latest">
 <div class="headline"><h2>Последние сборки</h2><a href="#builds">Все сборки ↓</a></div>
 <div class="recent">
-<article><div class="buildno"><b>166</b><small>Последняя на M5</small></div>
+<article><div class="buildno"><b>167</b><small>Последняя на M5</small></div>
+<h3>Списки команд получили быстрее</h3><p>В трёх интервалах зарегистрировано 6 833 отрисовки. Позже в кадре пропала часть деталей, а iPadOS завершила процесс по лимиту памяти.</p><a href="#build-167">Результаты <span>↘</span></a></article>
+<article><div class="buildno"><b>166</b><small>Улица</small></div>
 <h3>Камера повернулась к городу</h3><p>Получили 41 кадр со 120 и более отрисовками против 23 в 165. Позже часть объектов исчезла, а iPadOS завершила процесс по лимиту памяти.</p><a href="#build-166">Результаты <span>↘</span></a></article>
 <article><div class="buildno"><b>165</b><small>Освещение</small></div>
 <h3>Вернулось освещение улицы</h3><p>В первых 23 кадрах со 120 и более отрисовками число пропущенных вызовов compute упало с 479 в сборке 164 до нуля в 165. Позднее из кадра пропал кузов машины.</p><a href="#build-165">Результаты <span>↘</span></a></article>
-<article><div class="buildno"><b>164</b><small>Загрузка</small></div>
-<h3>Быстрее до контрольной точки</h3><p>Сборка 164 прошла отметку в 65 485 завершённых запросов за 366,81 с. Позже сработала точка останова в гостевой программе.</p><a href="#build-164">Замеры <span>↘</span></a></article>
 </div>
-<div class="finding"><small>Время кадра</small><p>Из <b>26,33 секунды</b> на три смены изображения 20,40 секунды ушло на получение списков команд. Из них вызывающий поток 15,83 секунды сам обрабатывал команды.</p><a href="#performance">Перейти к замерам ↓</a></div>
+<div class="finding"><small>Время кадра</small><p>Из <b>20,56 с</b> на три смены изображения 10,33 с ушло на получение списков команд и 7,51 с на подготовку отправки. Вторая фаза включает несколько операций на CPU.</p><a href="#performance">Перейти к замерам ↓</a></div>
 </section>
 <section class="wrap comparison" id="compare" aria-labelledby="compare-title">
 <div class="comparison-copy">
@@ -114,7 +114,10 @@
 </section>
 <section id="performance" class="wrap">
 <div class="headline"><h2>Замеры</h2><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/MEASUREMENTS.md">Методика ↗</a></div>
+<div class="stats"><table><thead><tr><th scope="col">iPad Pro M5</th><th scope="col">166</th><th scope="col">167</th></tr></thead><tbody><tr><th scope="row">Три смены кадра, с</th><td>26,33</td><td>20,56</td></tr><tr><th scope="row">Списки команд, с</th><td>20,40</td><td>10,33</td></tr><tr><th scope="row">Подготовка отправки, с</th><td>5,17</td><td>7,51</td></tr><tr><th scope="row">Зарегистрировано отрисовок</th><td>8 812</td><td>6 833</td></tr><tr><th scope="row">Пиковая память процесса, МиБ</th><td>12 275,30</td><td>12 039,52</td></tr></tbody></table><p class="notes">Ракурс и число отрисовок различались. Время измерено на трёх сменах кадра без зарегистрированной работы с конвейерами. Пик памяти относится ко всему запуску.</p></div>
+<details><summary>Предыдущие результаты · 165–166</summary>
 <div class="stats"><table><thead><tr><th scope="col">iPad Pro M5</th><th scope="col">165</th><th scope="col">166</th></tr></thead><tbody><tr><th scope="row">Три смены кадра, с</th><td>24,70</td><td>26,33</td></tr><tr><th scope="row">Списки команд, с</th><td>19,83</td><td>20,40</td></tr><tr><th scope="row">Подготовка отправки, с</th><td>3,90</td><td>5,17</td></tr><tr><th scope="row">Зарегистрировано отрисовок</th><td>7 598</td><td>8 812</td></tr><tr><th scope="row">Пиковая память процесса, МиБ</th><td>12 254,05</td><td>12 275,30</td></tr></tbody></table><p class="notes">В каждом отрезке видны три смены кадра без зарегистрированной работы с конвейерами. Ракурсы различаются. Пик памяти относится ко всему запуску. По трём переходам нельзя оценить стабильную частоту кадров.</p></div>
+</details>
 <details><summary>Предыдущие результаты · 164–165</summary>
 <div class="stats"><table><thead><tr><th scope="col">iPad Pro M5</th><th scope="col">164</th><th scope="col">165</th></tr></thead><tbody><tr><th scope="row">Время до отметки, с</th><td>366,81</td><td>418,58</td></tr><tr><th scope="row">Память на отметке, МиБ</th><td>8 383,23</td><td>8 956,72</td></tr><tr><th scope="row">Пик по замерам бюджета, МиБ</th><td>12 047,20</td><td>12 221,67</td></tr><tr><th scope="row">Пропуски compute за 23 кадра</th><td>479</td><td>0</td></tr><tr><th scope="row">Завершение</th><td>0x80000003</td><td>Лимит памяти</td></tr></tbody></table><p class="notes">Отметка соответствует первому замеру после 65 485 завершённых запросов DirectStorage. Пик взят за весь период наблюдения. Для сравнения взяли первые 23 кадра со 120 и более отрисовками в каждом. В 164 таких отрисовок было 73 295, в 165 — 72 531.</p></div>
 </details>
@@ -124,14 +127,15 @@
 <details><summary>Ранние замеры · 157–159</summary>
 <div class="stats"><table><thead><tr><th scope="col">iPad Pro M5</th><th scope="col">157</th><th scope="col">158</th><th scope="col">159</th></tr></thead><tbody><tr><th scope="row">Начало загрузки¹</th><td>146,27 с</td><td>6,04 с</td><td>6,05 с</td></tr><tr><th scope="row">FPS сцены²</th><td>0,071</td><td>0,068</td><td>0,061</td></tr><tr><th scope="row">Пик памяти (МиБ)</th><td>12 270</td><td>12 224</td><td>12 149</td></tr><tr><th scope="row">Запросы³</th><td>149 893</td><td>125 923</td><td>122 073</td></tr></tbody></table>
 <p class="notes">¹ Первый замер после 4 200 операций. ² Короткие замеры у машины в 157 и 158, в салоне в 159. На улице в 159 получили 0,068 FPS. ³ Последний счётчик завершённых запросов DirectStorage.</p><p>iPadOS остановила все три запуска по лимиту памяти процесса. Содержимое кэша, ракурсы и точки остановки различались. По снижению пика в 159 пока нельзя судить об экономии памяти.</p><a href="../data/madeira.csv" download>Скачать замеры · CSV ↓</a></div></details>
-<p><a href="../data/madeira.csv" download>Скачать замеры до 166 · CSV ↓</a></p>
+<p><a href="../data/madeira.csv" download>Скачать замеры до 167 · CSV ↓</a></p>
 <div class="metrics"><div><small>154 → 157 · Compute</small><h3>Из 641 пропуска осталось 26</h3><p>На первом сопоставимом кадре исчезли все 615 пропусков из-за отсутствующих конвейеров. В 159 осталось 26 пропусков на первом тяжёлом кадре и 1 608 суммарно по 151 отчёту.</p><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/MEASUREMENTS.md#madeira">Методика замеров ↗</a></div>
 <div><small>159 · DirectStorage</small><h3>Вернули WriteWatch</h3><p>Для отслеживаемых страниц вернули файловое хранение. Начальный этап загрузки по-прежнему занял около 6 секунд. До запроса на 17 МиБ, который задержал 157, сборки 158 и 159 не дошли.</p><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/BUILDS.md">История сборок ↗</a></div></div>
 <p class="archive">Ранние замеры · <a href="../data/loading.csv" download>Загрузка 136–139 ↓</a> · <a href="../data/scene.csv" download>Сцена 139 ↓</a></p>
 </section>
 <section class="wrap" id="builds"><div class="headline"><h2>История сборок</h2><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/BUILDS.md">Подробнее ↗</a></div>
 <div class="filters" hidden><button aria-pressed="true">Все сборки</button><button aria-pressed="false">VODKA</button><button aria-pressed="false">Madeira</button><button aria-pressed="false">MacBox</button><button aria-pressed="false">FEX</button><button aria-pressed="false">XMem</button></div>
-<details open data-latest id="build-166"><summary><b>166</b><strong>Камера повернулась к городу</strong><small>Madeira</small></summary><p>Камера повернулась к городу. Позже часть объектов исчезла. Эти кадры исключены из замера скорости. Даже после уменьшения пула координат процесс вновь достиг лимита памяти.</p></details>
+<details open data-latest id="build-167"><summary><b>167</b><strong>Списки команд получили быстрее</strong><small>Madeira</small></summary><p>На M5 снимки подтвердили три изменения кадра с водителем, машиной и улицей. По журналу игры получилось 0,146 FPS, по независимым снимкам 0,139–0,148 FPS. Более поздний кадр с неполным фоном исключён. Система завершила процесс по лимиту памяти.</p></details>
+<details id="build-166"><summary><b>166</b><strong>Камера повернулась к городу</strong><small>Madeira</small></summary><p>Камера повернулась к городу. Позже часть объектов исчезла. Эти кадры исключены из замера скорости. Даже после уменьшения пула координат процесс вновь достиг лимита памяти.</p></details>
 <details id="build-165"><summary><b>165</b><strong>Вернулось освещение улицы</strong><small>Madeira</small></summary><p>В первых 23 кадрах со 120 и более отрисовками число пропущенных вызовов compute упало с 479 в сборке 164 до нуля в 165. Позднее из кадра пропал кузов машины.</p><p>При включении двух вспомогательных шейдеров трассировки драйвер зарегистрировал непустые структуры ускорения. Во всех 49 отчётах насчитали 72 808 отрисовок без пропусков. Ракурсы и длительность запусков различались.</p><p>В 165 последний замер пика памяти задачи показал 12 254,05 МиБ. В момент завершения система зафиксировала 12 288 МиБ. Замеры сделаны в разное время.</p><p>На участках без зарегистрированной работы с конвейерами восемь смен кадра в 164 заняли 37,78 с, три в 165 — 24,70 с. По времени игры это 0,212 и 0,121 кадра/с. Разные ракурсы и объём выборки не позволяют приписать разницу освещению.</p><p>В обоих запусках во время приостановки звука заполнились все 16 слотов микшера. Следующие запросы получили отказ. Восстановление вывода звука ещё предстоит проверить.</p></details>
 <details id="build-164"><summary><b>164</b><strong>Быстрее до контрольной точки</strong><small>Madeira</small></summary><p>Сборка 164 прошла отметку в 65 485 завершённых запросов за 366,81 с. Позже сработала точка останова в гостевой программе.</p><p>К тому времени системный счётчик пика памяти процесса достиг 12 091,47 МиБ. По доступным данным нельзя определить, какое условие вызвало остановку.</p></details>
 <details id="build-163"><summary><b>163</b><strong>Показ остался без подтверждения</strong><small>Madeira</small></summary><p>В короткой пробе не удалось подтвердить вывод изображения на экран. Игрового запуска не было.</p><p>В 164 сохранили тот же набор исполняемых файлов и провели отдельную проверку показа.</p></details>

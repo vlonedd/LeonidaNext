@@ -33,9 +33,9 @@
 <main>
 <div class="hero"><div class="wrap lead">
 <div class="intro">
-<div class="edition"><b>Build 166</b> 24 Dec 2026</div>
+<div class="edition"><b>Build 167</b> 24 Dec 2026</div>
 <h1>GTA 6 <br><em>on iPad</em></h1>
-<p>In build 166 the camera turned from a lit street toward the city. Parts of the scene then disappeared. Three visible changes took 26.33 seconds.</p>
+<p>Three visible changes took 20.56 seconds. We saw the driver and the street, followed by darkening and an incomplete background.</p>
 <p class="status">Player control remains unconfirmed. No playable release.</p>
 <div class="actions"><a href="#latest" class="primary">See what changed <span>↓</span></a><a href="#compare">Before &amp; after <span>→</span></a></div>
 </div>
@@ -48,14 +48,14 @@
 <section class="wrap" id="latest">
 <div class="headline"><h2>Recent builds</h2><a href="#builds">Build log ↓</a></div>
 <div class="recent">
-<article><div class="buildno"><b>166</b><small>Latest on M5</small></div>
+<article><div class="buildno"><b>167</b><small>Latest on M5</small></div>
+<h3>Command lists took less time</h3><p>The three measured intervals included 6,833 draws. Later images showed missing detail, and iPadOS stopped the run at the process memory limit.</p><a href="#build-167">Read the result <span>↘</span></a></article>
+<article><div class="buildno"><b>166</b><small>Street view</small></div>
 <h3>The camera turns toward the city</h3><p>We recorded 41 frames with at least 120 draws each, up from 23. Scene elements disappeared later, and iPadOS stopped the process at its memory limit.</p><a href="#build-166">Read the result <span>↘</span></a></article>
 <article><div class="buildno"><b>165</b><small>Lighting</small></div>
 <h3>Street lighting returns</h3><p>For the first 23 frames with at least 120 draws each, skipped compute dispatches fell from 479 in 164 to zero in 165. The car body disappeared later.</p><a href="#build-165">Read the result <span>↘</span></a></article>
-<article><div class="buildno"><b>164</b><small>Loading</small></div>
-<h3>A faster checkpoint</h3><p>Build 164 passed 65,485 completed storage requests in 366.81 seconds. The guest later stopped at a breakpoint.</p><a href="#build-164">See the timing <span>↘</span></a></article>
 </div>
-<div class="finding"><small>Frame time</small><p>Of <b>26.33 seconds</b> for three visible changes, the CPU spent 20.40 getting command lists ready. The calling thread processed commands for 15.83 of those seconds.</p><a href="#performance">See the measurements ↓</a></div>
+<div class="finding"><small>Frame time</small><p>Of <b>20.56 seconds</b> for three visible changes, 10.33 went to obtaining command lists and 7.51 to preparing submission. The latter includes several CPU operations.</p><a href="#performance">See the measurements ↓</a></div>
 </section>
 <section class="wrap comparison" id="compare" aria-labelledby="compare-title">
 <div class="comparison-copy">
@@ -114,7 +114,10 @@
 </section>
 <section id="performance" class="wrap">
 <div class="headline"><h2>Performance</h2><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/MEASUREMENTS.md">Methodology ↗</a></div>
+<div class="stats"><table><thead><tr><th scope="col">iPad Pro M5</th><th scope="col">166</th><th scope="col">167</th></tr></thead><tbody><tr><th scope="row">Three visible changes, s</th><td>26.33</td><td>20.56</td></tr><tr><th scope="row">Command lists, s</th><td>20.40</td><td>10.33</td></tr><tr><th scope="row">Submission preparation, s</th><td>5.17</td><td>7.51</td></tr><tr><th scope="row">Recorded draws</th><td>8,812</td><td>6,833</td></tr><tr><th scope="row">Peak process memory, MiB</th><td>12,275.30</td><td>12,039.52</td></tr></tbody></table><p class="notes">The camera and number of draws differed. Times cover three changes with no recorded pipeline work. Memory is the peak across the full run.</p></div>
+<details><summary>Earlier results · 165–166</summary>
 <div class="stats"><table><thead><tr><th scope="col">iPad Pro M5</th><th scope="col">165</th><th scope="col">166</th></tr></thead><tbody><tr><th scope="row">Three visible changes, s</th><td>24.70</td><td>26.33</td></tr><tr><th scope="row">Command lists, s</th><td>19.83</td><td>20.40</td></tr><tr><th scope="row">Submission preparation, s</th><td>3.90</td><td>5.17</td></tr><tr><th scope="row">Recorded draws</th><td>7,598</td><td>8,812</td></tr><tr><th scope="row">Peak process memory, MiB</th><td>12,254.05</td><td>12,275.30</td></tr></tbody></table><p class="notes">Each sample covers three visible changes with no recorded pipeline work. The camera angles differ. Memory is the task high-water mark over each run. The brief samples do not establish sustained FPS.</p></div>
+</details>
 <details><summary>Earlier results · 164–165</summary>
 <div class="stats"><table><thead><tr><th scope="col">iPad Pro M5</th><th scope="col">164</th><th scope="col">165</th></tr></thead><tbody><tr><th scope="row">Time at checkpoint, s</th><td>366.81</td><td>418.58</td></tr><tr><th scope="row">Footprint at checkpoint, MiB</th><td>8,383.23</td><td>8,956.72</td></tr><tr><th scope="row">Peak budget sample, MiB</th><td>12,047.20</td><td>12,221.67</td></tr><tr><th scope="row">Compute skips in 23 frames</th><td>479</td><td>0</td></tr><tr><th scope="row">How the run ended</th><td>0x80000003</td><td>Memory limit</td></tr></tbody></table><p class="notes">The checkpoint is the first sample at or above 65,485 completed DirectStorage requests. The peak covers the sampled run. We compared the first 23 recorded frames with at least 120 draws each. They contained 73,295 draws in 164 and 72,531 in 165.</p></div>
 </details>
@@ -124,14 +127,15 @@
 <details><summary>Earlier results · 157–159</summary>
 <div class="stats"><table><thead><tr><th scope="col">iPad Pro M5</th><th scope="col">157</th><th scope="col">158</th><th scope="col">159</th></tr></thead><tbody><tr><th scope="row">Early loading¹</th><td>146.27 s</td><td>6.04 s</td><td>6.05 s</td></tr><tr><th scope="row">Scene FPS²</th><td>0.071</td><td>0.068</td><td>0.061</td></tr><tr><th scope="row">Peak memory (MiB)</th><td>12,270</td><td>12,224</td><td>12,149</td></tr><tr><th scope="row">Storage requests³</th><td>149,893</td><td>125,923</td><td>122,073</td></tr></tbody></table>
 <p class="notes">¹ First sample after 4,200 operations. ² Short samples by the car in 157 and 158, inside it in 159. The street in 159 measured 0.068 FPS. ³ Last observed DirectStorage completions.</p><p>iPadOS stopped all three runs at the process memory limit. Cache contents, camera angles and stopping points varied. The lower peak in 159 alone cannot establish memory savings.</p><a href="data/madeira.csv" download>Download measurements · CSV ↓</a></div></details>
-<p><a href="data/madeira.csv" download>Download data through 166 · CSV ↓</a></p>
+<p><a href="data/madeira.csv" download>Download data through 167 · CSV ↓</a></p>
 <div class="metrics"><div><small>154 → 157 · Compute</small><h3>641 skips fell to 26</h3><p>In the first comparable frame, all 615 skips caused by missing compute pipelines disappeared. Build 159 still had 26 skips in its first heavy frame and 1,608 across 151 reports.</p><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/MEASUREMENTS.md#madeira">Measurement notes ↗</a></div>
 <div><small>159 · DirectStorage</small><h3>WriteWatch is back</h3><p>File backing returned for the tracked pages. The early loading checkpoint stayed near 6 seconds. The 17 MiB request that stalled in 157 never came up in 158 or 159.</p><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/BUILDS.md">Build history ↗</a></div></div>
 <p class="archive">Earlier runs · <a href="data/loading.csv" download>Loading 136–139 ↓</a> · <a href="data/scene.csv" download>Scene 139 ↓</a></p>
 </section>
 <section class="wrap" id="builds"><div class="headline"><h2>Build log</h2><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/BUILDS.md">Full notes ↗</a></div>
 <div class="filters" hidden><button aria-pressed="true">All builds</button><button aria-pressed="false">VODKA</button><button aria-pressed="false">Madeira</button><button aria-pressed="false">MacBox</button><button aria-pressed="false">FEX</button><button aria-pressed="false">XMem</button></div>
-<details open data-latest id="build-166"><summary><b>166</b><strong>The camera turns toward the city</strong><small>Madeira</small></summary><p>The camera turned toward the city. Some objects disappeared later. We excluded those frames from the speed sample. The smaller position pool did not keep the process under its memory limit.</p></details>
+<details open data-latest id="build-167"><summary><b>167</b><strong>Command lists took less time</strong><small>Madeira</small></summary><p>On the M5, captures showed the driver, car and street changing over three intervals. The game reported 0.146 FPS and the independent capture range was 0.139–0.148 FPS. We excluded a later view with missing background. The system ended the run at its process limit.</p></details>
+<details id="build-166"><summary><b>166</b><strong>The camera turns toward the city</strong><small>Madeira</small></summary><p>The camera turned toward the city. Some objects disappeared later. We excluded those frames from the speed sample. The smaller position pool did not keep the process under its memory limit.</p></details>
 <details id="build-165"><summary><b>165</b><strong>Street lighting returns</strong><small>Madeira</small></summary><p>For the first 23 frames with at least 120 draws each, skipped compute dispatches fell from 479 in 164 to zero in 165. The car body disappeared later.</p><p>With both ray tracing helpers enabled, the driver recorded nonempty acceleration structures. All 49 reports together covered 72,808 draws with no recorded skips. Camera positions and run lengths differ.</p><p>The last task ledger sample in 165 was 12,254.05 MiB. The system termination report recorded 12,288 MiB. These readings were taken at different times.</p><p>In windows without recorded pipeline work, eight changes in 164 took 37.78 s and three in 165 took 24.70 s. These give 0.212 and 0.121 frames/s on the guest clock. Different shots and sample sizes prevent attributing the difference to lighting.</p><p>Both runs filled all 16 mixer slots during an interruption. Subsequent requests failed. Audio recovery remains open.</p></details>
 <details id="build-164"><summary><b>164</b><strong>A faster checkpoint</strong><small>Madeira</small></summary><p>Build 164 passed 65,485 completed storage requests in 366.81 seconds. The guest later stopped at a breakpoint.</p><p>The process had reached 12,091.47 MiB on its memory ledger. The available evidence does not identify the condition that triggered the breakpoint.</p></details>
 <details id="build-163"><summary><b>163</b><strong>Display check incomplete</strong><small>Madeira</small></summary><p>The short test lacked confirmation of a displayed image. There was no game run.</p><p>Build 164 retained the same executables and repeated the display check under its own build number.</p></details>

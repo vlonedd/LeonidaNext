@@ -283,3 +283,29 @@ build,device,window,metric,value,unit,scope
 166,iPad Pro M5,12156-12159,draws,8812,calls,Recorded draws in three intervals
 166,iPad Pro M5,12156-12159,generation_changes,6,changes,Changes during these three intervals
 166,iPad Pro M5,12156-12159,completed_buffers,81,buffers,Completed GPU buffers in sampled intervals
+167,iPad Pro M5,DS-65523,elapsed,419.44,s,First observation at or above 65485 completions
+167,iPad Pro M5,DS-65523,phys_footprint,8824.53,MiB,Nearby budget sample
+167,iPad Pro M5,DS-101132,elapsed,747.45,s,First sample at or above 100000 completions
+167,iPad Pro M5,DS-101132,phys_footprint,11368.13,MiB,Nearby budget sample
+167,iPad Pro M5,observed_run,last_storage_count,111264,requests,Last completed request count in observer
+167,iPad Pro M5,observed_run,peak_sampled_footprint,11906.38,MiB,Frequent budget samples
+167,iPad Pro M5,observed_run,peak_ledger_footprint,12039.52,MiB,Task high-water mark
+167,iPad Pro M5,observed_run,jit_generation_changes,177,changes,After initial grant
+167,iPad Pro M5,observed_run,frame_records,49,rows,Selected log rows
+167,iPad Pro M5,observed_run,draws,99606,calls,Recorded draws across these rows
+167,iPad Pro M5,observed_run,compute_skips,0,calls,Indirect compute
+167,iPad Pro M5,observed_run,mesh_skips,0,calls,Indirect mesh
+167,iPad Pro M5,observed_run,direct_failures,0,calls,Direct failures counted separately
+167,iPad Pro M5,first_23_heavy,draws,85227,calls,First 23 reports with at least 120 draws each
+167,iPad Pro M5,first_23_heavy,compute_skips,0,calls,All indirect compute skips in first 23 heavy reports
+167,iPad Pro M5,task_observer,peak_sampled_footprint,11922.67,MiB,Lower frequency task samples
+167,iPad Pro M5,13190-13193,interval_time,20559233,us,Guest time across the intervals
+167,iPad Pro M5,13190-13193,command_prefix,10325711,us,Includes inline work and waiting
+167,iPad Pro M5,13190-13193,gpu_span_sum,622044421,ns,Recorded GPU spans may overlap
+167,iPad Pro M5,13190-13193,visible_rate_low,0.138811,Hz,Lower bound from capture interval
+167,iPad Pro M5,13190-13193,visible_rate_high,0.147617,Hz,Upper bound from capture interval
+167,iPad Pro M5,13190-13193,inline_processing,4763651,us,Calling thread work within command prefix
+167,iPad Pro M5,13190-13193,submission_prep,7507210,us,Preparation after obtaining lists
+167,iPad Pro M5,13190-13193,draws,6833,calls,Recorded draws in three intervals
+167,iPad Pro M5,13190-13193,generation_changes,6,changes,Changes during these three intervals
+167,iPad Pro M5,13190-13193,completed_buffers,75,buffers,Completed GPU buffers in sampled intervals
