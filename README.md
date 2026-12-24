@@ -2,17 +2,17 @@
 
 # LeonidaNext — GTA 6 on iPad Pro M5
 
-**Build 167 results　·　24 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
+**Build 168 results　·　24 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
 
-**The opening cutscene took 20.56 seconds for three visible changes on iPad Pro M5.** The driver, red car and street were visible. The image darkened and part of the background later disappeared. iPadOS ended the run at its memory limit.
+**The opening cutscene ran at about 0.110 FPS across four visible changes on iPad Pro M5.** The camera moved from the street to the red car. The image later turned nearly white. The measured sequence ends before that transition.
 
-| Cutscene · 167 | Command list preparation | End of run |
+| Cutscene · 168 | Submission preparation | End of run |
 | :--- | :--- | :--- |
-| **0.146 FPS** · 3 visible changes | **3.44 s** of 6.85 s per frame | **12 GiB** · iPadOS process limit |
+| **0.110 FPS** · 4 visible changes | **2.94 s** of 9.11 s per frame | **12 GiB** · iPadOS process limit |
 
-**Less time getting command lists, more time preparing submission.** In the two short samples, command lists took 10.33 seconds in 167 and 20.40 in 166. Submission preparation rose from 5.17 to 7.51 seconds. The camera and draw counts differed. These samples cannot isolate the effect of one change.
+**Preparing the submission took longer than getting the command lists.** Across four intervals the game spent 11.75 seconds preparing the submission and 7.91 seconds obtaining lists. We traced much of the preparation time to assembling upload data and submitting copies.
 
-The game used an extended thread-local storage slot. The standard access path let the driver batch commands and skip repeated state changes. Independent captures put the visible rate between 0.139 and 0.148 FPS. A sustained rate remains unverified.
+The previous sample averaged 6.85 seconds per frame. Build 168 averaged 9.11 seconds with a different draw workload. Independent screen captures put the new sample at 0.109–0.112 FPS. Memory pressure ended the run.
 
 **Device captures · Build 157** — Select a frame to open the full image.
 

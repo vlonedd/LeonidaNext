@@ -366,3 +366,23 @@ In 167, intervals ending at 13191–13193 took 8.716, 7.455 and 4.388 seconds. T
 A separate comparison used matching worker limits and 8,812 vs 9,230 draws. The sampled low-memory handler range fell from 3.154–3.162 million in 166 to 1.597–1.606 million in 167. Only 167 counted full descriptor reads. These handler totals include other accesses.
 
 Для отдельного сравнения с одинаковыми пределами числа переводчиков взяли 8 812 и 9 230 отрисовок. По меткам обработчика низкого окна количество обращений снизилось с 3,154–3,162 млн в 166 до 1,597–1,606 млн в 167. Счётчик полных чтений дескриптора был только в 167. В окно входят и другие обращения.
+
+## 168 · Car sequence / Серия у автомобиля
+
+| M5 | 167 | 168 |
+|---|---:|---:|
+| Visible changes / Смены кадра | 3 | 4 |
+| Guest duration, s / Время игры, с | 20.559 | 36.435 |
+| Mean interval, s / Среднее на кадр, с | 6.853 | 9.109 |
+| Screen capture bounds, FPS / Границы по снимкам | 0.139–0.148 | 0.109–0.112 |
+| Getting lists, s / Получение списков, с | 10.326 | 7.912 |
+| Caller work within lists, s / Работа вызывающего внутри получения, с | 4.764 | 5.427 |
+| Submission preparation, s / Подготовка отправки, с | 7.507 | 11.753 |
+| GPU spans, s / Сумма интервалов GPU, с | 0.622 | 0.846 |
+| Draws / Отрисовки | 6,833 | 12,359 |
+| Recorded skips / Пропуски в журнале | 0 | 0 |
+| Peak memory, MiB / Пик памяти, МиБ | 12,039.52 | 12,147.41 |
+
+Times cover the whole sample except the mean. GPU work may overlap. Memory covers each full run. The game log showed no new pipeline work in either sample. Neither sample establishes sustained FPS. For equal scene steps 11–13, submission preparation took 5.168 s in 166 and 4.533 s in 167. The 7.507 s in 167 came from later steps 21–23. At these later steps in 168, upload block assembly occupied 5.833 s across 30 calls. Different workloads prevent isolating a single change.
+
+Время приведено за всю серию, кроме среднего. Работа GPU может перекрываться. Пик памяти измерен за весь запуск. В обеих сериях игра не зарегистрировала новой работы с конвейерами. Устойчивую частоту пока не подтвердили. На одинаковых шагах 11–13 подготовка отправки заняла 5,168 с в 166 и 4,533 с в 167. Время 7,507 с в 167 относится к более поздним шагам 21–23. На тех же поздних шагах в 168 сборка блоков для загрузки заняла 5,833 с за 30 вызовов. Разная нагрузка не позволяет выделить эффект одного изменения.
