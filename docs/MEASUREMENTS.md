@@ -137,6 +137,37 @@ Four consecutive screen captures per run showed changes outside the interface. N
 
 В каждой серии на четырёх последовательных снимках менялись области за пределами интерфейса. За три интервала гостевой журнал не зарегистрировал работы компилятора конвейеров. Счётчики CPU относятся ко всему процессу. Времена GPU могут перекрываться, измерения охватили 81 и 87 завершений командных буферов. Складывать эти значения со временем кадра нельзя. В эпизодах у автомобиля отличались ограничения числа рабочих потоков и наборы команд.
 
+### 159 · Command timing / Время обработки команд
+
+| iPad Pro M5 | 157 | 158 | 159 |
+|---|---:|---:|---:|
+| Timed initial output, bytes | 275,150,733 | 275,150,733 | 275,150,733 |
+| Time to queue head 4,206, s | 146.270 | 6.044 | 6.046 |
+| Process footprint near 65,485 completions, MiB | 8,398.09 | 8,697.40 | 8,425.08 |
+| Near 90,000 completions, MiB | 10,291.30 | 10,349.94 | 10,304.44 |
+| Near 107,000 completions, MiB | 10,943.38 | 11,699.72 | 11,195.09 |
+| Indirect compute skips on first heavy frame | 26 | 26 | 26 |
+| Last sampled completions | 149,893 | 125,923 | 122,073 |
+| Peak footprint in task ledger, MiB | 12,270.44 | 12,223.73 | 12,148.58 |
+| Minimum sampled headroom, MiB | 39.87 | 181.16 | 266.11 |
+
+Build 159 restored file backing for the watched window and changed the order of writes within pages. In the first sample, 3,676 transfers took that path. The 17 MiB job from 157 did not recur. The lower recorded peak does not establish a saving. All three runs hit the process memory limit at different stages.
+
+В 159 вернули файловое размещение окна WriteWatch и изменили порядок записи внутри страниц. В первом срезе этим путём прошли 3 676 переносов. Запрос на 17 МиБ из 157 не повторился. Меньший зарегистрированный пик не доказывает экономию. Все три запуска достигли лимита памяти на разных стадиях.
+
+| 159 · Two intervals per sample | Street 12675–12677 | Car 12678–12680 |
+|---|---:|---:|
+| Guest time, s | 29.469 | 32.677 |
+| USB observation range, FPS | 0.0662–0.0696 | 0.0596–0.0620 |
+| Command list prefix, s | 15.948 | 25.253 |
+| Submission preparation, s | 10.186 | 5.135 |
+| Process CPU across threads, s | 146.086 | 159.844 |
+| Sum of completed GPU spans, ms | 238.05 | 249.00 |
+
+Each row of measurements uses three distinct captures and two guest intervals free of recorded pipeline work. CPU deltas cover all threads between native encoding boundaries. GPU intervals can overlap. Short samples cover different camera angles. Of 5,944 recorded device interface queries, none requested the Madeira unified memory interface. There were no alias calls. One 174 MiB upload used the same storage at the Metal boundary.
+
+Для каждого замера проверили три разных снимка и два интервала без зарегистрированной работы над конвейерами. Время CPU охватывает все потоки между соседними отметками кодирования. Интервалы GPU могут перекрываться. У коротких выборок разные ракурсы. Среди 5 944 запросов интерфейсов устройства нет запроса объединённой памяти Madeira. Вызовов создания таких отображений нет. Один буфер загрузки на 174 МиБ использовал ту же память на границе Metal.
+
 ## Next run
 
 For the next graphics comparison, record the following together.

@@ -7,6 +7,10 @@
 > **Project scope**  
 > This is a public research log. There is no playable release, IPA, game executable or source distribution here. All measurements are project observations pending independent reproduction.
 
+## 24 December 2026 · Build 159
+
+**Fast loading with WriteWatch restored.** On iPad Pro M5 the first sample after 4,200 timed operations came at 6.05 s, down from 146.27 s in build 157. The characters reached the car. An indoor shot followed the credits. Lighting still drops out on some frames. Inside the car, two visible changes took 32.68 s with no new guest pipeline requests. iPadOS stopped the process at its memory limit. The last sample showed 122,073 completed storage requests, compared with 149,893 in reference build 157. Cache state and loading order varied.
+
 ## 24 December 2026 · Build 158
 
 **Faster loading, earlier memory limit.** The first frame sample after 4,200 timed storage operations arrived in 6.04 s, down from 146.27 s. The car scene still took about 15 seconds per frame. The game reached the city credits, then iPadOS stopped it at the process memory limit. The last sample showed 125,923 completed requests, down from 149,893 in build 157. Build 157 remains the reference for scene progress. Cache contents differed between runs.
@@ -42,6 +46,7 @@ Select any capture for the original **2048 × 1411** image.
 | 156 | All five graphics checks and the memory tests passed on M5. Standalone replay stopped at the first game compute pipeline because the test skipped shader replacement setup. No game run. |
 | 157 | Standalone replay built 13 Metal pipelines in 37.46 s. In the separate game run, skipped indirect compute commands fell from 641 in 154 to 26 in the first comparable frame. The scene appeared on screen. |
 | 158 | Three intervals by the car took 43.81 s. The first comparable frame still had 26 skipped indirect compute calls. The highest recorded process footprint was 12,223.73 MiB. |
+| 159 | 87,502 mesh commands encoded. All 793 pipeline requests completed. The first heavy frame still had 26 indirect compute skips. |
 
 [Build notes](docs/BUILDS.md#madeira) · [What ready means](docs/MEASUREMENTS.md#madeira) · [Run data (CSV)](data/madeira.csv)
 

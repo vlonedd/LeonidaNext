@@ -66,3 +66,38 @@ build,device,window,metric,value,unit,scope
 158,iPad Pro M5,final_observation,mesh_encoded,58392,calls,Last periodic driver summary
 158,iPad Pro M5,final_observation,mesh_skipped,0,calls,Two mesh checks only
 158,iPad Pro M5,final_observation,last_completed_present_buffer,12534,frame,Completion timestamp is distinct from display
+159,iPad Pro M5,initial_storage,output,275150733,bytes,4200 timed operations
+159,iPad Pro M5,initial_storage,first_frame_sample,6046277,us,Queue head 4206 and no active jobs
+159,iPad Pro M5,initial_storage,worker_copy_sum,1645928200,ns,Worker intervals overlap
+159,iPad Pro M5,initial_storage,cache_at_entry,8436,MiB,On disk
+159,iPad Pro M5,initial_storage,watched_transfers,3676,calls,Page ordered writes
+159,iPad Pro M5,first_comparable_frame,recorded_draws,11444,calls,Guest frame 12656
+159,iPad Pro M5,first_comparable_frame,indirect_compute_skips,26,calls,Setup or dispatch
+159,iPad Pro M5,first_comparable_frame,skips_without_ready_pipeline,0,calls,Indirect
+159,iPad Pro M5,matched_154_failures,deferred_compute_ready,201,requests,Across the run
+159,iPad Pro M5,street_2_intervals,guest_time,29468542,us,Frames 12675 to 12677
+159,iPad Pro M5,street_2_intervals,estimated_cutscene_fps,0.067869,FPS,Two intervals with three changing captures
+159,iPad Pro M5,street_2_intervals,visible_rate_lower,0.066170,FPS,USB observation window
+159,iPad Pro M5,street_2_intervals,visible_rate_upper,0.069574,FPS,USB observation window
+159,iPad Pro M5,street_2_intervals,prefix,15948154,us,Caller including waits
+159,iPad Pro M5,street_2_intervals,list_change_wait,8569809,us,Included in prefix
+159,iPad Pro M5,street_2_intervals,submission_preparation,10186202,us,Guest counters
+159,iPad Pro M5,street_2_intervals,process_cpu,146.085794,s,All threads between native encoding markers
+159,iPad Pro M5,street_2_intervals,gpu_span_sum,238049062,ns,Overlaps possible
+159,iPad Pro M5,car_2_intervals,guest_time,32676827,us,Frames 12678 to 12680
+159,iPad Pro M5,car_2_intervals,estimated_cutscene_fps,0.061205,FPS,Two intervals with three changing captures
+159,iPad Pro M5,car_2_intervals,visible_rate_lower,0.059643,FPS,USB observation window
+159,iPad Pro M5,car_2_intervals,visible_rate_upper,0.062044,FPS,USB observation window
+159,iPad Pro M5,car_2_intervals,prefix,25252740,us,Caller including waits
+159,iPad Pro M5,car_2_intervals,list_change_wait,24782730,us,Included in prefix
+159,iPad Pro M5,car_2_intervals,submission_preparation,5135221,us,Guest counters
+159,iPad Pro M5,car_2_intervals,process_cpu,159.843793,s,All threads between native encoding markers
+159,iPad Pro M5,car_2_intervals,gpu_span_sum,249003637,ns,Overlaps possible
+159,iPad Pro M5,final_observation,device_interface_queries,5944,calls,Highest reported cumulative count
+159,iPad Pro M5,final_observation,uma_queries,0,calls,Gameplay only
+159,iPad Pro M5,final_observation,retired,122073,requests,Last complete storage sample
+159,iPad Pro M5,final_observation,peak_phys_footprint,12148.58,MiB,Task ledger
+159,iPad Pro M5,final_observation,min_sampled_headroom,266.11,MiB,Periodic samples
+159,iPad Pro M5,final_observation,mesh_encoded,87502,calls,Encoding count only
+159,iPad Pro M5,final_observation,mesh_skipped,0,calls,Two driver checks
+159,iPad Pro M5,final_observation,last_completed_present_buffer,12701,frame,Completion alone does not prove a visible change
