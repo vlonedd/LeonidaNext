@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GTA 6 on iPad Pro M5 — LeonidaNext</title>
-<meta name="description" content="See how far GTA VI runs locally on an iPad Pro M5. Four original opening cutscene captures, load times, rendering faults and Metal tests.">
+<meta name="description" content="See how far GTA VI runs locally on an iPad Pro M5. Six device captures, Madeira on Metal, memory limits and the latest results through build 156.">
 <meta name="theme-color" content="#100c17">
 <link rel="icon" href="assets/mark.svg">
 <link rel="canonical" href="https://vlonedd.github.io/LeonidaNext/">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="ru" href="https://vlonedd.github.io/LeonidaNext/ru/">
 <link rel="alternate" hreflang="x-default" href="https://vlonedd.github.io/LeonidaNext/">
 <meta property="og:title" content="GTA 6 on iPad Pro M5 — LeonidaNext">
-<meta property="og:description" content="See how far GTA VI runs locally on an iPad Pro M5. Four original opening cutscene captures, load times, rendering faults and Metal tests.">
+<meta property="og:description" content="See how far GTA VI runs locally on an iPad Pro M5. Six device captures, Madeira on Metal, memory limits and the latest results through build 156.">
 <meta property="og:url" content="https://vlonedd.github.io/LeonidaNext/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://vlonedd.github.io/LeonidaNext/assets/skyline.webp">
@@ -30,9 +30,9 @@
 </div></header>
 <main>
 <div class="hero"><div class="wrap">
-<div class="tag">On-device research</div>
+<div class="tag">24 Dec 2026 · Build 156</div>
 <h1>GTA 6<br><em>on iPad</em></h1>
-<p>An iPad Pro M5 reached the opening cutscene of GTA VI locally. Dialogue appears, but much of the scene is missing.</p>
+<p>GTA VI runs locally on an iPad Pro M5. Build 139 showed fragments of scenery. With Madeira, build 154 reached the opening credits over a black screen.</p>
 <div class="actions"><a href="#captures" class="primary">View captures <span>↓</span></a><a href="#builds">Explore builds <span>→</span></a></div>
 </div></div>
 <section id="captures" class="wrap">
@@ -45,11 +45,15 @@
 <img src="assets/captures/136-dialogue.webp" width="2048" height="1411" alt="The first subtitle appears. The character is still missing most of its geometry."><span aria-hidden="true">⤢</span></a>
 <figcaption><small>VODKA 136</small><h3>First dialogue</h3><p>The first subtitle appears. The character is still missing most of its geometry.</p></figcaption></figure><figure><a class="frame" href="assets/captures/139-dialogue.webp" aria-label="Enlarge · Camera shift">
 <img src="assets/captures/139-dialogue.webp" width="2048" height="1411" alt="A different run shows another line of dialogue. Fragments of objects float above the horizon."><span aria-hidden="true">⤢</span></a>
-<figcaption><small>VODKA 139</small><h3>Camera shift</h3><p>A different run shows another line of dialogue. Fragments of objects float above the horizon.</p></figcaption></figure></div>
+<figcaption><small>VODKA 139</small><h3>Camera shift</h3><p>A different run shows another line of dialogue. Fragments of objects float above the horizon.</p></figcaption></figure><figure><a class="frame" href="assets/captures/154-dialogue.webp" aria-label="Enlarge · Dialogue on black">
+<img src="assets/captures/154-dialogue.webp" width="2048" height="1411" alt="Madeira shows the first subtitle. The palms visible in earlier builds are gone."><span aria-hidden="true">⤢</span></a>
+<figcaption><small>Madeira 154</small><h3>Dialogue on black</h3><p>Madeira shows the first subtitle. The palms visible in earlier builds are gone.</p></figcaption></figure><figure><a class="frame" href="assets/captures/154-credits.webp" aria-label="Enlarge · Opening credits">
+<img src="assets/captures/154-credits.webp" width="2048" height="1411" alt="After five lines of dialogue, pink credits appear. The 3D scene is still missing."><span aria-hidden="true">⤢</span></a>
+<figcaption><small>Madeira 154</small><h3>Opening credits</h3><p>After five lines of dialogue, pink credits appear. The 3D scene is still missing.</p></figcaption></figure></div>
 </section>
 <section id="performance" class="wrap">
 <div class="headline"><h2>Performance</h2><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/MEASUREMENTS.md">Methodology ↗</a></div>
-<div class="metrics"><div><small>DirectStorage · Loading</small><h3>23.8% less time to checkpoint</h3>
+<div class="metrics"><div><small>Madeira 154 → 155 · Compute</small><h3>201 rejected requests now pass</h3><p>We matched the first heavy batch by content. In 155, all 680 requests reached D3D12 ready status, including all 201 that failed in 154. Metal could still compile them on first use.</p><a href="data/madeira.csv" download>Madeira data · CSV ↓</a></div><div><small>Madeira 154 · Memory</small><h3>12,288 MiB peak footprint</h3><p>After 128,908 DirectStorage requests, iPadOS ended the process at its memory limit. Build 155 stopped earlier in the scene when the game watchdog fired. Its lower peak cannot establish memory savings.</p><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/MEASUREMENTS.md#madeira">Compare runs ↗</a></div><div><small>DirectStorage · Loading</small><h3>23.8% less time to checkpoint</h3>
 <p>Time to complete 65,485 requests on the same iPad Pro M5. Memory use overlapped at this point.</p>
 <div class="chart"><div>136<i></i> 667.1 s</div><div>139<i></i> 508.6 s</div></div>
 <a href="data/loading.csv" download>Loading data · CSV ↓</a></div>
@@ -58,10 +62,14 @@
 <a href="data/scene.csv" download>Scene data · CSV ↓</a></div></div>
 </section>
 <section class="wrap" id="builds"><div class="headline"><h2>Build log</h2><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/BUILDS.md">Full notes ↗</a></div>
-<div class="filters" hidden><button aria-pressed="true">All builds</button><button aria-pressed="false">VODKA</button><button aria-pressed="false">MacBox</button><button aria-pressed="false">FEX</button><button aria-pressed="false">XMem</button></div>
-<details ><summary><b>145–151</b><strong>Black frames and memory tracking</strong><small>MacBox</small></summary><p>Build 145 displayed black frames. In 150 the GPU wrote to 1,025 disjoint pages, but a one-byte CPU write marked four pages. The log ends with a retest planned for 151.</p></details><details ><summary><b>140–143</b><strong>Native Metal mesh tests</strong><small>MacBox</small></summary><p>Direct and indirect mesh draws matched in a small device test. Build 143 also passed the two-page write check. The full scene still needs a separate test.</p></details><details open><summary><b>139</b><strong>Opening scene reached again</strong><small>VODKA</small></summary><p>The game accepted one press of A. The loading artwork appeared 15 seconds later. The game reached dialogue, passed 107,063 storage requests and returned to the launcher after a 32 MiB upload allocation failed.</p></details><details ><summary><b>137–138</b><strong>Testing CPU translation</strong><small>FEX</small></summary><p>Larger JIT buffers reduced buffer changes but raised peak memory. Four threads helped when the code fit in the buffer and hurt when it did not.</p></details><details ><summary><b>136</b><strong>First visible dialogue</strong><small>VODKA</small></summary><p>Two subtitles appeared and the camera moved. iPadOS ended the process after 104,753 completed requests. The largest sampled footprint was 12,257.72 MiB.</p></details><details ><summary><b>126–128</b><strong>Writing to mapped files</strong><small>XMem</small></summary><p>An unaligned 1 MiB write rose from 520 ms to 43 seconds in build 127. Keeping new writes in RAM brought it back to 521 ms in 128.</p></details>
+<div class="filters" hidden><button aria-pressed="true">All builds</button><button aria-pressed="false">VODKA</button><button aria-pressed="false">Madeira</button><button aria-pressed="false">MacBox</button><button aria-pressed="false">FEX</button><button aria-pressed="false">XMem</button></div>
+<details open data-latest><summary><b>156</b><strong>Replay stopped at the first game pipeline</strong><small>Madeira</small></summary><p>The M5 passed five graphics checks and the memory tests. Validating 13 records and 16 shader containers took 97 ms. Replay then stopped because the test skipped shader replacement setup. The game did not run.</p></details>
+<details><summary><b>155</b><strong>The game watchdog fired</strong><small>Madeira</small></summary><p>The game stopped after 913 seconds before a confirmed 3D frame. About 30 seconds passed after the last recorded compute wait. The cause of the stall remains open.</p></details>
+<details><summary><b>154</b><strong>Five subtitles and the opening credits</strong><small>Madeira</small></summary><p>The game passed player selection and reached the credits on Metal. The background stayed black. The roughly 30 presentations per second came from the loading screen.</p></details>
+<details><summary><b>152–153</b><strong>From a Metal heap to shader conversion</strong><small>Madeira</small></summary><p>Build 152 called a Metal feature unavailable on iPadOS 26.2. A standard heap let 153 reach 8,993 storage requests before the shader converter stopped the run.</p></details>
+<details ><summary><b>145–151</b><strong>Black frames and memory tracking</strong><small>MacBox</small></summary><p>Build 145 displayed black frames. In 150 the GPU wrote to 1,025 disjoint pages, but a one-byte CPU write marked four pages. The log ends with a retest planned for 151.</p></details><details ><summary><b>140–143</b><strong>Native Metal mesh tests</strong><small>MacBox</small></summary><p>Direct and indirect mesh draws matched in a small device test. Build 143 also passed the two-page write check. The full scene still needs a separate test.</p></details><details><summary><b>139</b><strong>Opening scene reached again</strong><small>VODKA</small></summary><p>The game accepted one press of A. The loading artwork appeared 15 seconds later. The game reached dialogue, passed 107,063 storage requests and returned to the launcher after a 32 MiB upload allocation failed.</p></details><details ><summary><b>137–138</b><strong>Testing CPU translation</strong><small>FEX</small></summary><p>Larger JIT buffers reduced buffer changes but raised peak memory. Four threads helped when the code fit in the buffer and hurt when it did not.</p></details><details ><summary><b>136</b><strong>First visible dialogue</strong><small>VODKA</small></summary><p>Two subtitles appeared and the camera moved. iPadOS ended the process after 104,753 completed requests. The largest sampled footprint was 12,257.72 MiB.</p></details><details ><summary><b>126–128</b><strong>Writing to mapped files</strong><small>XMem</small></summary><p>An unaligned 1 MiB write rose from 520 ms to 43 seconds in build 127. Keeping new writes in RAM brought it back to 521 ms in 128.</p></details>
 </section>
-<section class="wrap last"><small>Next experiment</small><h2>Restore the missing geometry</h2><p>Keep the startup path from build 139 and test Madeira’s Metal renderer at the same camera angle. Compare characters, lighting, memory use and displayed frames before testing player control.</p>
+<section class="wrap last"><small>Next experiment</small><h2>Restore the missing geometry</h2><p>Find where the scene turns black by checking depth, color and compute output. Time Metal compilation separately from queue waits and verify the result on the iPad.</p>
 <a href="https://github.com/vlonedd/LeonidaNext/blob/main/README.md">Read the research log ↗</a></section>
 </main>
 <footer><div class="wrap"><a href="#top" class="logo"><img src="assets/mark.svg" width="36" height="34" alt="">LeonidaNext</a><p>Independent research. No playable release or game files. Unaffiliated with Rockstar Games or Take-Two Interactive. The sunset is cover art. Device captures are shown separately.</p><a href="#top">Back to top ↑</a></div></footer>

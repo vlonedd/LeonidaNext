@@ -2,12 +2,12 @@
 
 # Opening scene · Первая сцена
 
-**iPad Pro M5 / 23 December 2026 / VODKA**  
-Four 2048 × 1411 WebP captures, preserved as supplied. Select a frame for the original. The overlay, touch controls and exposure defects are part of the captures.
+**iPad Pro M5 / 23–24 December 2026 / VODKA + Madeira**  
+Six 2048 × 1411 WebP captures, preserved as supplied. Select a frame for the original. The overlay, touch controls and exposure defects are part of the captures.
 
-Четыре кадра с iPad без обрезки и коррекции цвета. Первые три относятся к сборке 136. Четвёртый сделан в отдельном запуске 139. Интервалы между снимками нельзя использовать для расчёта FPS.
+Шесть кадров с iPad без обрезки и коррекции цвета. Первые три относятся к сборке 136. Четвёртый сделан в отдельном запуске 139. Два последних сняты 24 декабря в 154. Интервалы между снимками нельзя использовать для расчёта FPS.
 
-[01 · Exposure](#01--exposure) · [02 · Horizon](#02--horizon) · [03 · Dialogue](#03--dialogue) · [04 · Camera](#04--camera)
+[01 · Exposure](#01--exposure) · [02 · Horizon](#02--horizon) · [03 · Dialogue](#03--dialogue) · [04 · Camera](#04--camera) · [05 · Subtitle](#05--subtitle) · [06 · Credits](#06--credits)
 
 ## 01 · Exposure
 
@@ -41,12 +41,28 @@ Four 2048 × 1411 WebP captures, preserved as supplied. Select a frame for the o
 
 Ракурс и реплика сменились. Передний план по-прежнему почти пустой. Для оценки улучшения графики нужны снимки в одной и той же точке диалога.
 
+## 05 · Subtitle
+
+[![Build 154. A white subtitle at the bottom of a black frame with the touch controls and performance overlay.](../assets/captures/154-dialogue.webp)](../assets/captures/154-dialogue.webp)
+
+**154 · 24 December · 04:49:35 device time.** Madeira displayed the first subtitle. The overlay reported 1,657 pipelines ready. No characters or environment are visible behind the text.
+
+На iPad появилась первая реплика. На панели видно 1 657 готовых конвейеров. Фон за субтитрами остаётся чёрным.
+
+## 06 · Credits
+
+[![Build 154. Pink character art credits on the right over a black background.](../assets/captures/154-credits.webp)](../assets/captures/154-credits.webp)
+
+**154 · 24 December · 04:55:41 device time.** After five lines of dialogue, pink credits appeared on the right. The overlay reported 1,772 pipelines ready. The game continued loading after this capture.
+
+После пяти реплик справа появились розовые титры. На панели видно 1 772 готовых конвейера. После этого снимка загрузка продолжалась.
+
 ## Reading the overlay · Как читать панель
 
 The ready count describes pipelines available at the instant of capture. It says little about whether the pipelines required for a particular draw succeeded. The rounded FPS display can read zero during long intervals. The [timing table](MEASUREMENTS.md#frames) uses separate run measurements.
 
 Число готовых конвейеров не показывает, сколько команд реально исполнилось. При длинных паузах на панели виден ноль FPS. Замер 0,09 кадра/с сделан отдельно по серии кадров.
 
-[SHA-256 for the four published files](../data/captures.sha256) · [Build history](BUILDS.md)
+[SHA-256 for the six published files](../data/captures.sha256) · [Build history](BUILDS.md)
 
 The hashes identify these published copies. They cannot independently establish when or where a frame was captured.

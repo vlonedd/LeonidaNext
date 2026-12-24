@@ -65,8 +65,38 @@ The run reached the opening dialogue again and passed the final recorded request
 
 **Вывод.** В 143 прошёл конкретный тест записи в две страницы. В 150 проверялся другой случай. Чёрный экран в 145 не входит в сравнение производительности катсцены.
 
-## Next comparison · Следующее сравнение
+<a id="madeira"></a>
 
-The proposed Madeira experiment keeps 139 as the reference. The first comparison should cover the same dialogue, camera angle, visible geometry, process footprint and time between displayed frames. A successful game run through this path has yet to be documented.
+## 152–156 · Madeira on Metal / Madeira и Metal
 
-План — сравнить графический путь Madeira с контрольной 139 на том же фрагменте диалога. Результат интеграции пока открыт.
+We kept the VODKA executable from build 139 and changed the D3D12 renderer. These runs used the same iPad Pro M5 with iPadOS 26.2. The MacBox tests above used a separate graphics path.
+
+| Build | Milestone | What stopped the run or remains to check |
+| --- | --- | --- |
+| 152 | Five GPU checks passed. The game selected the M5 and created a D3D12 device. | A call to `supportsPlacementSparse` failed on iPadOS 26.2 before the first frame. |
+| 153 | A standard Metal heap passed all 12 readbacks. The game progressed to 8,993 completed storage requests. | Metal Shader Converter stopped the run after 123 s. |
+| 154 | With `LARP_PLAIN_INTS=1`, the game passed PLAYER A and reached [dialogue and credits](GALLERY.md#05--subtitle). | Scenery disappeared. The OS ended the process at its memory limit after 128,908 requests. |
+| 155 | Support for longer root signatures let D3D12 accept all 201 previously failing compute requests in the matched batch. | The game watchdog ended the run after 913 s. The cause of the preceding stall remains open. |
+| 156 | The M5 passed five GPU checks, all 12 test frames and the memory checks. The test verified 13 pipeline records and 16 shader containers in 97 ms. | Standalone replay stopped at the first game compute pipeline. The test skipped initialization of the shader replacement directory. The game was never launched. |
+
+### What failed in the standalone test
+
+The 13 selected records included eight earlier failures and the last compute request before the stall. The 97 ms measured input validation only. The test stopped before it could replay the first of those game pipelines. All 197 shader replacement files matched the local set. The test had skipped opening their directory. The next step is to repeat the test with the same initialization as the game.
+
+### Why a ready pipeline can still stall
+
+In 155, VODKA could mark a D3D12 object ready while Madeira still had to build its Metal pipeline. In one batch, four workers compiled 37 pipelines. The run did not record the duration. About 30 seconds elapsed between the last logged compute wait ending and the watchdog report. We still need to account for that interval.
+
+Build 156 separates queue waits, compilation and execution. It also tests earlier compute compilation and checks whether Wine actually maps the requested buffers to a file. The earlier driver counter covered 251 MiB of buffers that Metal accepted. It could not establish how much physical memory this saved.
+
+### Что изменилось на iPad
+
+В 152 запуск прервал вызов Metal, недоступный на iPadOS 26.2. В 153 перешли на обычную графическую кучу и дошли до ошибки конвертера шейдеров. В 154 после изменения целочисленных вычислений игра прошла выбор игрока, показала [диалог и титры](GALLERY.md#05--subtitle). За текстом оставался чёрный фон. При пике 12 288 МиБ система завершила процесс по лимиту памяти.
+
+В первой тяжёлой серии 154 мы насчитали 201 отказ. В 155 создание объектов D3D12 удалось во всех этих случаях. При первом обращении Madeira ещё могла компилировать конвейер Metal. В одном пакете четыре потока собрали 37 конвейеров. Сколько это заняло, журнал 155 не показывает. Примерно через 30 с после окончания последнего зарегистрированного ожидания compute сработал игровой таймер зависания. Причина самой паузы пока неизвестна.
+
+В 156 раздельно измеряем ожидание очереди, компиляцию и исполнение команд. Для пробы на M5 выбрали 13 конвейеров из кэша, включая восемь прежних отказов и последний запрос compute перед остановкой. На M5 прошли все пять графических проверок, 12 тестовых кадров и проверки памяти. Сверка 13 записей и 16 контейнеров заняла 97 мс. Проба остановилась на первом игровом конвейере compute. Все 197 файлов замен шейдеров совпали с локальными, но проба не открыла их каталог. Следующий шаг — повторить тест со штатной инициализацией. Игру в 156 не запускали.
+
+Отдельно проверяем, какие буферы Wine действительно разместил в файле. Счётчик 154 учёл 251 МиБ принятых Metal буферов. Реальную экономию памяти ещё нужно измерить.
+
+[Measurements / Замеры](MEASUREMENTS.md#madeira) · [CSV](../data/madeira.csv)

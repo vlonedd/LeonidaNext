@@ -7,7 +7,8 @@ build,device,window,metric,value,unit,scope
 136,iPad Pro M5,run,peak_sampled_footprint,12257.72,MiB,Sample maximum before termination
 136,iPad Pro M5,run,completed_directstorage_requests,104753,requests,Last confirmed total
 139,iPad Pro M5,13777,direct_mesh_failures,933,calls,Direct draws only
-139,iPad Pro M5,13777,indirect_mesh_requests,3206,requests,Outcomes not established
+139,iPad Pro M5,13777,indirect_mesh_skips,3206,calls,Mesh support unavailable - subset of 3218 indirect skips
+139,iPad Pro M5,13777,indirect_other_skips,12,calls,Other causes
 139,iPad Pro M5,13778-13780,frame_rate,0.090,fps,Partial scene - no new pipeline builds recorded
 139,iPad Pro M5,13778-13780,deferred_lists_share,74.5,percent,Processing and waiting combined
 139,iPad Pro M5,13785,frame_duration,109.88,s,Includes stalls

@@ -39,7 +39,7 @@ section#captures{padding-top:34px}
 .headline a,.metrics a,.last a,footer a:not(.logo),dialog a{color:var(--accent);font-size:14px;font-weight:bold}
 section a:hover,footer a:hover,dialog a:hover{color:#ffcf88}
 h2{font-size:clamp(35px,3.4vw,55px);line-height:1.14;letter-spacing:-.03em;transform:skew(-7deg);margin-left:.05em}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .frame{position:relative;display:block;overflow:hidden;border-radius:14px;background:#292032}
 .frame img{width:100%;height:auto;display:block;transition:transform .3s}
 .frame:hover img{transform:scale(1.04)}

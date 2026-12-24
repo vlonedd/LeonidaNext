@@ -4,9 +4,30 @@
 
 [Project website](https://vlonedd.github.io/LeonidaNext/) · [Русская версия](README.ru.md)  ·  [Frame gallery](docs/GALLERY.md)  ·  [Build history](docs/BUILDS.md)  ·  [Measurements](docs/MEASUREMENTS.md)
 
+> **Project scope**  
+> This is a public research log. There is no playable release, IPA, game executable or source distribution here. All measurements are project observations pending independent reproduction.
+
+## 24 December 2026 · Testing Madeira on Metal
+
+**Build 154 reached five lines of dialogue and the opening credits.** We kept the VODKA executable from 139 and switched the D3D12 renderer to Madeira. The text advanced, but the palms and fragments of scenery visible in 139 disappeared. The background stayed black. We have no reliable scene FPS for this run.
+
+| 154 · First subtitle | 154 · Opening credits |
+| --- | --- |
+| [![A subtitle appears at the bottom of a black screen.](assets/captures/154-dialogue.webp)](assets/captures/154-dialogue.webp) | [![Pink credits appear on the right. Characters and scenery are missing.](assets/captures/154-credits.webp)](assets/captures/154-credits.webp) |
+
+| Build | What we observed on the M5 |
+| --- | --- |
+| 154 | iPadOS ended the process at its memory limit after 128,908 DirectStorage requests. Peak process footprint reached 12,288 MiB. |
+| 155 | All 201 compute pipelines that failed in the first heavy batch of 154 reached `ready` in D3D12. Metal could still compile them on first use. The game's watchdog stopped the run after 913 seconds, before a confirmed 3D frame. |
+| 156 | All five graphics checks and the memory tests passed on M5. Standalone replay stopped at the first game compute pipeline because the test skipped shader replacement setup. No game run. |
+
+[Build notes](docs/BUILDS.md#madeira) · [What ready means](docs/MEASUREMENTS.md#madeira) · [Run data (CSV)](data/madeira.csv)
+
+## 23 December · The scene in builds 136 and 139
+
 On **23 December 2026**, a physical iPad Pro M5 reached the opening cutscene of *Grand Theft Auto VI*. Two lines of dialogue appeared. The camera moved and the lighting changed. The iPad ran the game and rendered the frames locally, without a video stream from a PC, console or cloud service.
 
-**The opening scene renders only in part.** Characters and much of the environment are missing, bright areas are blown out, and individual frames can take seconds. We have yet to demonstrate free movement in the game world.
+**The opening scene rendered only in part.** Characters and much of the environment are missing, bright areas are blown out, and individual frames can take seconds. We have yet to demonstrate free movement in the game world.
 
 | Build 136 · First line of dialogue | Build 139 · A later camera angle |
 | --- | --- |
@@ -14,16 +35,13 @@ On **23 December 2026**, a physical iPad Pro M5 reached the opening cutscene of 
 
 *Select either frame for the full 2048 × 1411 capture. These are two separate runs at different points in the dialogue. The [gallery](docs/GALLERY.md) includes the earlier overexposed frames.*
 
-> **Project scope**  
-> This is a public research log. There is no playable release, IPA, game executable or source distribution here. All measurements are project observations pending independent reproduction.
-
 ## What works on the device?
 
 | Stage | Result | Evidence |
 | --- | --- | --- |
 | Game startup | Reached | The x64 game advanced to the player selection screen. |
 | Controller input | Reached | Build 139 accepted one press of A. The loading artwork appeared 15.077 seconds later. |
-| Asset loading | Reached | At least 107,063 DirectStorage requests completed in 139. |
+| Asset loading | Reached | At least 107,063 DirectStorage requests completed in 139 and 128,908 in 154. |
 | Opening cutscene | Partial | Two different subtitles, changed camera angle, palm trees and fragments of foreground objects. |
 | Mesh rendering | Separate test passed | MacBox 140 and 141 passed the device tests. Direct and indirect mesh draws matched in the baseline pixel check. |
 | Complete characters and scenery | Open | Missing geometry and exposure errors remain visible. |
@@ -39,7 +57,7 @@ At the same loading checkpoint, build 139 arrived **2 minutes 38.5 seconds earli
 
 ### Why does the scene still look broken?
 
-On frame **13,777** in build 139, all **933 direct draw failures** involved mesh pipelines. The graphics path reported mesh support as unavailable. We also counted 3,206 indirect mesh requests. Their outcomes need separate tracking. A single object can require several draws, so these counters cannot tell us how many objects are missing.
+On frame **13,777** in build 139, all **933 direct draw failures** involved mesh pipelines. The graphics path reported mesh support as unavailable. A later review linked 3,206 of 3,218 skipped indirect commands to missing mesh support. The other 12 had a different cause. A single object can require several draws, so these counters cannot tell us how many objects are missing.
 
 The next question is whether a working mesh pipeline passes the right geometry, materials and depth information to the rest of the frame. A pixel match in a small device test only answers part of that question.
 
@@ -63,18 +81,18 @@ Build 139 displayed **0.090 FPS** across frames **13,778–13,780**, about 11 se
 | Wine and FEX | Provide the Windows runtime environment and translate x86-64 CPU instructions for Arm. |
 | VODKA | Handles the game-facing compatibility layer in the build 139 baseline. |
 | DirectStorage and XMem | Stream assets and manage how memory pages are mapped and shared. |
-| Graphics | The baseline reaches dialogue. The separate MacBox path demonstrated Metal mesh draws. The planned Madeira experiment will test D3D12 on Metal with the existing game startup path. |
+| Graphics | The baseline reaches dialogue. The separate MacBox path demonstrated Metal mesh draws. Builds 152–156 pair the existing startup path with Madeira for D3D12 on Metal. |
 
 ### What happened after the cutscene?
 
 - **136** ended after 104,753 completed requests. The OS recorded `MEMORY_HIGHWATER`. The largest sampled footprint was 12,257.72 MiB. The exact value at termination is unknown.
 - **139** passed that checkpoint. Metal later failed to grow a graphics heap and a 32 MiB upload allocation failed. The game returned to the launcher. The available system logs did not establish a Jetsam termination for this run.
 
-The [build history](docs/BUILDS.md) covers the earlier memory experiments, the CPU scaling tests and the separate Metal work through build 151.
+The [build history](docs/BUILDS.md) covers the earlier memory experiments, the CPU scaling tests and the separate Metal work through build 156.
 
 ## What counts as progress next?
 
-1. **Preserve startup.** Reach the same player prompt, loading artwork and dialogue with the candidate renderer on the M5.
+1. **Locate the stall.** Time Metal compilation, queue waits and command execution separately on the M5.
 2. **Restore geometry.** Compare the same camera angle across runs. Check the character silhouette, nearby objects, depth and lighting alongside direct and indirect draw outcomes.
 3. **Stay within memory limits.** Track process footprint, remaining headroom and allocation failures through the end of the scene. Check whether moving cold data to storage introduces stalls.
 4. **Measure displayed frames.** Report sustained intervals, missing draws and compilation stalls separately. Keep black frames and loading screens out of gameplay FPS.
@@ -93,7 +111,7 @@ Please include the build, hardware, scene, cache state, number of displayed fram
 
 ## Русский
 
-23 декабря 2026 года на iPad Pro M5 удалось дойти до первых реплик вступительной сцены. В [русской версии](README.ru.md) собраны кадры, история экспериментов, причины остановок и план проверки Metal.
+23 декабря 2026 года на iPad Pro M5 удалось дойти до первых реплик вступительной сцены. В [русской версии](README.ru.md) собраны кадры, история экспериментов, причины остановок и результаты проверки Madeira.
 
 ---
 

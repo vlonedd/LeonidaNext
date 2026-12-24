@@ -25,7 +25,7 @@ The difference is 667.1 − 508.6 = **158.5 seconds**. Dividing by 667.1 gives a
 | --- | --- | --- |
 | 136 · 13,979 | 16.605 s between two calls to `Present` | 14.671 s in the deferred command-list counter. Work and waits overlap with other threads. A previously started pipeline finished within this frame. |
 | 136 · 13,982 | 107.55 s pause | At least one thread was waiting for a pipeline during 96.30 s. The figure covers intervals with any waiter. |
-| 139 · 13,777 | 933 direct mesh failures and 3,206 indirect mesh requests | Outcomes for the indirect requests were not established. Adding both counts would exaggerate confirmed failures. |
+| 139 · 13,777 | 933 direct mesh failures and 3,218 skipped indirect commands | A later review attributed 3,206 indirect skips to missing mesh support. The other 12 had a different cause. |
 | 139 · 13,778–13,780 | 0.090 FPS and 74.5% in deferred command processing and waiting | Three partial frames with no new pipeline builds recorded. This is too short to estimate sustained performance. |
 | 139 · 13,785 | 109.88 s frame | Pipeline waits appeared in 210 of 214 observations. A sample count does not directly measure seconds of blocking. |
 
@@ -46,6 +46,28 @@ In build 136 the largest sampled footprint was 12,257.72 MiB. Subtracting this f
 In build 139 the sample at 91,645 completions was 11,051.3 MiB. Comparing this one sample to the peak of 136 would overstate the evidence for a memory improvement.
 
 **По-русски.** Замер запаса на одной стадии нельзя переносить на момент следующего выделения памяти. Причину отказа буфера на 32 МиБ нужно устанавливать по данным непосредственно до и после запроса.
+
+<a id="madeira"></a>
+
+## Madeira · 24 December 2026
+
+| Build | Process footprint near 65,485 requests | First heavy batch of deferred compute requests | Run outcome |
+| --- | ---: | --- | --- |
+| 139 | 8,872.88 MiB at 65,584 | No matched sample | Partial scenery |
+| 154 | 8,511.19 MiB at 65,586 | 201 failed out of 654 | Text over black, then Jetsam |
+| 155 | 8,404.47 MiB at first crossing | 680 ready out of 680 | Game watchdog before first confirmed 3D frame |
+
+**Matching requests.** We matched pipeline descriptions by content across builds. All 201 requests rejected in the 154 batch were ready in 155. These 201 are part of the 680. Madeira may compile a native pipeline later, so this count alone cannot show whether a dispatch ran or a pixel changed.
+
+**Skipped commands.** Frame 16,015 in 154 recorded 641 skipped indirect compute commands. Of these, 615 lacked a ready pipeline. The remaining 26 are unresolved. One pipeline can serve many commands. We do not know how many skips were resolved because 155 stopped before finishing the corresponding work.
+
+**Timing and memory.** The roughly 30 presentations per second in 154 came from loading artwork. The dialogue captures lack reliable display timestamps. The 12,288 MiB peak in 154 and 11,068 MiB in 155 describe runs that ended at different stages. The 106.72 MiB difference near the loading checkpoint predates the memory changes in 156.
+
+**Как читать сравнение.** У 155 на близкой отметке загрузки процесс занимал на 106,72 МиБ меньше, чем у 154. Изменения памяти 156 в этих запусках ещё не участвовали. Пики сравнивать напрямую нельзя, поскольку 155 завершилась раньше по ходу сцены. Около 30 показов в секунду в 154 относятся к иллюстрации загрузки. У кадров с репликами нет надёжных меток показа.
+
+На кадре 16 015 сборки 154 мы насчитали 641 пропуск косвенных команд compute. В 615 случаях отсутствовал готовый конвейер. Ещё 26 случаев требуют проверки. В 155 статус `ready` получили все 680 запросов первой тяжёлой серии, в том числе 201 ранее отклонённый запрос. Один конвейер может обслуживать много команд. Сколько пропусков удалось устранить, пока неизвестно.
+
+[Download madeira.csv / Скачать замеры](../data/madeira.csv)
 
 ## Next run
 

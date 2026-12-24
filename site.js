@@ -34,7 +34,7 @@ buttons.forEach((button, index) => button.onclick = () => {
   buttons.forEach(b => b.setAttribute('aria-pressed', String(button === b)))
   document.querySelectorAll('#builds details').forEach(entry => {
     entry.hidden = index !== 0 && button.textContent !== entry.querySelector('small').textContent
-    if (!entry.hidden) entry.open = index !== 0 || entry.querySelector('b').textContent === '139'
+    if (!entry.hidden) entry.open = index !== 0 || entry.hasAttribute('data-latest')
   })
 })
 const lang = document.querySelector('.lang')
