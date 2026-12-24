@@ -114,3 +114,13 @@ The last completed presentation command buffer was 14,858. The guest had started
 Отдельно проверяем, какие буферы Wine действительно разместил в файле. Счётчик 154 учёл 251 МиБ принятых Metal буферов. Реальную экономию памяти ещё нужно измерить.
 
 [Measurements / Замеры](MEASUREMENTS.md#madeira) · [CSV](../data/madeira.csv)
+
+## 158 · Loading and memory / Загрузка и память
+
+The first frame sample after 4,200 timed storage operations arrived in 6.04 s, down from 146.27 s. The car scene still took about 15 seconds per frame. The game reached the city credits, then iPadOS stopped it at the process memory limit. The last sample showed 125,923 completed requests, down from 149,893 in build 157. Build 157 remains the reference for scene progress. Cache contents differed between runs.
+
+Build 158 kept the 139 guest and the Madeira renderer. File backing for the watched CPU window was off. The separate upload, readback and default buffer options stayed on. The first comparable frame logged 10,237 draws and 26 skipped indirect compute calls. All 201 requests rejected in 154 reached ready status. Lighting and geometry remain incomplete. No player control was demonstrated.
+
+Первый замер с ненулевым номером кадра после 4 200 операций загрузки пришёл через 6,04 с вместо 146,27 с. В эпизоде у машины на кадр всё ещё уходило около 15 секунд. Игра дошла до титров на фоне города, затем iPadOS завершила процесс по лимиту памяти. В последнем замере завершено 125 923 запроса против 149 893 в сборке 157. Сборка 157 остаётся контрольной по прохождению сцены. Содержимое кэша в двух запусках отличалось.
+
+В 158 сохранены гостевая программа 139 и графический модуль Madeira. Файловое размещение области CPU с отслеживанием записи отключили. Настройки отдельных буферов загрузки, чтения и основной памяти GPU остались включены. На первом сопоставимом кадре зарегистрировано 10 237 отрисовок и 26 пропусков косвенных команд compute. Готовы все 201 запроса, отклонённые в 154. Часть геометрии и освещения отсутствует. Управление персонажем пока не подтверждено.

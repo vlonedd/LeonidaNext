@@ -57,6 +57,7 @@ In build 139 the sample at 91,645 completions was 11,051.3 MiB. Comparing this o
 | 154 | 8,511.19 MiB at 65,586 | 201 failed out of 654 | Text over black, then Jetsam |
 | 155 | 8,404.47 MiB at first crossing | 680 ready out of 680 | Game watchdog before first confirmed 3D frame |
 | 157 | 8,398.09 MiB at 65,585 | All 680 requests from 155 became ready across multiple frames | Street, dialogue and credits, then Jetsam |
+| 158 | 8,697.40 MiB at 65,559 | 679 requests on the first heavy frame, all 680 from 155 ready across the run | City credits, then process memory limit |
 
 **Matching requests.** We matched pipeline descriptions by content across builds. All 201 requests rejected in the 154 batch were ready in 155. These 201 are part of the 680. Madeira may compile a native pipeline later, so this count alone cannot show whether a dispatch ran or a pixel changed.
 
@@ -106,6 +107,35 @@ The 11,219 MiB figure refers to the first credits checkpoint. The highest record
 От кадра 14 779 до 14 782 три интервала заняли 42,046512 с. На сетке из 14 229 точек вне интерфейса и субтитров последовательно изменились 2 908, 3 357 и 3 930 точек. Для зачёта требовалось изменение хотя бы одного канала на восемь уровней. На получение готовой части командных списков пришлось 22,73 с, на подготовку отправки — 15,51 с. Работа других потоков может перекрываться с этими интервалами.
 
 У запроса DirectStorage 144 874 чтение заняло 1,79 мс, распаковка 17 МиБ — 191,663 с. В это время игра продолжала формировать кадры. После первых титров максимум учёта процесса вырос до 12 270,44 МиБ. Минимальный измеренный запас равен 39,87 МиБ. Это разные показатели, точного замера в момент завершения нет. В последней сводке драйвера зафиксированы 81 380 закодированных mesh-команд без пропусков по двум проверкам mesh. Корректность каждого объекта требует отдельной проверки.
+
+### 158 · Loading, cutscene and memory / Загрузка, катсцена и память
+
+| iPad Pro M5 | 157 | 158 |
+| --- | ---: | ---: |
+| Initial storage cache, MiB | 7,035 | 8,243 |
+| First nonzero guest frame sample, s | 146.270 | 6.044 |
+| Time at first sample past 65,485 retired, s | 701.852 | 426.996 |
+| Retired at that sample | 65,585 | 65,559 |
+| Car scene, three guest intervals, s | 42.047 | 43.810 |
+| Visible changes per second from capture timing | 0.0708–0.0750 | 0.0679–0.0701 |
+| Command list prefix, s | 22.727 | 22.770 |
+| Within prefix, waiting for list changes, s | 22.393 | 22.370 |
+| Submission preparation, s | 15.510 | 17.279 |
+| Nearby process CPU time across threads, s | 200.09 | 215.05 |
+| Duration of process counter window, s | 42.445 | 43.689 |
+| GPU durations summed across nearby completions, s | 0.401 | 0.448 |
+| First comparable frame, indirect compute skips | 26 | 26 |
+| Highest recorded process ledger peak, MiB | 12,270.44 | 12,223.73 |
+| Lowest sampled headroom, MiB | 39.87 | 181.16 |
+| Last observed completed storage requests | 149,893 | 125,923 |
+
+The first samples had the same 275,150,733 output bytes across 4,200 timed operations. The queue head was 4,206 in both runs. File backing of the watched window was disabled in 158. Copy time summed across workers fell from 562.55 s to 0.33 s. Cache contents and capture timing also differed. Both runs ended at the process memory limit. Build 158 stopped before the 17 MiB request seen in 157. Its lower recorded peak cannot establish memory savings.
+
+Four consecutive screen captures per run showed changes outside the interface. No guest pipeline work was recorded in those three intervals. The CPU counters cover the entire process. GPU durations can overlap and the counts cover 81 and 87 buffer completions. Neither measure can be added to frame time. The car sequences used different worker limits and contain different draws.
+
+В первых замерах совпали объём вывода 275 150 733 байта, число операций с замерами времени 4 200 и номер головы очереди 4 206. В 158 отключили файловое размещение области с отслеживанием записи. Суммарное время копирования по потокам упало с 562,55 до 0,33 с. Отличались также состояние кэша и моменты замеров. Оба запуска завершились по лимиту памяти процесса. В 158 до запроса на 17 МиБ из 157 не дошли. Экономия памяти по разнице пиков не доказана.
+
+В каждой серии на четырёх последовательных снимках менялись области за пределами интерфейса. За три интервала гостевой журнал не зарегистрировал работы компилятора конвейеров. Счётчики CPU относятся ко всему процессу. Времена GPU могут перекрываться, измерения охватили 81 и 87 завершений командных буферов. Складывать эти значения со временем кадра нельзя. В эпизодах у автомобиля отличались ограничения числа рабочих потоков и наборы команд.
 
 ## Next run
 

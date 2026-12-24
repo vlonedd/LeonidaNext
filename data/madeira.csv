@@ -43,3 +43,26 @@ build,device,window,metric,value,unit,scope
 157,iPad Pro M5,final_observation,mesh_encoded,81380,calls,Last periodic driver summary
 157,iPad Pro M5,final_observation,mesh_skipped,0,calls,Two mesh checks only
 157,iPad Pro M5,final_observation,last_completed_present_buffer,14858,frame,Not a display timestamp
+158,iPad Pro M5,initial_storage,output,275150733,bytes,4200 timed operations
+158,iPad Pro M5,initial_storage,first_frame_sample,6043781,us,Queue head 4206 and no active work
+158,iPad Pro M5,initial_storage,worker_copy_sum,333419100,ns,Worker intervals overlap
+158,iPad Pro M5,initial_storage,cache_at_entry,8243,MiB,On disk
+158,iPad Pro M5,first_comparable_frame,recorded_draws,10237,calls,Guest frame 12488
+158,iPad Pro M5,first_comparable_frame,indirect_compute_skips,26,calls,Setup or dispatch
+158,iPad Pro M5,first_comparable_frame,skips_without_ready_pipeline,0,calls,Same two categories as 157
+158,iPad Pro M5,matched_154_failures,deferred_compute_ready,201,requests,Across the run
+158,iPad Pro M5,cutscene_3_intervals,guest_time,43810426,us,Frames 12498 to 12501
+158,iPad Pro M5,cutscene_3_intervals,estimated_cutscene_fps,0.068477,FPS,Three guest intervals with four changing captures
+158,iPad Pro M5,cutscene_3_intervals,visible_rate_lower,0.067918,FPS,USB observation window
+158,iPad Pro M5,cutscene_3_intervals,visible_rate_upper,0.070084,FPS,USB observation window
+158,iPad Pro M5,cutscene_3_intervals,prefix,22769674,us,Caller including waits
+158,iPad Pro M5,cutscene_3_intervals,list_change_wait,22370106,us,Included in prefix
+158,iPad Pro M5,cutscene_3_intervals,submission_preparation,17278727,us,Guest counters
+158,iPad Pro M5,cutscene_3_intervals,process_cpu,215.052544,s,Across threads over a nearby 43.689 second interval
+158,iPad Pro M5,cutscene_3_intervals,gpu_span_sum,448382586,ns,87 nearby completed command buffers with possible overlap
+158,iPad Pro M5,final_observation,retired,125923,requests,Last DirectStorage sample
+158,iPad Pro M5,final_observation,peak_phys_footprint,12223.73,MiB,Highest recorded process ledger peak
+158,iPad Pro M5,final_observation,min_sampled_headroom,181.16,MiB,At a sampling instant before termination
+158,iPad Pro M5,final_observation,mesh_encoded,58392,calls,Last periodic driver summary
+158,iPad Pro M5,final_observation,mesh_skipped,0,calls,Two mesh checks only
+158,iPad Pro M5,final_observation,last_completed_present_buffer,12534,frame,Completion timestamp is distinct from display
