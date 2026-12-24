@@ -1,11 +1,48 @@
+[![LeonidaNext · GTA 6 · iPad Pro M5](assets/leonida.svg)](https://vlonedd.github.io/LeonidaNext/)
+
 # LeonidaNext — GTA 6 on iPad Pro M5
 
-**GTA VI on iPad Pro M5** · Local execution on iPadOS · Experimental
+**Build 159　·　24 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
 
-[Project website](https://vlonedd.github.io/LeonidaNext/) · [Русская версия](README.ru.md)  ·  [Frame gallery](docs/GALLERY.md)  ·  [Build history](docs/BUILDS.md)  ·  [Measurements](docs/MEASUREMENTS.md)
+An iPad Pro M5 is rendering the opening of Grand Theft Auto VI locally. **Build 159 reached the interior after the credits.** In the car, each frame took about 16 seconds. Lighting is incomplete and we have yet to confirm player control.
 
-> **Project scope**  
-> This is a public research log. There is no playable release, IPA, game executable or source distribution here. All measurements are project observations pending independent reproduction.
+**Device captures · Build 157** — Select a frame to open the full image.
+
+| 157 · Street view | 157 · Driver and dialogue | 157 · After the credits |
+| --- | --- | --- |
+| [![Build 157 on iPad Pro M5. A character seen from behind stands beside a red sedan, with palm trees and lit windows across the street.](assets/captures/157-scene.webp)](assets/captures/157-scene.webp) | [![Build 157. A close view through the side window of the red sedan shows the driver at the wheel. A subtitle appears below.](assets/captures/157-driver.webp)](assets/captures/157-driver.webp) | [![Two dark silhouettes against a pink and blue sky after the credits, with a subtitle across the bottom.](assets/captures/157-after-credits.webp)](assets/captures/157-after-credits.webp) |
+
+[**Slide between 154 and 157 →**](https://vlonedd.github.io/LeonidaNext/#compare) · [All captures](docs/GALLERY.md) · [Build history](docs/BUILDS.md) · [Measurements](docs/MEASUREMENTS.md)
+
+> Independent compatibility research. No playable release, game files, IPA or source distribution.
+
+## What changed
+
+- **159 · Two characters and a new interior.** Both characters appear by the car. After the credits, the camera reveals a person behind a counter. Lighting still drops out.
+- **158 · Faster early loading.** The first 4,200 storage operations took about 6 seconds, down from 146. The car scene still took about 15 seconds per frame.
+- **157 · The street comes into view.** In build 154 the credits sat on black. Now the street, car and palms are visible, and the city lights shine through the credits.
+
+### On the same iPad Pro M5
+
+| Metric | 157 | 158 | **159** |
+| :--- | ---: | ---: | ---: |
+| Early loading¹ | 146.27 s | 6.04 s | **6.05 s** |
+| Scene FPS² | 0.071 | 0.068 | **0.061** |
+| Peak memory (MiB) | 12,270 | 12,224 | **12,149** |
+| Storage requests³ | 149,893 | 125,923 | **122,073** |
+
+¹ First sample after 4,200 operations. ² Short samples by the car in 157 and 158, inside it in 159. The street in 159 measured 0.068 FPS. ³ Last observed DirectStorage completions.
+
+iPadOS stopped all three runs at the process memory limit. Cache contents, camera angles and stopping points varied. The lower peak in 159 alone cannot establish memory savings.
+
+[CSV · Madeira](data/madeira.csv)　 / 　[Interactive comparison](https://vlonedd.github.io/LeonidaNext/#performance)
+
+### Where the frame time goes
+
+In the car, the submission thread spent **24.78 of 32.68 seconds** waiting for command lists across two frame intervals. The next test will measure this wait and check the image on the M5 with the scheduler change enabled.
+
+<details>
+<summary><b>Technical notes · Builds 154–159</b></summary>
 
 ## 24 December 2026 · Build 159
 
@@ -24,14 +61,6 @@ In 39 heavy frame intervals across builds 157–159, the submitting thread spent
 ## 24 December 2026 · Build 157 renders the street scene
 
 **For the first time in our Madeira runs, a character and the street are visible together.** The camera moves to the driver. After the credits, two silhouettes appear against the sky. The iPad Pro M5 rendered all three views locally.
-
-| 157 · Street view | 157 · Driver and dialogue | 157 · After the credits |
-| --- | --- | --- |
-| [![Build 157 on iPad Pro M5. A character seen from behind stands beside a red sedan, with palm trees and lit windows across the street.](assets/captures/157-scene.webp)](assets/captures/157-scene.webp) | [![Build 157. A close view through the side window of the red sedan shows the driver at the wheel. A subtitle appears below.](assets/captures/157-driver.webp)](assets/captures/157-driver.webp) | [![Two dark silhouettes against a pink and blue sky after the credits, with a subtitle across the bottom.](assets/captures/157-after-credits.webp)](assets/captures/157-after-credits.webp) |
-
-**[Drag to compare builds 154 and 157](https://vlonedd.github.io/LeonidaNext/#compare)** · Watch the night skyline appear behind the same opening credits.
-
-Select any capture for the original **2048 × 1411** image.
 
 **About 14 seconds per frame (0.071 FPS)** in the sequence by the car. We matched four captures to the log across three consecutive intervals without new pipeline compilation. Player control remains unverified.
 
@@ -56,6 +85,11 @@ Select any capture for the original **2048 × 1411** image.
 
 [Build notes](docs/BUILDS.md#madeira) · [What ready means](docs/MEASUREMENTS.md#madeira) · [Run data (CSV)](data/madeira.csv)
 
+</details>
+
+<details>
+<summary><b>Archive · Early VODKA runs 136 and 139</b></summary>
+
 ## 23 December · The scene in builds 136 and 139
 
 On **23 December 2026**, a physical iPad Pro M5 reached the opening cutscene of *Grand Theft Auto VI*. Two lines of dialogue appeared. The camera moved and the lighting changed. The iPad ran the game and rendered the frames locally, without a video stream from a PC, console or cloud service.
@@ -67,18 +101,6 @@ On **23 December 2026**, a physical iPad Pro M5 reached the opening cutscene of 
 | [![Build 136. A subtitle and palm trees are visible, but the foreground is mostly dark.](assets/captures/136-dialogue.webp)](assets/captures/136-dialogue.webp) | [![Build 139. The subtitle changes, with disconnected shapes above a dark foreground.](assets/captures/139-dialogue.webp)](assets/captures/139-dialogue.webp) |
 
 *Select either frame for the full 2048 × 1411 capture. These are two separate runs at different points in the dialogue. The [gallery](docs/GALLERY.md) includes the earlier overexposed frames.*
-
-## What works on the device?
-
-| Stage | Result | Evidence |
-| --- | --- | --- |
-| Game startup | Reached | The x64 game advanced to the player selection screen. |
-| Controller input | Reached | Build 139 accepted one press of A. The loading artwork appeared 15.077 seconds later. |
-| Asset loading | Reached | At least 107,063 DirectStorage requests completed in 139 and 128,908 in 154. |
-| Opening cutscene | Partial | Build 157 shows a character, a red sedan, palms and a building with lit windows. |
-| Mesh rendering | Separate test passed | MacBox 140 and 141 passed the device tests. Direct and indirect mesh draws matched in the baseline pixel check. |
-| Complete characters and scenery | Open | We need more camera angles to check geometry and lighting. |
-| Player-controlled gameplay | Open | No verified sequence of free movement yet. |
 
 ## What changed between builds 136 and 139?
 
@@ -106,6 +128,14 @@ Build 139 displayed **0.090 FPS** across frames **13,778–13,780**, about 11 se
 
 [Frame data (CSV)](data/scene.csv) · [Timing and memory notes](docs/MEASUREMENTS.md)
 
+### What happened after the cutscene?
+
+- **136** ended after 104,753 completed requests. The OS recorded `MEMORY_HIGHWATER`. The largest sampled footprint was 12,257.72 MiB. The exact value at termination is unknown.
+- **139** passed that checkpoint. Metal later failed to grow a graphics heap and a 32 MiB upload allocation failed. The game returned to the launcher. The available system logs did not establish a Jetsam termination for this run.
+
+
+</details>
+
 ## How the experiment is put together
 
 | Layer | Role |
@@ -114,22 +144,7 @@ Build 139 displayed **0.090 FPS** across frames **13,778–13,780**, about 11 se
 | Wine and FEX | Provide the Windows runtime environment and translate x86-64 CPU instructions for Arm. |
 | VODKA | Handles the game-facing compatibility layer in the build 139 baseline. |
 | DirectStorage and XMem | Stream assets and manage how memory pages are mapped and shared. |
-| Graphics | The baseline reaches dialogue. The separate MacBox path demonstrated Metal mesh draws. Builds 152–157 pair the existing startup path with Madeira for D3D12 on Metal. |
-
-### What happened after the cutscene?
-
-- **136** ended after 104,753 completed requests. The OS recorded `MEMORY_HIGHWATER`. The largest sampled footprint was 12,257.72 MiB. The exact value at termination is unknown.
-- **139** passed that checkpoint. Metal later failed to grow a graphics heap and a 32 MiB upload allocation failed. The game returned to the launcher. The available system logs did not establish a Jetsam termination for this run.
-
-The [build history](docs/BUILDS.md) covers the earlier memory experiments, the CPU scaling tests and the separate Metal work through build 157.
-
-## What counts as progress next?
-
-1. **Locate the stall.** Time Metal compilation, queue waits and command execution separately on the M5.
-2. **Check geometry in motion.** Compare the same camera angle across runs. Check the character silhouette, nearby objects, depth and lighting alongside direct and indirect draw outcomes.
-3. **Stay within memory limits.** Track process footprint, remaining headroom and allocation failures through the end of the scene. Check whether moving cold data to storage introduces stalls.
-4. **Measure displayed frames.** Report sustained intervals, missing draws and compilation stalls separately. Keep black frames and loading screens out of gameplay FPS.
-5. **Demonstrate player control.** Record a continuous sequence from the end of the opening scene to a visible response to movement and camera input.
+| Graphics | The baseline reaches dialogue. The separate MacBox path demonstrated Metal mesh draws. Builds 152–159 pair the existing startup path with Madeira for D3D12 on Metal. |
 
 ## Questions
 
@@ -141,10 +156,6 @@ Build 139 used FEX to translate x86-64 instructions on the device. A native Meta
 
 **Can I compare these numbers with another device?**  
 Please include the build, hardware, scene, cache state, number of displayed frames and memory metric. The [measurement notes](docs/MEASUREMENTS.md) explain why those details matter. If you open an issue, share only anonymized measurements. Keep game files, credentials, device identifiers and raw logs private.
-
-## Русский
-
-В сборке 157 на iPad Pro M5 видны персонаж и улица из вступительной сцены. В [русской версии](README.ru.md) собраны кадры, история экспериментов, причины остановок и результаты проверки Madeira.
 
 ---
 

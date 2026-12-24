@@ -100,3 +100,43 @@ function initComparison(section) {
 }
 const comparison = document.getElementById('compare')
 if (comparison) initComparison(comparison)
+
+// The featured shots reuse the corresponding gallery originals and captions.
+const viewer = document.querySelector('.viewer')
+if (viewer && dialog.showModal) {
+  const shot = viewer.querySelector('.screen')
+  const photo = shot.querySelector('img')
+  const switcher = viewer.querySelector('.switch')
+  const picks = frames.filter(f => f.closest('.spotlight'))
+  const updateShot = index => {
+    const n = (index + picks.length) % picks.length
+    const pick = picks[n]
+    shot.href = pick.href
+    photo.src = pick.href
+    photo.alt = pick.querySelector('img').alt
+    const pad = x => String(x).padStart(2, '0')
+    viewer.querySelector('strong').textContent = pad(n+1) + ' / ' + pad(picks.length) + '　' + pick.closest('figure').querySelector('h3').textContent
+    return n
+  }
+  let pos = updateShot(0)
+  switcher.hidden = false
+  switcher.children[0].onclick = () => { pos = updateShot(pos-1) }
+  switcher.children[1].onclick = () => { pos = updateShot(pos+1) }
+  shot.onclick = e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+    e.preventDefault()
+    display(frames.indexOf(picks[pos]))
+    dialog.showModal()
+  }
+}
+
+function showBuild(hash) {
+  if (!/^#build-[0-9]+$/.test(hash)) return
+  const entry = document.getElementById(hash.slice(1))
+  if (!entry) return
+  if (entry.hidden) buttons[0].click()
+  entry.open = true
+}
+document.querySelectorAll('.recent a').forEach(a => a.onclick = () => showBuild(a.hash))
+window.addEventListener('hashchange', () => showBuild(location.hash))
+showBuild(location.hash)
