@@ -67,6 +67,21 @@ In build 139 the sample at 91,645 completions was 11,051.3 MiB. Comparing this o
 
 На кадре 16 015 сборки 154 мы насчитали 641 пропуск косвенных команд compute. В 615 случаях отсутствовал готовый конвейер. Ещё 26 случаев требуют проверки. В 155 статус `ready` получили все 680 запросов первой тяжёлой серии, в том числе 201 ранее отклонённый запрос. Один конвейер может обслуживать много команд. Сколько пропусков удалось устранить, пока неизвестно.
 
+### 157 · Standalone pipeline replay / Автономная проверка конвейеров
+
+The M5 built 13 pipelines from saved requests with the game closed. We counted one completed Metal object per request, even when two log channels reported the same completion. The replay timer includes input validation and setup. Each call timer includes work outside the driver. Neither timer measures GPU execution. No cache reset was performed for this test.
+
+На M5 проверили 13 сохранённых запросов без запуска игры. Запись о готовом объекте Metal в двух каналах журнала учитывали один раз. Общее время включает проверку входных данных и подготовку. Отдельные вызовы включают работу за пределами драйвера. Эти интервалы нельзя складывать или использовать для оценки FPS. Перед пробой кэш не очищали.
+
+| Measurement / Измерение | M5 |
+| --- | ---: |
+| Replay including validation / Повтор с проверкой входов | 37.460 s |
+| Input validation / Проверка входов | 90.29 ms |
+| Compute · mesh · vertex | 9 · 2 · 2 |
+| Matched failures from 154 / Проверенные отказы 154 | 8 of 201 |
+| Last compute request from 155 / Последний запрос compute из 155 | 2.619 s |
+| Longest create call / Самый долгий вызов создания | 9.546 s |
+
 [Download madeira.csv / Скачать замеры](../data/madeira.csv)
 
 ## Next run

@@ -15,3 +15,11 @@ build,device,window,metric,value,unit,scope
 156,iPad Pro M5,standalone,graphics_checks_passed,5,checks,All five passed before game pipeline replay
 156,iPad Pro M5,standalone,verified_test_frames,12,frames,Standalone graphics test only
 156,iPad Pro M5,standalone,input_validation,97,ms,13 records and 16 containers - replay stopped at first game compute pipeline
+157,iPad Pro M5,primary_replay,elapsed,37460382,us,Standalone replay including validation and setup
+157,iPad Pro M5,primary_replay,input_validation,90293,us,13 records and 16 shader containers
+157,iPad Pro M5,primary_replay,metal_compute,9,pipelines,Native objects created without deferred compilation
+157,iPad Pro M5,primary_replay,metal_mesh,2,pipelines,Pipeline creation only
+157,iPad Pro M5,primary_replay,metal_vertex,2,pipelines,Pipeline creation only
+157,iPad Pro M5,matched_154_failures,metal_compute,8,pipelines,Selected subset of 201 included in the nine compute requests
+157,iPad Pro M5,last_compute_155,create_call,2619460,us,Single request outside the game queue
+157,iPad Pro M5,primary_replay,longest_create_call,9545935,us,Single call including work outside the driver

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GTA 6 on iPad Pro M5 — LeonidaNext</title>
-<meta name="description" content="See how far GTA VI runs locally on an iPad Pro M5. Six device captures, Madeira on Metal, memory limits and the latest results through build 156.">
+<meta name="description" content="See how far GTA VI runs locally on an iPad Pro M5. Six device captures, Madeira on Metal, memory limits and the latest results through build 157.">
 <meta name="theme-color" content="#100c17">
 <link rel="icon" href="assets/mark.svg">
 <link rel="canonical" href="https://vlonedd.github.io/LeonidaNext/">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="ru" href="https://vlonedd.github.io/LeonidaNext/ru/">
 <link rel="alternate" hreflang="x-default" href="https://vlonedd.github.io/LeonidaNext/">
 <meta property="og:title" content="GTA 6 on iPad Pro M5 — LeonidaNext">
-<meta property="og:description" content="See how far GTA VI runs locally on an iPad Pro M5. Six device captures, Madeira on Metal, memory limits and the latest results through build 156.">
+<meta property="og:description" content="See how far GTA VI runs locally on an iPad Pro M5. Six device captures, Madeira on Metal, memory limits and the latest results through build 157.">
 <meta property="og:url" content="https://vlonedd.github.io/LeonidaNext/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://vlonedd.github.io/LeonidaNext/assets/skyline.webp">
@@ -30,7 +30,7 @@
 </div></header>
 <main>
 <div class="hero"><div class="wrap">
-<div class="tag">24 Dec 2026 · Build 156</div>
+<div class="tag">24 Dec 2026 · Build 157</div>
 <h1>GTA 6<br><em>on iPad</em></h1>
 <p>GTA VI runs locally on an iPad Pro M5. Build 139 showed fragments of scenery. With Madeira, build 154 reached the opening credits over a black screen.</p>
 <div class="actions"><a href="#captures" class="primary">View captures <span>↓</span></a><a href="#builds">Explore builds <span>→</span></a></div>
@@ -63,7 +63,8 @@
 </section>
 <section class="wrap" id="builds"><div class="headline"><h2>Build log</h2><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/BUILDS.md">Full notes ↗</a></div>
 <div class="filters" hidden><button aria-pressed="true">All builds</button><button aria-pressed="false">VODKA</button><button aria-pressed="false">Madeira</button><button aria-pressed="false">MacBox</button><button aria-pressed="false">FEX</button><button aria-pressed="false">XMem</button></div>
-<details open data-latest><summary><b>156</b><strong>Replay stopped at the first game pipeline</strong><small>Madeira</small></summary><p>The M5 passed five graphics checks and the memory tests. Validating 13 records and 16 shader containers took 97 ms. Replay then stopped because the test skipped shader replacement setup. The game did not run.</p></details>
+<details open data-latest><summary><b>157</b><strong>All 13 Metal pipelines built without loading the game</strong><small>Madeira</small></summary><p>The standalone test took 37.46 s on the M5. Nine compute pipelines succeeded, including eight that failed in 154. Two mesh and two vertex pipelines also passed. Rendering the scene requires a separate game run.</p></details>
+<details><summary><b>156</b><strong>Replay stopped at the first game pipeline</strong><small>Madeira</small></summary><p>The M5 passed five graphics checks and the memory tests. Validating 13 records and 16 shader containers took 97 ms. Replay then stopped because the test skipped shader replacement setup. The game did not run.</p></details>
 <details><summary><b>155</b><strong>The game watchdog fired</strong><small>Madeira</small></summary><p>The game stopped after 913 seconds before a confirmed 3D frame. About 30 seconds passed after the last recorded compute wait. The cause of the stall remains open.</p></details>
 <details><summary><b>154</b><strong>Five subtitles and the opening credits</strong><small>Madeira</small></summary><p>The game passed player selection and reached the credits on Metal. The background stayed black. The roughly 30 presentations per second came from the loading screen.</p></details>
 <details><summary><b>152–153</b><strong>From a Metal heap to shader conversion</strong><small>Madeira</small></summary><p>Build 152 called a Metal feature unavailable on iPadOS 26.2. A standard heap let 153 reach 8,993 storage requests before the shader converter stopped the run.</p></details>

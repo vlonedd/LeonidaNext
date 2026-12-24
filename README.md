@@ -20,6 +20,7 @@
 | 154 | iPadOS ended the process at its memory limit after 128,908 DirectStorage requests. Peak process footprint reached 12,288 MiB. |
 | 155 | All 201 compute pipelines that failed in the first heavy batch of 154 reached `ready` in D3D12. Metal could still compile them on first use. The game's watchdog stopped the run after 913 seconds, before a confirmed 3D frame. |
 | 156 | All five graphics checks and the memory tests passed on M5. Standalone replay stopped at the first game compute pipeline because the test skipped shader replacement setup. No game run. |
+| 157 | In a standalone test, the M5 created all 13 selected Metal pipelines in 37.46 s. Eight had failed in 154. The test covers pipeline creation only. The last confirmed scene with visible scenery is still 139. |
 
 [Build notes](docs/BUILDS.md#madeira) · [What ready means](docs/MEASUREMENTS.md#madeira) · [Run data (CSV)](data/madeira.csv)
 
@@ -81,14 +82,14 @@ Build 139 displayed **0.090 FPS** across frames **13,778–13,780**, about 11 se
 | Wine and FEX | Provide the Windows runtime environment and translate x86-64 CPU instructions for Arm. |
 | VODKA | Handles the game-facing compatibility layer in the build 139 baseline. |
 | DirectStorage and XMem | Stream assets and manage how memory pages are mapped and shared. |
-| Graphics | The baseline reaches dialogue. The separate MacBox path demonstrated Metal mesh draws. Builds 152–156 pair the existing startup path with Madeira for D3D12 on Metal. |
+| Graphics | The baseline reaches dialogue. The separate MacBox path demonstrated Metal mesh draws. Builds 152–157 pair the existing startup path with Madeira for D3D12 on Metal. |
 
 ### What happened after the cutscene?
 
 - **136** ended after 104,753 completed requests. The OS recorded `MEMORY_HIGHWATER`. The largest sampled footprint was 12,257.72 MiB. The exact value at termination is unknown.
 - **139** passed that checkpoint. Metal later failed to grow a graphics heap and a 32 MiB upload allocation failed. The game returned to the launcher. The available system logs did not establish a Jetsam termination for this run.
 
-The [build history](docs/BUILDS.md) covers the earlier memory experiments, the CPU scaling tests and the separate Metal work through build 156.
+The [build history](docs/BUILDS.md) covers the earlier memory experiments, the CPU scaling tests and the separate Metal work through build 157.
 
 ## What counts as progress next?
 
