@@ -88,6 +88,10 @@ The game reached the first comparable frame after the stall in 155. All 201 prev
 
 В игре статус `ready` получил каждый из 201 ранее отклонённого запроса. На первом сопоставимом кадре число пропусков сократилось **с 641 до 26**. Все 615 пропусков из-за отсутствия готового конвейера исчезли. В оставшихся 26 случаях проверяем подготовку и отправку команд. По счётчикам нельзя определить, какие команды отвечали за отдельные объекты на [кадре с улицей](GALLERY.md#07--street).
 
+**Cutscene timing.** Four captures matched to the run log showed changes outside the performance overlay, subtitles and touch controls. Three consecutive intervals without new pipeline compilation averaged about 14 seconds per frame (0.071 FPS). Metal returned zero presentation timestamps for these frames, so this estimate uses the capture sequence and log. Build 139 showed less geometry. The two short samples cannot isolate a speed change. At the opening credits the peak footprint so far was 11,219 MiB.
+
+**Скорость катсцены.** Сверили четыре снимка с журналом и подтвердили изменение изображения за пределами счётчика, субтитров и кнопок. На трёх последовательных интервалах без новых компиляций получилось около 14 секунд на кадр (0,071 FPS). Метки показа Metal были нулевыми, поэтому оценка опирается на снимки и журнал. В 139 было видно меньше геометрии. По этим коротким отрезкам нельзя судить об изменении скорости при одинаковой нагрузке. К вступительным титрам пик памяти достиг 11 219 МиБ.
+
 [Download madeira.csv / Скачать замеры](../data/madeira.csv)
 
 ## Next run

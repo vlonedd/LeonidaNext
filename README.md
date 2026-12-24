@@ -15,7 +15,9 @@
 | --- | --- |
 | [![Build 157 on iPad Pro M5. A character seen from behind stands beside a red sedan, with palm trees and lit windows across the street.](assets/captures/157-scene.webp)](assets/captures/157-scene.webp) | [![Build 157. A close view through the side window of the red sedan shows the driver at the wheel. A subtitle appears below.](assets/captures/157-driver.webp)](assets/captures/157-driver.webp) |
 
-Select either capture for the original **2048 × 1411** image. VODKA shows **28,701.0 ms** and **14,830.7 ms** for the two frames. These readings cannot establish sustained FPS or player control.
+Select either capture for the original **2048 × 1411** image.
+
+**About 14 seconds per frame (0.071 FPS)** in a short section of the opening cutscene. We matched four captures to the log across three consecutive intervals without new pipeline compilation. Player control remains unverified.
 
 ### What changed since build 154
 

@@ -26,3 +26,5 @@ build,device,window,metric,value,unit,scope
 157,iPad Pro M5,matched_154_failures,deferred_compute_ready,201,requests,Game run - matched by content
 157,iPad Pro M5,first_comparable_frame,indirect_compute_skips,26,calls,Game run - setup or dispatch under investigation
 157,iPad Pro M5,first_comparable_frame,skips_without_ready_pipeline,0,calls,Game run - 615 in build 154 frame 16015
+157,iPad Pro M5,cutscene_3_intervals,estimated_cutscene_fps,0.071,FPS,Four captures matched to the log - no new pipeline compilation - zero Metal presentation timestamps
+157,iPad Pro M5,opening_credits,peak_phys_footprint,11219,MiB,Peak through opening credits only
