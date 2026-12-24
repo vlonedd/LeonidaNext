@@ -324,3 +324,25 @@ The CSV lists the individual intervals confirmed by screen captures. Two changes
 Both runs filled all 16 mixer slots during an interruption. Subsequent requests failed. Audio recovery remains open.
 
 В обоих запусках во время приостановки звука заполнились все 16 слотов микшера. Следующие запросы получили отказ. Восстановление вывода звука ещё предстоит проверить.
+
+### 166 · Three visible changes / Три смены изображения
+
+| M5 · three intervals / три интервала | 165 | 166 |
+|---|---:|---:|
+| Guest time / Время по журналу, s | 24.699 | 26.330 |
+| Getting lists ready / Получение списков, s | 19.827 | 20.404 |
+| Calling thread within that step / Из них работа вызывающего потока, s | 16.409 | 15.830 |
+| Submission preparation / Подготовка отправки, s | 3.899 | 5.168 |
+| Sum of GPU spans / Сумма интервалов GPU, s | 0.718 | 0.532 |
+| Draws / Отрисовки | 7,598 | 8,812 |
+| Recorded skips / Зарегистрированные пропуски | 0 | 0 |
+| Guest rate / Частота по журналу, FPS | 0.12146 | 0.11394 |
+| Task high-water mark over the run / Максимум памяти за запуск, MiB | 12,254.05 | 12,275.30 |
+
+Frames 12156–12159 in 166 had no recorded pipeline work. Independent USB captures put the visible rate between 0.11423 and 0.11714 Hz. We excluded 12169–12170 because the clocks disagreed, and the final panorama because pipelines were active and objects disappeared. CPU work on multiple threads and GPU intervals can overlap. The sample cannot establish a sustained frame rate, GPU limit or a speed change caused by the smaller position pool.
+
+The first 23 frames with 120 or more draws contained 75,345 draws in 166 with no recorded compute skips. Across the log, 62 reports contained 96,554 draws. The first observation above 65,485 storage completions came at 388.92 s with 65,552 completions and 8,824.98 MiB of process footprint. The peak frequent sample was 12,213.20 MiB. System logs indicate a per-process memory termination. We have no matching standalone termination report for this run.
+
+В 166 между кадрами 12156 и 12159 работа с конвейерами не зарегистрирована. Независимые снимки по USB дают 0,11423–0,11714 Гц. Участок 12169–12170 исключён из-за расхождения по времени. На финальной панораме шла работа с конвейерами и пропадали объекты. Время разных потоков CPU и интервалы GPU могут перекрываться. По трём переходам нельзя оценить длительный FPS, предел GPU или влияние уменьшенного пула координат на скорость.
+
+В первых 23 кадрах со 120 и более отрисовками было 75 345 отрисовок без зарегистрированных пропусков compute. Всего 62 отчёта содержат 96 554 отрисовки. Первая отметка после 65 485 запросов получена за 388,92 с при 65 552 завершениях и 8 824,98 МиБ памяти процесса. Максимум частых замеров составил 12 213,20 МиБ. Системные журналы указывают на завершение по лимиту процесса. Отдельного итогового отчёта о завершении для этого запуска нет.

@@ -257,3 +257,29 @@ build,device,window,metric,value,unit,scope
 165,iPad Pro M5,task_observer,peak_sampled_footprint,12150.59,MiB,Lower frequency task samples
 165,iPad Pro M5,system_termination,accounted_pages,786432,pages,16 KiB pages in the system memory report
 165,iPad Pro M5,system_termination,accounted_memory,12288,MiB,Process limit termination
+166,iPad Pro M5,DS-65552,elapsed,388.92,s,First observation at or above 65485 completions
+166,iPad Pro M5,DS-65552,phys_footprint,8824.98,MiB,Nearby budget sample
+166,iPad Pro M5,observed_run,last_storage_count,121367,requests,Last completed request count in observer
+166,iPad Pro M5,observed_run,peak_sampled_footprint,12213.2,MiB,Frequent budget samples
+166,iPad Pro M5,observed_run,peak_ledger_footprint,12275.3,MiB,Task high-water mark
+166,iPad Pro M5,observed_run,jit_generation_changes,182,changes,After initial grant
+166,iPad Pro M5,observed_run,frame_records,62,rows,Selected log rows
+166,iPad Pro M5,observed_run,draws,96554,calls,Recorded draws across these rows
+166,iPad Pro M5,observed_run,compute_skips,0,calls,Indirect compute
+166,iPad Pro M5,observed_run,mesh_skips,0,calls,Indirect mesh
+166,iPad Pro M5,observed_run,direct_failures,0,calls,Direct failures counted separately
+166,iPad Pro M5,12156-12159,interval_time,26330054,us,Guest time across the intervals
+166,iPad Pro M5,12156-12159,command_prefix,20403978,us,Includes inline work and waiting
+166,iPad Pro M5,12156-12159,gpu_span_sum,532003548,ns,Recorded GPU spans may overlap
+166,iPad Pro M5,12156-12159,visible_rate_low,0.114226,Hz,Lower bound from capture interval
+166,iPad Pro M5,12156-12159,visible_rate_high,0.117144,Hz,Upper bound from capture interval
+166,iPad Pro M5,DS-100206,elapsed,725.54,s,First sample at or above 100000 completions
+166,iPad Pro M5,DS-100206,phys_footprint,11328.45,MiB,Nearby budget sample
+166,iPad Pro M5,first_23_heavy,compute_skips,0,calls,All indirect compute skips in first 23 heavy reports
+166,iPad Pro M5,first_23_heavy,draws,75345,calls,First 23 reports with at least 120 draws each
+166,iPad Pro M5,task_observer,peak_sampled_footprint,12170.09,MiB,Lower frequency task samples
+166,iPad Pro M5,12156-12159,inline_processing,15830261,us,Calling thread work within command prefix
+166,iPad Pro M5,12156-12159,submission_prep,5168346,us,Preparation after obtaining lists
+166,iPad Pro M5,12156-12159,draws,8812,calls,Recorded draws in three intervals
+166,iPad Pro M5,12156-12159,generation_changes,6,changes,Changes during these three intervals
+166,iPad Pro M5,12156-12159,completed_buffers,81,buffers,Completed GPU buffers in sampled intervals

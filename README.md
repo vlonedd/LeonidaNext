@@ -2,15 +2,17 @@
 
 # LeonidaNext — GTA 6 on iPad Pro M5
 
-**Build 165 results · Installing 166　·　24 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
+**Build 166 results　·　24 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
 
-**An iPad Pro M5 rendered the opening cutscene of GTA VI locally with ray tracing enabled.** Build 165 showed a lit street, a red sedan and a character. A later frame washed out, then the driver appeared without the car body. We have yet to confirm player control in the game world.
+**The iPad Pro M5 showed more of the opening cutscene.** Build 166 rendered a lit street, a red car and moving characters. After the camera turned toward the city, parts of the scene disappeared. Player control in the game world remains unconfirmed.
 
-| Cutscene · 165 | Command list preparation | End of run |
+| Cutscene · 166 | Command list preparation | End of run |
 | :--- | :--- | :--- |
-| **0.121 FPS** · 3 visible changes | **6.61 s** of 8.23 s per frame | **12 GiB** · iPadOS process limit |
+| **0.114 FPS** · 3 visible changes | **6.80 s** of 8.78 s per frame | **12 GiB** · iPadOS process limit |
 
-**166 · Installation started on the M5.** The game profile reduces the ray tracing position pool from 512 to 256 MiB, changes the disk cache limit and blocks new audio clients while output is paused. In-game memory, performance and audio results are pending.
+**More frames, a slower sample.** We recorded 41 frames with at least 120 draws, up from 23 in 165. Three visible changes took 26.33 s, up from 24.70 s at a different camera angle. The task peaked at 12,275.30 MiB. The smaller ray tracing position pool did not prevent another memory termination.
+
+The position pool changed from 512 to 256 MiB. The cache limit also changed, and new audio clients wait while output is paused. Audio data reached the monitored stages. Audibility remains unverified.
 
 **Device captures · Build 157** — Select a frame to open the full image.
 

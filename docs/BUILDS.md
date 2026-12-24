@@ -182,3 +182,9 @@ Build 164 passed 65,485 completed storage requests in 366.81 seconds. The guest 
 For the first 23 frames with at least 120 draws each, skipped compute dispatches fell from 479 in 164 to zero in 165. The car body disappeared later. With both ray tracing helpers enabled, the driver recorded nonempty acceleration structures. All 49 reports together covered 72,808 draws with no recorded skips. Camera positions and run lengths differ. The last task ledger sample in 165 was 12,254.05 MiB. The system termination report recorded 12,288 MiB. These readings were taken at different times.
 
 В первых 23 кадрах со 120 и более отрисовками число пропущенных вызовов compute упало с 479 в сборке 164 до нуля в 165. Позднее из кадра пропал кузов машины. При включении двух вспомогательных шейдеров трассировки драйвер зарегистрировал непустые структуры ускорения. Во всех 49 отчётах насчитали 72 808 отрисовок без пропусков. Ракурсы и длительность запусков различались. В 165 последний замер пика памяти задачи показал 12 254,05 МиБ. В момент завершения система зафиксировала 12 288 МиБ. Замеры сделаны в разное время.
+
+## 166 · Longer street sequence / Больше кадров улицы
+
+The M5 rendered the lit street, red car and moving characters. The camera turned toward the city before multiple objects disappeared. The run reached 41 frames with at least 120 draws each, up from 23 in 165. Three visible transitions took 26.33 seconds, compared with 24.70 seconds in 165. The camera and draw counts differed. The process again reached its memory limit.
+
+На M5 видны освещённая улица, красная машина и движущиеся персонажи. После поворота камеры к городу часть объектов исчезла. Получили 41 кадр со 120 и более отрисовками. В 165 было 23. Три видимые смены кадра заняли 26,33 с против 24,70 с в 165. Ракурс и число команд различались. Процесс снова достиг лимита памяти.
