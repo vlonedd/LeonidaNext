@@ -2,9 +2,9 @@
 
 # LeonidaNext — GTA 6 on iPad Pro M5
 
-**Build 159　·　24 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
+**Build 160　·　24 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
 
-An iPad Pro M5 is rendering the opening of Grand Theft Auto VI locally. **Build 159 reached the interior after the credits.** In the car, each frame took about 16 seconds. Lighting is incomplete and we have yet to confirm player control.
+On iPad Pro M5, **build 160 rendered the opening cutscene of GTA VI locally and reached the credits**. The character, car and building are visible. Two frame intervals by the car averaged **15.15 seconds per frame**. Lighting flickers and parts of the scene disappear when the camera moves. Player control remains unconfirmed.
 
 **Device captures · Build 157** — Select a frame to open the full image.
 
@@ -18,35 +18,46 @@ An iPad Pro M5 is rendering the opening of Grand Theft Auto VI locally. **Build 
 
 ## What changed
 
+- **160 · Reached the loading checkpoint 37.11 s sooner.** The first sample past 65,485 DirectStorage completions came at 420.09 s, down from 457.20 s in 159. We captured a CPU profile during the cutscene on the M5.
 - **159 · Two characters and a new interior.** Both characters appear by the car. After the credits, the camera reveals a person behind a counter. Lighting still drops out.
 - **158 · Faster early loading.** The first 4,200 storage operations took about 6 seconds, down from 146. The car scene still took about 15 seconds per frame.
 - **157 · The street comes into view.** In build 154 the credits sat on black. Now the street, car and palms are visible, and the city lights shine through the credits.
 
 ### On the same iPad Pro M5
 
-| Metric | 157 | 158 | **159** |
-| :--- | ---: | ---: | ---: |
-| Early loading¹ | 146.27 s | 6.04 s | **6.05 s** |
-| Scene FPS² | 0.071 | 0.068 | **0.061** |
-| Peak memory (MiB) | 12,270 | 12,224 | **12,149** |
-| Storage requests³ | 149,893 | 125,923 | **122,073** |
+| Metric | 157 | 158 | 159 | **160** |
+| :--- | ---: | ---: | ---: | ---: |
+| Time to 65,485 requests¹ | 701.85 s | 427.00 s | 457.20 s | **420.09 s** |
+| Footprint at that point, MiB | 8,398 | 8,697 | 8,425 | **8,330** |
+| Cutscene FPS² | 0.071 | 0.068 | 0.061 | **0.066** |
+| Peak footprint, MiB | 12,270 | 12,224 | 12,149 | **11,716** |
+| Run ended with | Memory limit | Memory limit | Memory limit | **`0x80000003`** |
 
-¹ First sample after 4,200 operations. ² Short samples by the car in 157 and 158, inside it in 159. The street in 159 measured 0.068 FPS. ³ Last observed DirectStorage completions.
+¹ First sample past 65,485 completed DirectStorage requests. Build 160 used 8,329.76 MiB at that point, 95.32 MiB below 159. Cache state and stopping points varied. Peak values alone cannot establish memory savings.
 
-iPadOS stopped all three runs at the process memory limit. Cache contents, camera angles and stopping points varied. The lower peak in 159 alone cannot establish memory savings.
+² Short samples by the car in 157, 158 and 160, inside it in 159. The street in 159 measured 0.068 FPS. Camera angles differ, so a frame rate improvement remains unconfirmed.
 
-[CSV · Madeira](data/madeira.csv)　 / 　[Interactive comparison](https://vlonedd.github.io/LeonidaNext/#performance)
+[Measurements for 157–159](docs/MEASUREMENTS.md#madeira)　 / 　[CSV through 159](data/madeira.csv)　 / 　[Interactive comparison](https://vlonedd.github.io/LeonidaNext/#performance)
 
-### Where the frame time goes
+### Where the 30.30 seconds went by the car
 
-In the car, the submission thread spent **24.78 of 32.68 seconds** waiting for command lists across two frame intervals. The next test will measure this wait and check the image on the M5 with the scheduler change enabled.
+Across two frame intervals without new pipeline compilation, build 160 spent **22.41 s obtaining ready commands**. Recorded GPU spans totalled 299 ms. These spans can overlap and do not measure total GPU time.
+
+In a 15-second Time Profiler recording, about **45% of CPU samples** landed in a wait in `enter_jit` and **14%** in the FEX allocator lock. These percentages cover all threads. The next step is to identify which waits delayed the frame.
 
 <details>
-<summary><b>Technical notes · Builds 154–159</b></summary>
+<summary><b>Technical notes · Builds 154–160</b></summary>
+
+## 24 December 2026 · Build 160
+
+- **Frames.** The game log recorded two frame intervals by the red car in 30.30 s. Capture timing gave 0.065–0.072 FPS. A separate sample without new pipeline compilation took 37.59 s for three intervals (about 0.080 FPS).
+- **Graphics.** All 1,940 recorded compute skips occurred while binding an unavailable ray tracing acceleration structure. Before the scene began, the compiler rejected `Load4` in the position copy shader and VODKA disabled construction of those structures. A fix passed a standalone test but was disabled in the game run. Its effect on lighting remains unverified.
+- **Audio.** RemoteIO opened at 48 kHz. After all 16 mixer slots filled, the log recorded 5,851 further registration failures. The source of the buzz at startup remains unknown.
+- **Exit.** After the credits appeared, the game returned to the launcher with exception `0x80000003` in the game module. The cause and any connection to audio remain unknown.
 
 ## 24 December 2026 · Build 159
 
-**Fast loading with WriteWatch restored.** On iPad Pro M5 the first sample after 4,200 timed operations came at 6.05 s, down from 146.27 s in build 157. The characters reached the car. An indoor shot followed the credits. Lighting still drops out on some frames. Inside the car, two visible changes took 32.68 s with no new guest pipeline requests. iPadOS stopped the process at its memory limit. The last sample showed 122,073 completed storage requests, compared with 149,893 in reference build 157. Cache state and loading order varied.
+**Fast loading with WriteWatch restored.** On iPad Pro M5 the first sample after 4,200 timed operations came at 6.05 s, down from 146.27 s in build 157. The characters reached the car. An indoor shot followed the credits. Lighting still drops out on some frames. Inside the car, two visible changes took 32.68 s with no new guest pipeline requests. The submission thread spent 24.78 s waiting for command lists. iPadOS stopped the process at its memory limit. The last sample showed 122,073 completed storage requests, compared with 149,893 in reference build 157. Cache state and loading order varied.
 
 The 26 skipped indirect compute calls cover the first heavy frame. Across 151 recorded reports we counted 1,608 such skips. We also found a shader compilation error during ray tracing setup. Two changes passed GPU checks on a Mac. Their effect on the iPad image and memory use remains untested.
 
@@ -82,6 +93,7 @@ In 39 heavy frame intervals across builds 157–159, the submitting thread spent
 | 157 | Standalone replay built 13 Metal pipelines in 37.46 s. In the separate game run, skipped indirect compute commands fell from 641 in 154 to 26 in the first comparable frame. The scene appeared on screen. |
 | 158 | Three intervals by the car took 43.81 s. The first comparable frame still had 26 skipped indirect compute calls. The highest recorded process footprint was 12,223.73 MiB. |
 | 159 | 87,502 mesh commands encoded. All 793 pipeline requests completed. The first heavy frame still had 26 indirect compute skips. |
+| 160 | The cutscene reached the credits. CPU profiling showed waits in FEX. The game returned to the launcher with `0x80000003`. |
 
 [Build notes](docs/BUILDS.md#madeira) · [What ready means](docs/MEASUREMENTS.md#madeira) · [Run data (CSV)](data/madeira.csv)
 
@@ -144,7 +156,7 @@ Build 139 displayed **0.090 FPS** across frames **13,778–13,780**, about 11 se
 | Wine and FEX | Provide the Windows runtime environment and translate x86-64 CPU instructions for Arm. |
 | VODKA | Handles the game-facing compatibility layer in the build 139 baseline. |
 | DirectStorage and XMem | Stream assets and manage how memory pages are mapped and shared. |
-| Graphics | The baseline reaches dialogue. The separate MacBox path demonstrated Metal mesh draws. Builds 152–159 pair the existing startup path with Madeira for D3D12 on Metal. |
+| Graphics | The baseline reaches dialogue. The separate MacBox path demonstrated Metal mesh draws. Builds 152–160 pair the existing startup path with Madeira for D3D12 on Metal. |
 
 ## Questions
 
