@@ -168,6 +168,23 @@ Each row of measurements uses three distinct captures and two guest intervals fr
 
 Для каждого замера проверили три разных снимка и два интервала без зарегистрированной работы над конвейерами. Время CPU охватывает все потоки между соседними отметками кодирования. Интервалы GPU могут перекрываться. У коротких выборок разные ракурсы. Среди 5 944 запросов интерфейсов устройства нет запроса объединённой памяти Madeira. Вызовов создания таких отображений нет. Один буфер загрузки на 174 МиБ использовал ту же память на границе Metal.
 
+### 154–159 · Indirect compute skips / Пропуски косвенных вызовов compute
+
+| Build | Reports | Skips on first heavy frame | Skips across reports | Reports without recorded PSO activity | Skips in that subset |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 154 | 185 | 641 | 18,883 | 52 | 6,547 |
+| 157 | 220 | 26 | 2,661 | 87 | 1,853 |
+| 158 | 152 | 26 | 1,102 | 39 | 586 |
+| 159 | 151 | 26 | 1,608 | 41 | 870 |
+
+Each row covers a different length of gameplay. The subset requires consecutive frame and report numbers with no recorded pipeline work at either boundary and no starts, completions, failures or waits in the interval. Build 154 attributed 17,297 skips to pipeline creation failure. That reason disappeared from these reports in 157–159. In 157 the guest also skipped one mesh call before it reached the driver. Both driver checks still counted zero mesh skips.
+
+All four runs logged a compiler error in the copy shader used to prepare ray tracing data. In 157–159 the first indirect compute warning followed the resource binding warning by 429, 451 and 5,134 microseconds respectively. Timing alone cannot tell us how many skips share this cause. On a Mac mini M4, replacing two unsupported operations produced six Metal pipelines. Eight readbacks across two test paths matched the reference. An independent triangle test also passed. Game performance, memory and lighting on M5 still need a device run.
+
+У каждой сборки своя длительность наблюдения. Столбцы показывают число отчётов, пропуски на первом тяжёлом кадре и во всей серии, затем число отчётов без зарегистрированной работы с конвейерами и пропуски в этой выборке. Для неё требуются соседние номера кадров и отчётов, пустые границы интервала по PSO и отсутствие запусков, завершений, ошибок и ожиданий внутри него. В 154 на отказ создания конвейера пришлось 17 297 пропусков. В 157–159 эта причина исчезла из отчётов. В 157 один вызов mesh был пропущен до передачи драйверу. Обе проверки в самом драйвере по-прежнему показывают ноль пропусков mesh.
+
+Во всех четырёх запусках компилятор отклонил шейдер копирования данных для трассировки лучей. В 157–159 первое предупреждение о пропуске compute следовало за ошибкой привязки ресурса через 429, 451 и 5 134 мкс соответственно. По времени нельзя установить число связанных пропусков. На Mac mini M4 после замены двух неподдерживаемых операций создались шесть конвейеров Metal. Восемь чтений с GPU на двух путях совпали с эталоном. Отдельная проверка пересечения луча с треугольником тоже прошла. Влияние на скорость, память и освещение в игре проверим на M5.
+
 ## Next run
 
 For the next graphics comparison, record the following together.

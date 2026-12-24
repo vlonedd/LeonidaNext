@@ -101,3 +101,6 @@ build,device,window,metric,value,unit,scope
 159,iPad Pro M5,final_observation,mesh_encoded,87502,calls,Encoding count only
 159,iPad Pro M5,final_observation,mesh_skipped,0,calls,Two driver checks
 159,iPad Pro M5,final_observation,last_completed_present_buffer,12701,frame,Completion alone does not prove a visible change
+159,iPad Pro M5,all_guest_reports,indirect_compute_skips,1608,calls,151 recorded reports including the first heavy frame
+159,iPad Pro M5,no_recorded_pso_activity,indirect_compute_skips,870,calls,Subset of 41 consecutive-boundary reports
+159,iPad Pro M5,first_heavy_frame,first_compute_warning_after_ray_binding_warning,5134,us,Timing alone does not establish causality
