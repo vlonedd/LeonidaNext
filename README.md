@@ -7,7 +7,17 @@
 > **Project scope**  
 > This is a public research log. There is no playable release, IPA, game executable or source distribution here. All measurements are project observations pending independent reproduction.
 
-## 24 December 2026 · Testing Madeira on Metal
+## 24 December 2026 · Build 157 renders the street scene
+
+**For the first time in our Madeira runs, a character and the street are visible together.** The iPad Pro M5 rendered both views of the opening scene locally. The second angle shows the driver at the wheel.
+
+| 157 · Street view | 157 · Driver and dialogue |
+| --- | --- |
+| [![Build 157 on iPad Pro M5. A character seen from behind stands beside a red sedan, with palm trees and lit windows across the street.](assets/captures/157-scene.webp)](assets/captures/157-scene.webp) | [![Build 157. A close view through the side window of the red sedan shows the driver at the wheel. A subtitle appears below.](assets/captures/157-driver.webp)](assets/captures/157-driver.webp) |
+
+Select either capture for the original **2048 × 1411** image. VODKA shows **28,701.0 ms** and **14,830.7 ms** for the two frames. These readings cannot establish sustained FPS or player control.
+
+### What changed since build 154
 
 **Build 154 reached five lines of dialogue and the opening credits.** We kept the VODKA executable from 139 and switched the D3D12 renderer to Madeira. The text advanced, but the palms and fragments of scenery visible in 139 disappeared. The background stayed black. We have no reliable scene FPS for this run.
 
@@ -20,7 +30,7 @@
 | 154 | iPadOS ended the process at its memory limit after 128,908 DirectStorage requests. Peak process footprint reached 12,288 MiB. |
 | 155 | All 201 compute pipelines that failed in the first heavy batch of 154 reached `ready` in D3D12. Metal could still compile them on first use. The game's watchdog stopped the run after 913 seconds, before a confirmed 3D frame. |
 | 156 | All five graphics checks and the memory tests passed on M5. Standalone replay stopped at the first game compute pipeline because the test skipped shader replacement setup. No game run. |
-| 157 | In a standalone test, the M5 created all 13 selected Metal pipelines in 37.46 s. Eight had failed in 154. The test covers pipeline creation only. The last confirmed scene with visible scenery is still 139. |
+| 157 | Standalone replay built 13 Metal pipelines in 37.46 s. In the separate game run, skipped indirect compute commands fell from 641 in 154 to 26 in the first comparable frame. The scene appeared on screen. |
 
 [Build notes](docs/BUILDS.md#madeira) · [What ready means](docs/MEASUREMENTS.md#madeira) · [Run data (CSV)](data/madeira.csv)
 
@@ -43,9 +53,9 @@ On **23 December 2026**, a physical iPad Pro M5 reached the opening cutscene of 
 | Game startup | Reached | The x64 game advanced to the player selection screen. |
 | Controller input | Reached | Build 139 accepted one press of A. The loading artwork appeared 15.077 seconds later. |
 | Asset loading | Reached | At least 107,063 DirectStorage requests completed in 139 and 128,908 in 154. |
-| Opening cutscene | Partial | Two different subtitles, changed camera angle, palm trees and fragments of foreground objects. |
+| Opening cutscene | Partial | Build 157 shows a character, a red sedan, palms and a building with lit windows. |
 | Mesh rendering | Separate test passed | MacBox 140 and 141 passed the device tests. Direct and indirect mesh draws matched in the baseline pixel check. |
-| Complete characters and scenery | Open | Missing geometry and exposure errors remain visible. |
+| Complete characters and scenery | Open | We need more camera angles to check geometry and lighting. |
 | Player-controlled gameplay | Open | No verified sequence of free movement yet. |
 
 ## What changed between builds 136 and 139?
@@ -94,7 +104,7 @@ The [build history](docs/BUILDS.md) covers the earlier memory experiments, the C
 ## What counts as progress next?
 
 1. **Locate the stall.** Time Metal compilation, queue waits and command execution separately on the M5.
-2. **Restore geometry.** Compare the same camera angle across runs. Check the character silhouette, nearby objects, depth and lighting alongside direct and indirect draw outcomes.
+2. **Check geometry in motion.** Compare the same camera angle across runs. Check the character silhouette, nearby objects, depth and lighting alongside direct and indirect draw outcomes.
 3. **Stay within memory limits.** Track process footprint, remaining headroom and allocation failures through the end of the scene. Check whether moving cold data to storage introduces stalls.
 4. **Measure displayed frames.** Report sustained intervals, missing draws and compilation stalls separately. Keep black frames and loading screens out of gameplay FPS.
 5. **Demonstrate player control.** Record a continuous sequence from the end of the opening scene to a visible response to movement and camera input.
@@ -112,7 +122,7 @@ Please include the build, hardware, scene, cache state, number of displayed fram
 
 ## Русский
 
-23 декабря 2026 года на iPad Pro M5 удалось дойти до первых реплик вступительной сцены. В [русской версии](README.ru.md) собраны кадры, история экспериментов, причины остановок и результаты проверки Madeira.
+В сборке 157 на iPad Pro M5 видны персонаж и улица из вступительной сцены. В [русской версии](README.ru.md) собраны кадры, история экспериментов, причины остановок и результаты проверки Madeira.
 
 ---
 

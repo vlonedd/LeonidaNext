@@ -3,11 +3,11 @@
 # Opening scene · Первая сцена
 
 **iPad Pro M5 / 23–24 December 2026 / VODKA + Madeira**  
-Six 2048 × 1411 WebP captures, preserved as supplied. Select a frame for the original. The overlay, touch controls and exposure defects are part of the captures.
+Eight 2048 × 1411 WebP captures, preserved as supplied. Select a frame for the original. The overlay, touch controls and exposure defects are part of the captures.
 
-Шесть кадров с iPad без обрезки и коррекции цвета. Первые три относятся к сборке 136. Четвёртый сделан в отдельном запуске 139. Два последних сняты 24 декабря в 154. Интервалы между снимками нельзя использовать для расчёта FPS.
+Восемь кадров с iPad без обрезки и коррекции цвета. Первые три относятся к сборке 136. Четвёртый сделан в отдельном запуске 139. Кадры 05 и 06 сняты в 154. Снимки 07 и 08 показывают два ракурса в сборке 157. Интервалы между снимками нельзя использовать для расчёта FPS.
 
-[01 · Exposure](#01--exposure) · [02 · Horizon](#02--horizon) · [03 · Dialogue](#03--dialogue) · [04 · Camera](#04--camera) · [05 · Subtitle](#05--subtitle) · [06 · Credits](#06--credits)
+[01 · Exposure](#01--exposure) · [02 · Horizon](#02--horizon) · [03 · Dialogue](#03--dialogue) · [04 · Camera](#04--camera) · [05 · Subtitle](#05--subtitle) · [06 · Credits](#06--credits) · [07 · Street](#07--street) · [08 · Driver](#08--driver)
 
 ## 01 · Exposure
 
@@ -57,12 +57,28 @@ Six 2048 × 1411 WebP captures, preserved as supplied. Select a frame for the or
 
 После пяти реплик справа появились розовые титры. На панели видно 1 772 готовых конвейера. После этого снимка загрузка продолжалась.
 
+## 07 · Street
+
+[![Build 157. A character in the foreground beside a red car, with palm trees and lit windows behind them.](../assets/captures/157-scene.webp)](../assets/captures/157-scene.webp)
+
+**157 · 24 December · In-game capture.** A character stands to the left of a red sedan. Across the street, light shines through the windows behind the palms. The VODKA overlay shows 1,912 ready pipelines and a frame time of 28,701 ms. The capture documents the image quality at this instant. It cannot establish sustained FPS or player control.
+
+**157 · 24 декабря · Кадр из игры.** Слева от красного седана виден персонаж, за пальмами светятся окна дома. На панели VODKA указаны 1 912 готовых конвейеров и 28 701 мс на кадр. По одному снимку нельзя оценить частоту показа или подтвердить управление персонажем.
+
+## 08 · Driver
+
+[![Build 157. A close view of the driver, side mirror and red car door. A subtitle appears along the bottom.](../assets/captures/157-driver.webp)](../assets/captures/157-driver.webp)
+
+**157 · 24 December · In-game capture.** The driver is visible through the side window. The camera angle has changed and a subtitle appears below the door. Some background objects look disconnected. The overlay reads 1,951 ready pipelines and 14,830.7 ms for this frame.
+
+**157 · 24 декабря · Кадр из игры.** В боковом окне виден водитель. Ракурс изменился, внизу появилась реплика. На заднем плане заметны отдельные фрагменты объектов. На панели указаны 1 951 готовый конвейер и 14 830,7 мс на кадр.
+
 ## Reading the overlay · Как читать панель
 
 The ready count describes pipelines available at the instant of capture. It says little about whether the pipelines required for a particular draw succeeded. The rounded FPS display can read zero during long intervals. The [timing table](MEASUREMENTS.md#frames) uses separate run measurements.
 
 Число готовых конвейеров не показывает, сколько команд реально исполнилось. При длинных паузах на панели виден ноль FPS. Замер 0,09 кадра/с сделан отдельно по серии кадров.
 
-[SHA-256 for the six published files](../data/captures.sha256) · [Build history](BUILDS.md)
+[SHA-256 for the eight published files](../data/captures.sha256) · [Build history](BUILDS.md)
 
 The hashes identify these published copies. They cannot independently establish when or where a frame was captured.

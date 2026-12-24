@@ -23,3 +23,6 @@ build,device,window,metric,value,unit,scope
 157,iPad Pro M5,matched_154_failures,metal_compute,8,pipelines,Selected subset of 201 included in the nine compute requests
 157,iPad Pro M5,last_compute_155,create_call,2619460,us,Single request outside the game queue
 157,iPad Pro M5,primary_replay,longest_create_call,9545935,us,Single call including work outside the driver
+157,iPad Pro M5,matched_154_failures,deferred_compute_ready,201,requests,Game run - matched by content
+157,iPad Pro M5,first_comparable_frame,indirect_compute_skips,26,calls,Game run - setup or dispatch under investigation
+157,iPad Pro M5,first_comparable_frame,skips_without_ready_pipeline,0,calls,Game run - 615 in build 154 frame 16015

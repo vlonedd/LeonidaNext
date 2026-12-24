@@ -59,13 +59,13 @@ In build 139 the sample at 91,645 completions was 11,051.3 MiB. Comparing this o
 
 **Matching requests.** We matched pipeline descriptions by content across builds. All 201 requests rejected in the 154 batch were ready in 155. These 201 are part of the 680. Madeira may compile a native pipeline later, so this count alone cannot show whether a dispatch ran or a pixel changed.
 
-**Skipped commands.** Frame 16,015 in 154 recorded 641 skipped indirect compute commands. Of these, 615 lacked a ready pipeline. The remaining 26 are unresolved. One pipeline can serve many commands. We do not know how many skips were resolved because 155 stopped before finishing the corresponding work.
+**Skipped commands.** Frame 16,015 in 154 recorded 641 skipped indirect compute commands. Of these, 615 lacked a ready pipeline. The remaining 26 are unresolved. One pipeline can serve many commands. Build 155 stopped before finishing the corresponding work. Build 157 completed it.
 
 **Timing and memory.** The roughly 30 presentations per second in 154 came from loading artwork. The dialogue captures lack reliable display timestamps. The 12,288 MiB peak in 154 and 11,068 MiB in 155 describe runs that ended at different stages. The 106.72 MiB difference near the loading checkpoint predates the memory changes in 156.
 
 **Как читать сравнение.** У 155 на близкой отметке загрузки процесс занимал на 106,72 МиБ меньше, чем у 154. Изменения памяти 156 в этих запусках ещё не участвовали. Пики сравнивать напрямую нельзя, поскольку 155 завершилась раньше по ходу сцены. Около 30 показов в секунду в 154 относятся к иллюстрации загрузки. У кадров с репликами нет надёжных меток показа.
 
-На кадре 16 015 сборки 154 мы насчитали 641 пропуск косвенных команд compute. В 615 случаях отсутствовал готовый конвейер. Ещё 26 случаев требуют проверки. В 155 статус `ready` получили все 680 запросов первой тяжёлой серии, в том числе 201 ранее отклонённый запрос. Один конвейер может обслуживать много команд. Сколько пропусков удалось устранить, пока неизвестно.
+На кадре 16 015 сборки 154 мы насчитали 641 пропуск косвенных команд compute. В 615 случаях отсутствовал готовый конвейер. Ещё 26 случаев требуют проверки. В 155 статус `ready` получили все 680 запросов первой тяжёлой серии, в том числе 201 ранее отклонённый запрос. Один конвейер может обслуживать много команд. В 155 этот кадр не завершился.
 
 ### 157 · Standalone pipeline replay / Автономная проверка конвейеров
 
@@ -81,6 +81,12 @@ The M5 built 13 pipelines from saved requests with the game closed. We counted o
 | Matched failures from 154 / Проверенные отказы 154 | 8 of 201 |
 | Last compute request from 155 / Последний запрос compute из 155 | 2.619 s |
 | Longest create call / Самый долгий вызов создания | 9.546 s |
+
+### 157 · Game run / Игровой запуск
+
+The game reached the first comparable frame after the stall in 155. All 201 previously rejected compute requests reached `ready`. Skipped indirect compute commands fell from **641 to 26**. The log recorded no skips for missing pipelines. The remaining 26 involve command setup or dispatch. The [street capture](GALLERY.md#07--street) documents the visual result separately. We cannot tie individual objects to specific commands from these counters.
+
+В игре статус `ready` получил каждый из 201 ранее отклонённого запроса. На первом сопоставимом кадре число пропусков сократилось **с 641 до 26**. Все 615 пропусков из-за отсутствия готового конвейера исчезли. В оставшихся 26 случаях проверяем подготовку и отправку команд. По счётчикам нельзя определить, какие команды отвечали за отдельные объекты на [кадре с улицей](GALLERY.md#07--street).
 
 [Download madeira.csv / Скачать замеры](../data/madeira.csv)
 
