@@ -2,9 +2,15 @@
 
 # LeonidaNext — GTA 6 on iPad Pro M5
 
-**Build 165　·　24 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
+**Build 165 results · Installing 166　·　24 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
 
-**Build 165 lit the street and red car in the opening cutscene on iPad Pro M5.** A later frame washed out, then the driver appeared without the car body. iPadOS ended the run at the 12,288 MiB process limit. We have yet to reach playable control.
+**An iPad Pro M5 rendered the opening cutscene of GTA VI locally with ray tracing enabled.** Build 165 showed a lit street, a red sedan and a character. A later frame washed out, then the driver appeared without the car body. We have yet to confirm player control in the game world.
+
+| Cutscene · 165 | Command list preparation | End of run |
+| :--- | :--- | :--- |
+| **0.121 FPS** · 3 visible changes | **6.61 s** of 8.23 s per frame | **12 GiB** · iPadOS process limit |
+
+**166 · Installation started on the M5.** The game profile reduces the ray tracing position pool from 512 to 256 MiB, changes the disk cache limit and blocks new audio clients while output is paused. In-game memory, performance and audio results are pending.
 
 **Device captures · Build 157** — Select a frame to open the full image.
 
@@ -16,9 +22,34 @@
 
 > Independent compatibility research. No playable release, game files, IPA or source distribution.
 
-## What changed
+## What changed in 165
 
-- **165 · Street lighting returns.** For the first 23 frames with at least 120 draws each, skipped compute dispatches fell from 479 in 164 to zero in 165. The car body disappeared later.
+Two helper shaders enabled the driver to build ray tracing acceleration structures. The scene contained **1,605 instances**. Across the first 23 frames with at least 120 draws each, skipped compute dispatches fell **from 479 to zero**. Those frames contained 73,295 draws in 164 and 72,531 in 165. Over the full run of 165, 49 reports covered 72,808 draws with no recorded skips. Visual defects remain.
+
+| Same iPad Pro M5 | 164 | 165 |
+| :--- | ---: | ---: |
+| Time to 65,485 DirectStorage requests | 366.81 s | 418.58 s |
+| Footprint at that checkpoint | 8,383.23 MiB | 8,956.72 MiB |
+| Footprint at 100,000 requests | 10,902.58 MiB | 11,846.72 MiB |
+| Peak budget sample | 12,047.20 MiB | 12,221.67 MiB |
+| Compute skips in the first 23 heavy frames | 479 | **0** |
+| Visible changes without compilation | 8 in 37.78 s | 3 in 24.70 s |
+| FPS in those samples | 0.212 | 0.121 |
+| Run ended with | `0x80000003` | Memory limit |
+
+**Memory.** At the first sample past 100,000 requests, build 165 used **944.14 MiB more** and reached the checkpoint 157.27 s later. The contents of those requests may differ. At termination, iPadOS recorded 12,288 MiB. The table shows the peak observed during periodic sampling.
+
+### Where the 8.23 seconds per frame went
+
+The game clock recorded three visible frame changes in 24.699 s in build 165. Preparing command lists took **19.827 s (80.3%)**. Within that time, the submission thread spent 16.409 s processing commands itself. The next step is to measure how often resource binding rebuilds identical descriptor tables.
+
+Screen captures confirmed the visible changes. We excluded two intervals affected by overexposure and missing geometry. Camera angles and sample sizes differ between builds 164 and 165, so the effect of ray tracing on FPS remains unknown.
+
+[Measurement notes](docs/MEASUREMENTS.md#madeira) · [Run data (CSV)](data/madeira.csv) · [Interactive comparison](https://vlonedd.github.io/LeonidaNext/#performance)
+
+<details>
+<summary><b>Earlier builds · 157–164 and CPU profile</b></summary>
+
 - **164 · A faster checkpoint.** Build 164 passed 65,485 completed storage requests in 366.81 seconds. The guest later stopped at a breakpoint.
 - **163 · Display check incomplete.** The short test lacked confirmation of a displayed image. There was no game run.
 - **162 · Two requests took 181 seconds together.** Two overlapping DirectStorage operations spent almost all their time in decompression, including output writes. The game later returned to the launcher while a third request was still active.
@@ -27,20 +58,6 @@
 - **159 · Two characters and a new interior.** Both characters appear by the car. After the credits, the camera reveals a person behind a counter. Lighting still drops out.
 - **158 · Faster early loading.** The first 4,200 storage operations took about 6 seconds, down from 146. The car scene still took about 15 seconds per frame.
 - **157 · The street comes into view.** In build 154 the credits sat on black. Now the street, car and palms are visible, and the city lights shine through the credits.
-
-### Builds 164 and 165 on iPad Pro M5
-
-| Metric | 164 | 165 |
-| :--- | ---: | ---: |
-| Time at checkpoint, s | 366.81 | 418.58 |
-| Footprint at checkpoint, MiB | 8,383.23 | 8,956.72 |
-| Peak budget sample, MiB | 12,047.20 | 12,221.67 |
-| Compute skips in 23 frames | 479 | 0 |
-| How the run ended | 0x80000003 | Memory limit |
-
-The checkpoint is the first sample at or above 65,485 completed DirectStorage requests. The peak covers the sampled run. We compared the first 23 recorded frames with at least 120 draws each. They contained 73,295 draws in 164 and 72,531 in 165.
-
-Three visible changes in build 165 took **24.70 seconds**. The CPU spent 19.83 seconds getting command lists ready, including 16.41 seconds processing them on the calling thread. In windows without recorded pipeline work, eight changes in 164 took 37.78 s and three in 165 took 24.70 s. These give 0.212 and 0.121 frames/s on the guest clock. Different shots and sample sizes prevent attributing the difference to lighting.
 
 ### Builds 160–162 on iPad Pro M5
 
@@ -70,13 +87,13 @@ In one shot of the palms, two visible frame changes took **14.32 seconds**. Obta
 
 ² Short samples by the car in 157, 158 and 160, inside it in 159. The street in 159 measured 0.068 FPS. Camera angles differ, so a frame rate improvement remains unconfirmed.
 
-[Measurements for 157–165](docs/MEASUREMENTS.md#madeira)　 / 　[CSV through 165](data/madeira.csv)　 / 　[Interactive comparison](https://vlonedd.github.io/LeonidaNext/#performance)
-
 ### Where the 30.30 seconds went by the car
 
 Across two frame intervals without new pipeline compilation, build 160 spent **22.41 s obtaining ready commands**. Recorded GPU spans totalled 299 ms. These spans can overlap and do not measure total GPU time.
 
 In a 15-second Time Profiler recording, about **45% of CPU samples** landed in a wait in `enter_jit` and **14%** in the FEX allocator lock. These percentages cover all threads. The next step is to identify which waits delayed the frame.
+
+</details>
 
 <details>
 <summary><b>Technical notes · Builds 154–165</b></summary>
@@ -211,7 +228,7 @@ Build 139 displayed **0.090 FPS** across frames **13,778–13,780**, about 11 se
 | Wine and FEX | Provide the Windows runtime environment and translate x86-64 CPU instructions for Arm. |
 | VODKA | Handles the game-facing compatibility layer in the build 139 baseline. |
 | DirectStorage and XMem | Stream assets and manage how memory pages are mapped and shared. |
-| Graphics | The baseline reaches dialogue. The separate MacBox path demonstrated Metal mesh draws. Builds 152–160 pair the existing startup path with Madeira for D3D12 on Metal. |
+| Graphics | Madeira translates D3D12 commands to Metal. In build 165 the driver built ray tracing acceleration structures. |
 
 ## Questions
 
