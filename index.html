@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GTA 6 on iPad Pro M5 — LeonidaNext</title>
-<meta name="description" content="GTA 6 on iPad Pro M5. See three views of the opening scene rendered locally with Madeira in build 157, six earlier captures and performance measurements.">
+<meta name="description" content="GTA 6 on iPad Pro M5. Compare builds 154 and 157 of the local GTA VI experiment. Drag the slider to reveal the night skyline behind the opening credits.">
 <meta name="theme-color" content="#100c17">
 <link rel="icon" href="assets/mark.svg">
 <link rel="canonical" href="https://vlonedd.github.io/LeonidaNext/">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="ru" href="https://vlonedd.github.io/LeonidaNext/ru/">
 <link rel="alternate" hreflang="x-default" href="https://vlonedd.github.io/LeonidaNext/">
 <meta property="og:title" content="GTA 6 on iPad Pro M5 — LeonidaNext">
-<meta property="og:description" content="GTA 6 on iPad Pro M5. See three views of the opening scene rendered locally with Madeira in build 157, six earlier captures and performance measurements.">
+<meta property="og:description" content="GTA 6 on iPad Pro M5. Compare builds 154 and 157 of the local GTA VI experiment. Drag the slider to reveal the night skyline behind the opening credits.">
 <meta property="og:url" content="https://vlonedd.github.io/LeonidaNext/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://vlonedd.github.io/LeonidaNext/assets/captures/157-scene.webp">
@@ -21,12 +21,12 @@
 <meta property="og:image:height" content="1411">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="assets/skyline.webp">
-<link rel="stylesheet" href="site.css">
-<script src="site.js" defer></script>
+<link rel="stylesheet" href="site.css?v=compare157">
+<script src="site.js?v=compare157" defer></script>
 </head>
 <body id="top">
 <header><div class="wrap bar"><a href="#top" class="logo"><img src="assets/mark.svg" width="36" height="34" alt="">LeonidaNext</a>
-<nav><a href="#captures">Captures</a><a href="#performance">Performance</a><a href="#builds">Build log</a></nav>
+<nav><a href="#compare">Before &amp; after</a><a href="#captures">Captures</a><a href="#performance">Performance</a><a href="#builds">Build log</a></nav>
 <div class="links"><a class="lang" href="ru/" lang="ru"><svg viewBox="0 0 24 24" width="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></svg>RU</a>
 <a class="github" href="https://github.com/vlonedd/LeonidaNext"><svg viewBox="0 0 24 24" width="19" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.38c.6.11.82-.26.82-.58v-2.24c-3.34.72-4.04-1.42-4.04-1.42-.55-1.4-1.34-1.77-1.34-1.77-1.1-.74.08-.73.08-.73 1.21.08 1.85 1.25 1.85 1.25 1.07 1.84 2.82 1.31 3.51 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.46-1.33-5.46-5.92 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18a4.63 4.63 0 0 1 1.24 3.22c0 4.6-2.8 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.31c0 .32.21.7.83.58A12 12 0 0 0 12 .5Z"/></svg>GitHub <span>↗</span></a></div>
 </div></header>
@@ -35,8 +35,30 @@
 <div class="tag">24 Dec 2026 · Build 157</div>
 <h1>GTA 6<br><em>on iPad</em></h1>
 <p>GTA VI runs locally on an iPad Pro M5. In build 157, the camera moves from a character beside a red sedan to the driver at the wheel.</p>
-<div class="actions"><a href="#captures" class="primary">View captures <span>↓</span></a><a href="#builds">Explore builds <span>→</span></a></div>
+<div class="actions"><a href="#compare" class="primary">Compare builds 154 &amp; 157 <span>↓</span></a><a href="#captures">All captures <span>→</span></a></div>
 </div></div>
+<section class="wrap comparison" id="compare" aria-labelledby="compare-title">
+<div class="comparison-copy">
+<small>Madeira 154 → 157</small>
+<h2 id="compare-title">Before &amp; after</h2>
+<p>The same credits appear in both captures. In 154, the background is black. In 157, the city lights and towers are visible, but much of the foreground is still dark.</p>
+<div class="choices" role="group" aria-label="Choose a view" hidden>
+<button type="button" data-split="100">Before · 154</button>
+<button type="button" data-split="50">Split</button>
+<button type="button" data-split="0">After · 157</button>
+</div>
+<p class="instructions" id="slider-help" hidden>Drag across the image or use the arrow keys.</p>
+</div>
+<div class="compare-media">
+<div class="wipe">
+<img src="assets/captures/157-city.webp" alt="Build 157. Pink credits over the night skyline with lit windows and a dark foreground." width="2048" height="1411" draggable="false">
+<img class="before" src="assets/captures/154-credits.webp" alt="Build 154. Pink credits over a black background." width="2048" height="1411" draggable="false">
+<input type="range" min="0" max="100" step="1" value="50" aria-label="Share of build 154 on the left" aria-describedby="slider-help" hidden>
+<span class="divider" aria-hidden="true"><svg width="26" height="18" viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3 3 9l6 6m8-12 6 6-6 6"/></svg></span>
+</div>
+<div class="originals"><a href="assets/captures/154-credits.webp" target="_blank" rel="noopener">Original 154 ↗</a><a href="assets/captures/157-city.webp" target="_blank" rel="noopener">Original 157 ↗</a></div>
+</div>
+</section>
 <section id="captures" class="wrap">
 <div class="headline"><h2>Device captures</h2><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/GALLERY.md">Gallery notes ↗</a></div>
 <div class="spotlight" id="scene-157"><figure><a class="frame" href="assets/captures/157-scene.webp" aria-label="Enlarge · The street comes into view">
@@ -51,6 +73,10 @@
 <img src="assets/captures/157-after-credits.webp" width="2048" height="1411" alt="Two dark silhouettes against a pink and blue sky after the credits, with a subtitle across the bottom."><span aria-hidden="true">⤢</span></a>
 <figcaption><small>Madeira 157 · iPad Pro M5</small><h3>After the credits</h3><p>Two silhouettes appear against the pink sky as the dialogue continues. Much of the background and the light on the characters are missing.</p>
 <a href="assets/captures/157-after-credits.webp" target="_blank" rel="noopener">Open original · 2048 × 1411 ↗</a></figcaption></figure>
+<figure id="city-157"><a class="frame" href="assets/captures/157-city.webp" aria-label="Enlarge · City lights">
+<img src="assets/captures/157-city.webp" width="2048" height="1411" alt="Build 157. Pink credits over the night skyline with lit windows and a dark foreground."><span aria-hidden="true">⤢</span></a>
+<figcaption><small>Madeira 157 · iPad Pro M5</small><h3>City lights</h3><p>The camera looks across the city. Windows are visible behind the credits, but the foreground is mostly black.</p>
+<a href="#compare">Compare with 154 ↑</a></figcaption></figure>
 <p class="timing"><strong>About 14 seconds per frame (0.071 FPS)</strong> in the sequence by the car. We matched four captures to the log across three consecutive intervals without new pipeline compilation. Player control remains unverified.</p></div>
 <div class="grid"><figure><a class="frame" href="assets/captures/136-exposure.webp" aria-label="Enlarge · First light">
 <img src="assets/captures/136-exposure.webp" width="2048" height="1411" alt="The frame is almost entirely white. The overlay is legible, but the scene is still hard to identify."><span aria-hidden="true">⤢</span></a>

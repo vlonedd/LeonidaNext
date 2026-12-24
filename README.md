@@ -15,6 +15,8 @@
 | --- | --- | --- |
 | [![Build 157 on iPad Pro M5. A character seen from behind stands beside a red sedan, with palm trees and lit windows across the street.](assets/captures/157-scene.webp)](assets/captures/157-scene.webp) | [![Build 157. A close view through the side window of the red sedan shows the driver at the wheel. A subtitle appears below.](assets/captures/157-driver.webp)](assets/captures/157-driver.webp) | [![Two dark silhouettes against a pink and blue sky after the credits, with a subtitle across the bottom.](assets/captures/157-after-credits.webp)](assets/captures/157-after-credits.webp) |
 
+**[Drag to compare builds 154 and 157](https://vlonedd.github.io/LeonidaNext/#compare)** · Watch the night skyline appear behind the same opening credits.
+
 Select any capture for the original **2048 × 1411** image.
 
 **About 14 seconds per frame (0.071 FPS)** in the sequence by the car. We matched four captures to the log across three consecutive intervals without new pipeline compilation. Player control remains unverified.

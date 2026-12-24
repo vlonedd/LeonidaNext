@@ -3,11 +3,11 @@
 # Opening scene · Первая сцена
 
 **iPad Pro M5 / 23–24 December 2026 / VODKA + Madeira**  
-Nine 2048 × 1411 WebP captures, preserved as supplied. Select a frame for the original. The overlay, touch controls and exposure defects are part of the captures.
+Ten 2048 × 1411 WebP captures, preserved as supplied. Select a frame for the original. The overlay, touch controls and exposure defects are part of the captures.
 
-Девять кадров с iPad без обрезки и коррекции цвета. Первые три относятся к сборке 136. Четвёртый сделан в отдельном запуске 139. Кадры 05 и 06 сняты в 154. Снимки 07–09 показывают сцену у машины и продолжение диалога после титров в сборке 157. Интервалы между снимками нельзя использовать для расчёта FPS.
+Десять кадров с iPad без обрезки и коррекции цвета. Первые три относятся к сборке 136. Четвёртый сделан в отдельном запуске 139. Кадры 05 и 06 сняты в 154. Снимки 07–10 показывают сцену у машины и продолжение диалога после титров в сборке 157. Интервалы между снимками нельзя использовать для расчёта FPS.
 
-[01 · Exposure](#01--exposure) · [02 · Horizon](#02--horizon) · [03 · Dialogue](#03--dialogue) · [04 · Camera](#04--camera) · [05 · Subtitle](#05--subtitle) · [06 · Credits](#06--credits) · [07 · Street](#07--street) · [08 · Driver](#08--driver) · [09 · After credits](#09--after-credits)
+[01 · Exposure](#01--exposure) · [02 · Horizon](#02--horizon) · [03 · Dialogue](#03--dialogue) · [04 · Camera](#04--camera) · [05 · Subtitle](#05--subtitle) · [06 · Credits](#06--credits) · [07 · Street](#07--street) · [08 · Driver](#08--driver) · [09 · After credits](#09--after-credits) · [10 · City lights](#10--city-lights)
 
 ## 01 · Exposure
 
@@ -81,12 +81,20 @@ Nine 2048 × 1411 WebP captures, preserved as supplied. Select a frame for the o
 
 **157 · 24 декабря · 07:12:12 по времени устройства.** После вступительных титров появилась новая реплика. На фоне неба видны силуэты двух персонажей. Часть окружения и освещения отсутствует. Оценка 0,071 кадра/с относится к более раннему эпизоду у машины.
 
+## 10 · City lights
+
+[![Build 157. Pink credits in front of towers with lit windows. The foreground is dark.](../assets/captures/157-city.webp)](../assets/captures/157-city.webp)
+
+**157 · 24 December · 07:15:12 device time.** The same credits appear in [capture 06](#06--credits). In this shot the buildings and windows are visible. Parts of the foreground are still black. [Compare the two captures on the site](https://vlonedd.github.io/LeonidaNext/#compare).
+
+**157 · 24 декабря · 07:15:12 по времени устройства.** На [кадре 06](#06--credits) за теми же титрами был чёрный фон. Здесь видны высотки и свет в окнах. Часть переднего плана остаётся чёрной. [Сравнить кадры на сайте](https://vlonedd.github.io/LeonidaNext/ru/#compare).
+
 ## Reading the overlay · Как читать панель
 
 The ready count describes pipelines available at the instant of capture. It says little about whether the pipelines required for a particular draw succeeded. The rounded FPS display can read zero during long intervals. The [timing table](MEASUREMENTS.md#frames) uses separate run measurements.
 
 Число готовых конвейеров не показывает, сколько команд реально исполнилось. При длинных паузах на панели виден ноль FPS. Замер 0,09 кадра/с сделан отдельно по серии кадров.
 
-[SHA-256 for the nine published files](../data/captures.sha256) · [Build history](BUILDS.md)
+[SHA-256 for the ten published files](../data/captures.sha256) · [Build history](BUILDS.md)
 
 The hashes identify these published copies. They cannot independently establish when or where a frame was captured.
