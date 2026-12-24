@@ -81,16 +81,16 @@ dialog div{min-height:58px;gap:10px;font-size:14px}
 dialog button{font:24px Arial;min-width:42px;border:none;padding:7px}
 dialog img{display:block;max-height:75vh;max-height:75dvh;max-width:min(88vw,1380px);margin:auto}
 body:has(dialog[open]){overflow:hidden}
-.spotlight{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-bottom:40px;padding-bottom:40px;border-bottom:1px solid var(--line)}
+.spotlight{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:40px;padding-bottom:40px;border-bottom:1px solid var(--line)}
 .spotlight figure{display:flex;flex-direction:column}
 .spotlight figcaption{display:flex;flex-direction:column;align-items:flex-start;flex:1;padding-top:16px}
 .spotlight .timing{grid-column:1/-1;padding-left:16px;border-left:3px solid var(--accent)}
 .spotlight figcaption a{margin-top:auto}
-.spotlight h3{margin:12px 0 16px;font-size:clamp(26px,2.4vw,38px);line-height:1.12;letter-spacing:-.04em}
+.spotlight h3{margin:12px 0 16px;font-size:clamp(21px,1.9vw,30px);line-height:1.12;letter-spacing:-.04em}
 .spotlight p{margin-bottom:14px}
 .spotlight figcaption a{color:var(--accent);font-weight:bold;font-size:14px}
 .spotlight figcaption a:hover{color:#ffcf88}
-@media(max-width:760px){.spotlight{grid-template-columns:1fr;gap:26px;padding-bottom:26px;margin-bottom:26px}}
+@media(max-width:880px){.spotlight{grid-template-columns:1fr;gap:26px;padding-bottom:26px;margin-bottom:26px}}
 @media(max-width:1030px){
 .wrap{width:90%}.grid{grid-template-columns:1fr 1fr;gap:28px 20px}
 .hero{background-position:60% center}.hero p{max-width:405px}.links{gap:16px}nav{gap:20px}

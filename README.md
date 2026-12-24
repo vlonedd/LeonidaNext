@@ -9,15 +9,15 @@
 
 ## 24 December 2026 · Build 157 renders the street scene
 
-**For the first time in our Madeira runs, a character and the street are visible together.** The iPad Pro M5 rendered both views of the opening scene locally. The second angle shows the driver at the wheel.
+**For the first time in our Madeira runs, a character and the street are visible together.** The camera moves to the driver. After the credits, two silhouettes appear against the sky. The iPad Pro M5 rendered all three views locally.
 
-| 157 · Street view | 157 · Driver and dialogue |
-| --- | --- |
-| [![Build 157 on iPad Pro M5. A character seen from behind stands beside a red sedan, with palm trees and lit windows across the street.](assets/captures/157-scene.webp)](assets/captures/157-scene.webp) | [![Build 157. A close view through the side window of the red sedan shows the driver at the wheel. A subtitle appears below.](assets/captures/157-driver.webp)](assets/captures/157-driver.webp) |
+| 157 · Street view | 157 · Driver and dialogue | 157 · After the credits |
+| --- | --- | --- |
+| [![Build 157 on iPad Pro M5. A character seen from behind stands beside a red sedan, with palm trees and lit windows across the street.](assets/captures/157-scene.webp)](assets/captures/157-scene.webp) | [![Build 157. A close view through the side window of the red sedan shows the driver at the wheel. A subtitle appears below.](assets/captures/157-driver.webp)](assets/captures/157-driver.webp) | [![Two dark silhouettes against a pink and blue sky after the credits, with a subtitle across the bottom.](assets/captures/157-after-credits.webp)](assets/captures/157-after-credits.webp) |
 
-Select either capture for the original **2048 × 1411** image.
+Select any capture for the original **2048 × 1411** image.
 
-**About 14 seconds per frame (0.071 FPS)** in a short section of the opening cutscene. We matched four captures to the log across three consecutive intervals without new pipeline compilation. Player control remains unverified.
+**About 14 seconds per frame (0.071 FPS)** in the sequence by the car. We matched four captures to the log across three consecutive intervals without new pipeline compilation. Player control remains unverified.
 
 ### What changed since build 154
 
