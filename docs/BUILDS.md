@@ -134,3 +134,7 @@ On iPad Pro M5 the first sample after 4,200 timed operations came at 6.05 s, dow
 The 26 skipped indirect compute calls cover the first heavy frame. Across 151 recorded reports we counted 1,608 such skips. We also found a shader compilation error during ray tracing setup. Two changes passed GPU checks on a Mac. Their effect on the iPad image and memory use remains untested.
 
 На первом тяжёлом кадре пропущено 26 косвенных вызовов compute. Во всей серии из 151 отчёта таких пропусков 1 608. Нашли и ошибку компиляции шейдера при подготовке трассировки лучей. Две правки прошли проверки на GPU Mac. Влияние на картинку и память iPad ещё предстоит измерить.
+
+Two consecutive frames by the car in build 159 involved about two million Wine memory checks. Timings can overlap across threads. In build 157, three threads kept polling the same queue during the 191.67 s DirectStorage stall. Neither later run reached that request.
+
+За два соседних кадра у автомобиля в 159 Wine выполнил около двух миллионов проверок памяти. Время работы потоков может пересекаться. В 157 во время задержки DirectStorage на 191,67 с три потока опрашивали одну и ту же очередь. В 158 и 159 до этого запроса не дошли.

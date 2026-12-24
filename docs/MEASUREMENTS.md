@@ -185,6 +185,21 @@ All four runs logged a compiler error in the copy shader used to prepare ray tra
 
 Во всех четырёх запусках компилятор отклонил шейдер копирования данных для трассировки лучей. В 157–159 первое предупреждение о пропуске compute следовало за ошибкой привязки ресурса через 429, 451 и 5 134 мкс соответственно. По времени нельзя установить число связанных пропусков. На Mac mini M4 после замены двух неподдерживаемых операций создались шесть конвейеров Metal. Восемь чтений с GPU на двух путях совпали с эталоном. Отдельная проверка пересечения луча с треугольником тоже прошла. Влияние на скорость, память и освещение в игре проверим на M5.
 
+### 157 and 159 · Memory access during stalls / Обращения к памяти во время задержек
+
+Build 159, two consecutive intervals with visible changes by the car. The lower and upper bounds use the nearest counter readings inside and outside each interval. These samples cover checks of the low address range in Wine. Durations can overlap across threads. The two frames differ in content, so the data do not isolate the effect of changing the worker count.
+
+В 159 видны два последовательных изменения сцены у автомобиля. Нижнюю и верхнюю границы дали ближайшие замеры внутри и снаружи каждого интервала. Учтены проверки нижнего диапазона адресов в Wine. Длительности на разных потоках могут пересекаться. Содержимое кадров различается, поэтому по этой паре нельзя выбрать число рабочих потоков.
+
+| Ending frame / Конечный кадр | Command-list prefix / Префикс, s | Low-range checks / Проверки | Sum of check durations / Сумма длительностей, s |
+| --- | ---: | ---: | ---: |
+| 12679 | 11.822 | 1,024,000–1,032,192 | 1.242–1.705 |
+| 12680 | 13.431 | 987,136–995,328 | 0.679–1.111 |
+
+In build 157, DirectStorage request 144,874 took 191.666 s for a 17 MiB output. The input read took 1.79 ms. Decompression included writing the destination. The output exceeded the 16 MiB fast-path limit. Three threads logged 374 polls with the same request at the front of the queue. In 94 of 95 observations it was the only active request. After excluding both neighboring large transfers and an extra observation interval on each side, 1,276 sampled stores advanced in address order across 14.82 MiB. Samples omit the thread ID and exact destination base. This pattern is consistent with repeated handling of writes, but cannot establish a cost for each individual write. No replay of this request on M5 has yet measured a speedup.
+
+В 157 запрос DirectStorage 144 874 с выходом 17 МиБ занял 191,666 с. На чтение входа ушло 1,79 мс. Время распаковки включает запись результата. Размер превышал предел быстрого пути 16 МиБ. Три потока 374 раза опросили очередь с одним и тем же первым запросом. В 94 из 95 наблюдений он был единственным активным. Исключили две соседние крупные передачи и ещё по одному интервалу с каждой стороны. Осталось 1 276 выборочных записей по возраставшим адресам на протяжении 14,82 МиБ. В выборках нет номера потока и точного начала буфера. Картина согласуется с повторной обработкой записей, но по ней нельзя установить стоимость каждой операции. Ускорение этого запроса на M5 пока не измерено.
+
 ## Next run
 
 For the next graphics comparison, record the following together.
