@@ -226,3 +226,9 @@ Starting one frame earlier gave six changes in 38.486 seconds, or 0.156 FPS. [Bo
 On iPad Pro M5, build 171 reached the night street and a close-up inside the car. Glare and dark areas remain. Four changes in the scene took 32.08 s. We counted 13,166 draws and zero recorded skips in that interval. The process reached the iPadOS memory limit after frame 15695. The run did not establish playable performance or entry into the open world.
 
 На iPad Pro M5 сборка 171 показала ночную улицу и крупный план в салоне машины. Остались засветка и тёмные участки. Четыре смены кадра заняли 32,08 с. В этом отрезке зафиксированы 13 166 отрисовок и ноль пропусков. После кадра 15695 iPadOS завершила процесс по лимиту памяти. Выход в открытый мир и пригодную для игры скорость подтвердить не удалось.
+
+## 172 · Queue residency on M5 / Резидентность на очереди M5
+
+Build 172 kept the residency set on the Metal queue and committed changes without another explicit request on every update. The guest and D3D12 binaries matched 171. The night street, car interior and a daylight shot were visible. Glare and unexpectedly dark regions remain. iPadOS ended the process at its memory limit after the last complete frame record, 14961. The peak footprint was 12,269.44 MiB. The lowest sampled headroom was 24.61 MiB.
+
+В 172 набор резидентности остался на очереди Metal. Изменения публиковались без отдельного запроса резидентности при каждом обновлении. Бинарные файлы гостя и D3D12 совпали с 171. На экране появились ночная улица, салон и дневной ракурс. Остались пересвет и тёмные участки. После последней полной записи кадра 14961 iPadOS завершила процесс по лимиту памяти. Пик достиг 12 269,44 МиБ, минимальный измеренный запас составил 24,61 МиБ.

@@ -474,3 +474,27 @@ The comparison uses cutscene steps 10–13. We shortened the earlier 170 sample 
 Build 171 measured 31.944164 s between the first and last matching Present entries. The four scene intervals use a different timestamp. Across 144 updates, lock acquisition totalled 5.34 µs and lock hold time totalled 1.15045 s. That includes 100.24 ms for set commits and 1.05003 s for explicit residency requests. CPU and GPU intervals can overlap. These measurements do not establish a speedup from changing residency policy. Additional instrumentation and draw count changed together.
 
 Между первым и последним соответствующим входом в Present в 171 прошло 31,944164 с. Для четырёх интервалов сцены использована другая метка. За 144 обновления суммарное ожидание блокировки составило 5,34 мкс, а удержание 1,15045 с. Внутри этого времени публикация набора заняла 100,24 мс, явные запросы резидентности 1,05003 с. Интервалы CPU и GPU пересекаются. По этим цифрам нельзя предсказать выигрыш от изменения политики резидентности. Одновременно изменились объём диагностики и число отрисовок.
+
+<a name="metal-172"></a>
+
+## 172 · Metal timing across four changes / Четыре смены на M5
+
+| Steps 10–13 · Шаги 10–13 | 171 | 172 |
+|---|---:|---:|
+| Guest time, s · Время гостя, с | 32.082 | 28.710 |
+| Visible changes per second · Смен в секунду по снимкам | 0.123–0.131 | 0.136–0.147 |
+| Recorded draws · Отрисовки | 13 166 | 12 155 |
+| Recorded skips · Пропуски по журналу | 0 | 0 |
+| Command lists, s · Получение списков, с | 19.104 | 15.192 |
+| Of which inline, s · В том числе работа вызывающего потока, с | 14.436 | 12.734 |
+| Submission prep, s · Подготовка отправки, с | 4.949 | 4.303 |
+| GPU duration sum, s · Сумма интервалов GPU, с | 0.878 | 0.745 |
+| Set updates · Обновления набора | 144 | 111 |
+| Explicit request, ms · Явный запрос, мс | 1 050.03 | 0 |
+| Set commit, ms · Публикация набора, мс | 100.24 | 84.27 |
+| Command buffer commit, ms · Подача буферов, мс | 2.01 | 1.53 |
+| Union of submission to GPU start, ms · До начала GPU с учётом перекрытий, мс | 215.80 | 1 167.64 |
+
+The later run spent less time updating residency and more time between command submission and GPU start. These intervals overlap other work. The command mix and scene timing differ, so the figures do not isolate a causal gain. Four scene changes were confirmed outside the controls and subtitles in each run. A separate 172 sample covered six changes in 40.502 s. The sustained 5 FPS target remains open.
+
+В 172 обновление резидентности заняло меньше времени, а интервал до старта GPU вырос. Эти интервалы перекрывают другую работу. Состав команд и момент сцены различались, поэтому выделить выигрыш от одного изменения по этой паре нельзя. В каждой сборке подтверждены четыре изменения изображения вне кнопок и субтитров. В отдельной выборке 172 шесть смен заняли 40,502 с. Устойчивые 5 FPS пока не достигнуты.

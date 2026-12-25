@@ -2,17 +2,17 @@
 
 # LeonidaNext — GTA 6 on iPad Pro M5
 
-**Build 171 · 25 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
+**Build 172 · 25 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
 
-**The opening cutscene showed a night street and a close-up inside the car.** Glare and dark patches remain. We confirmed four changes outside the overlays. iPadOS later ended the run at the process memory limit.
+**Four visible changes in the night street scene took 28.71 seconds on iPad Pro M5.** The camera later moved inside the car and into daylight. Glare, dark surfaces and the process memory limit still affect the run.
 
-| Cutscene · 15669–15673 | Draws in sample | End of run |
+| Cutscene · 14933–14937 | Draws in sample | End of run |
 | :--- | :--- | :--- |
-| **0.125 FPS** · 8.02 s per change | **13,166** · 0 recorded skips | **12 GiB** · iPadOS limit after frame 15695 |
+| **0.139 FPS** · 7.18 s per change | **12,155** · 0 recorded skips | **12 GiB** · iPadOS limit after frame 14961 |
 
-Over the same four steps, the rate fell from **0.151 FPS in 170 to 0.125 in 171**. The new sample had 9% more draws and additional timing probes. Obtaining command lists took **19.10 of 32.08 s**. The calling thread processed lists for 14.44 s within that span.
+Build 171 took **32.08 s** for the same four steps with 1,011 more draws. The camera and lighting also differed. In 172 the calling thread spent **12.73 s** processing command lists within the 15.19 s it took to obtain them. The peak footprint rose by **433 MiB**.
 
-[Builds 165–170](#m5-165-170) · [Metal timings](docs/MEASUREMENTS.md#metal-171) · [CSV data](data/madeira.csv)
+[Builds 165–170](#m5-165-170) · [Metal timings](docs/MEASUREMENTS.md#metal-172) · [CSV data](data/madeira.csv)
 
 **Device captures · Build 157** — Select a frame to open the full image.
 
