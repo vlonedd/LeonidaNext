@@ -2,17 +2,17 @@
 
 # LeonidaNext — GTA 6 on iPad Pro M5
 
-**Build 173 · 25 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
+**Build 174 · 25 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
 
-**Six visible changes in the street scene took 42.24 seconds on iPad Pro M5.** Captures confirmed movement away from the controls and subtitles. Excessive glare and deep shadows remain. iPadOS ended the run at the process memory limit.
+**Nine changes in the street scene took 68.05 seconds on iPad Pro M5.** Ten captures showed the character, the car and the sunlit facade. Bright areas still clip and shadows remain too dark. iPadOS ended the run at the process memory limit.
 
-| Cutscene · 15715–15721 | Draws in sample | End of run |
+| Cutscene · 17150–17159 | Draws in sample | End of run |
 | :--- | :--- | :--- |
-| **0.140–0.146 FPS** · capture bounds | **19,183** · 0 recorded skips | **12 GiB** · process limit after frame 15740 |
+| **0.132–0.136 FPS** · capture bounds | **19,979** · 0 recorded skips | **12 GiB** · process limit after frame 17164 |
 
-Across four steps shared with 172, obtaining command lists took **10.46 s** in 173 and **15.19 s** in 172. The full interval fell by only **0.26 s**. The four-step log exceeded the capture bounds by 41.86 ms, so the visible rate above uses the longer six-step sample.
+The new descriptor path handled **0 of 8,012** retries. All requests took the standard path. This run used a different camera angle from the six changes in 173, so it gives no evidence of a speedup. Faster memory sampling put the highest reported lifetime footprint at **12,276.70 MiB** in 174 and **12,295.74 MiB** in 173.
 
-[Builds 165–170](#m5-165-170) · [Metal timings](docs/MEASUREMENTS.md#metal-173) · [CSV data](data/madeira.csv)
+[Builds 165–170](#m5-165-170) · [Metal timings](docs/MEASUREMENTS.md#metal-174) · [CSV data](data/madeira.csv)
 
 **Device captures · Build 157** — Select a frame to open the full image.
 

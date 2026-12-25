@@ -523,3 +523,19 @@ Frames 15715–15721 covered six changes in 42.240649 s by the guest clock. Phys
 On steps 10–13 in 173, four incremental heap passes processed 12,578 slots. Exactly 8,185 views changed. The passes took 4.736 s across workers. Two waits for updates totalled 265 ms and overlapped work by the owners. GPU intervals and worker times can overlap other work. The change in the full interval was only 257 ms. Different command mixes and instrumentation prevent attributing that difference to a single cause.
 
 На шагах 10–13 в 173 четыре прохода обработали 12 578 слотов без полного перебора кучи. Изменилось 8 185 представлений. Проходы заняли 4,736 с на рабочих потоках. Два ожидания обновлений заняли 265 мс и перекрывались с работой владельцев. Интервалы GPU и рабочих потоков могут пересекаться с другой работой. Весь отрезок сократился лишь на 257 мс. Состав команд и диагностика различались, поэтому объяснять разницу одной причиной пока нельзя.
+
+<a name="metal-174"></a>
+
+## 174 · Screen captures and process memory / Снимки и память процесса
+
+**Frames 17150–17159.** Ten screen captures bracketed nine changes within 66.407991–68.364332 s, or **0.131648–0.135526 FPS**. The scene counter measured 68.047744 s. The log contained 19,979 draws with no recorded skips or new pipeline work. Seven of nine intervals have complete internal Present pairs. Display timestamps are unavailable. This is a range from observed screen changes.
+
+**Steps 10–13.** The scene log measured 26.361126 s, with 14,886 draws and zero recorded skips. The matching Present entries span 26.447974 s. There is no screen capture for these four steps. Three new pipeline creations occurred in step 10. The command prefix took 21.206 s in the guest counters. The calling thread did 19.209 s of that work. Submission preparation took 2.385 s. GPU spans totalled 0.783 s and overlap other work. The four incremental heap passes touched 21,594 slots. Of these 16,175 changed. The retry test rejected 2,967 groups with gaps and 5,045 mixed groups. The counters cross some step boundaries.
+
+**Correction for 165–174.** Use the fast_task_observer rows in the CSV for the latest peaks. The previous low-frequency observer reported only 12,120.36 MiB of lifetime peak in 173. Faster samples captured 12,295.74 MiB. Build 174 reached 12,276.70 MiB, with a highest instantaneous sample of 12,276.41 MiB and minimum observed headroom of 11.56 MiB. The last sample precedes the recorded exit by 22.109 ms. These measures overlap.
+
+**Кадры 17150–17159.** По десяти снимкам девять смен заняли 66,407991–68,364332 с, или **0,131648–0,135526 FPS**. По счётчику сцены прошло 68,047744 с. Зафиксировано 19 979 отрисовок без пропусков и новой работы над конвейерами. Подробные пары Present есть у семи интервалов из девяти. Аппаратных меток показа нет. Диапазон получен по наблюдаемым изменениям изображения.
+
+**Шаги 10–13.** Счётчик сцены показал 26,361126 с, 14 886 отрисовок и ноль пропусков. Между входами Present прошло 26,447974 с. Снимков этих четырёх шагов нет. На шаге 10 созданы три конвейера. По гостевым счётчикам получение списков заняло 21,206 с, в том числе работа вызывающего потока 19,209 с. Подготовка отправки заняла 2,385 с. Интервалы GPU суммарно составили 0,783 с и пересекались с другой работой. Четыре прохода обработали 21 594 слота, у 16 175 изменились представления. В повторном чтении отклонены 2 967 групп с разрывами и 5 045 смешанных групп. Часть интервалов счётчиков пересекает границы шагов.
+
+**Уточнение для 165–174.** Для пиков используйте строки fast_task_observer в CSV. В 173 редкий опрос показал 12 120,36 МиБ за жизнь процесса. При частом опросе зафиксировано 12 295,74 МиБ. В 174 пик за жизнь процесса составил 12 276,70 МиБ, самая высокая мгновенная выборка 12 276,41 МиБ, наименьший наблюдавшийся запас 11,56 МиБ. Последнее измерение предшествует завершению процесса на 22,109 мс. Эти показатели нельзя суммировать.
