@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GTA 6 on iPad Pro M5 — LeonidaNext</title>
-<meta name="description" content="LeonidaNext build 172 on iPad Pro M5. Four scene changes took 28.71 seconds. See what changed in command processing, Metal timing and memory use.">
+<meta name="description" content="Six visible changes in 42.24 seconds on iPad Pro M5. Build 173 measured time spent on command lists and incremental updates to resource views.">
 <meta name="theme-color" content="#100c17">
 <link rel="icon" href="assets/mark.svg">
 <link rel="canonical" href="https://vlonedd.github.io/LeonidaNext/">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="ru" href="https://vlonedd.github.io/LeonidaNext/ru/">
 <link rel="alternate" hreflang="x-default" href="https://vlonedd.github.io/LeonidaNext/">
 <meta property="og:title" content="GTA 6 on iPad Pro M5 — LeonidaNext">
-<meta property="og:description" content="LeonidaNext build 172 on iPad Pro M5. Four scene changes took 28.71 seconds. See what changed in command processing, Metal timing and memory use.">
+<meta property="og:description" content="Six visible changes in 42.24 seconds on iPad Pro M5. Build 173 measured time spent on command lists and incremental updates to resource views.">
 <meta property="og:url" content="https://vlonedd.github.io/LeonidaNext/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://vlonedd.github.io/LeonidaNext/assets/captures/157-scene.webp">
@@ -33,9 +33,9 @@
 <main>
 <div class="hero"><div class="wrap lead">
 <div class="intro">
-<div class="edition"><b>Build 172</b> 25 Dec 2026</div>
+<div class="edition"><b>Build 173</b> 25 Dec 2026</div>
 <h1>GTA 6 <br><em>on iPad</em></h1>
-<p>Build 172 showed the night street, the car interior and a daylight shot. Four changes took 28.71 seconds. The process later reached its memory limit.</p>
+<p>Build 173 showed the street, a character and a car. Six image changes took 42.24 seconds. Lighting defects and the memory limit remain.</p>
 <p class="status">Player control remains unconfirmed. No playable release.</p>
 <div class="actions"><a href="#latest" class="primary">See what changed <span>↓</span></a><a href="#compare">Before &amp; after <span>→</span></a></div>
 </div>
@@ -48,14 +48,14 @@
 <section class="wrap" id="latest">
 <div class="headline"><h2>Recent builds</h2><a href="#builds">Build log ↓</a></div>
 <div class="recent">
-<article><div class="buildno"><b>172</b><small>Latest on M5</small></div>
+<article><div class="buildno"><b>173</b><small>Latest on M5</small></div>
+<h3>Six changes in 42.24 seconds</h3><p>Captures confirmed 0.140–0.146 FPS. The six-step sample contained 19,183 recorded draws and zero recorded skips.</p><a href="#build-173">Read the result <span>↘</span></a></article>
+<article><div class="buildno"><b>172</b><small>Street and daylight</small></div>
 <h3>Four changes in 28.71 seconds</h3><p>The log averaged 0.139 FPS. Captures put the rate between 0.136 and 0.147 changes per second. Lighting defects remain.</p><a href="#build-172">Read the result <span>↘</span></a></article>
 <article><div class="buildno"><b>171</b><small>Night street</small></div>
 <h3>Four changes in 32.08 seconds</h3><p>The sample averaged 0.125 FPS with 13,166 draws. The process reached the iPadOS memory limit after frame 15695.</p><a href="#build-171">Read the result <span>↘</span></a></article>
-<article><div class="buildno"><b>170</b><small>Night street</small></div>
-<h3>Submission prep averaged 0.79 s</h3><p>Obtaining command lists took 3.88 of the 6.38 seconds per change. The sample covered 15,474 draws with no recorded skips.</p><a href="#build-170">Read the result <span>↘</span></a></article>
 </div>
-<div class="finding"><small>Frame time</small><p>Metal residency updates took less time, but the combined intervals from command submission to GPU start grew from <b>0.22 to 1.17 s</b> over four changes.</p><a href="#performance">See the measurements ↓</a></div>
+<div class="finding"><small>Frame time</small><p>In four matched steps, obtaining command lists took <b>4.73 s less</b> than in 172. Total time fell by only 0.26 s. The command mix changed.</p><a href="#performance">See the measurements ↓</a></div>
 </section>
 <section class="wrap comparison" id="compare" aria-labelledby="compare-title">
 <div class="comparison-copy">
@@ -114,7 +114,10 @@
 </section>
 <section id="performance" class="wrap">
 <div class="headline"><h2>Performance</h2><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/MEASUREMENTS.md">Methodology ↗</a></div>
+<div class="stats"><table><thead><tr><th scope="col">iPad Pro M5</th><th scope="col">172</th><th scope="col">173</th></tr></thead><tbody><tr><th scope="row">Visible changes</th><td>4</td><td>4</td></tr><tr><th scope="row">Rate from logs, FPS</th><td>0.139</td><td>0.141</td></tr><tr><th scope="row">Mean interval, s</th><td>7.18</td><td>7.11</td></tr><tr><th scope="row">Command lists per interval, s</th><td>3.80</td><td>2.61</td></tr><tr><th scope="row">Submission preparation per interval, s</th><td>1.08</td><td>0.90</td></tr><tr><th scope="row">Recorded draws in sample</th><td>12,155</td><td>12,444</td></tr><tr><th scope="row">Peak process memory, MiB</th><td>12,269.44</td><td>12,120.36</td></tr></tbody></table><p class="notes">Steps 10–13 only. The four-step log in 173 exceeded the capture bounds by 41.86 ms. Its rate is diagnostic. The six visible changes above span steps 9–14. Memory peaks cover each entire run.</p></div>
+<details><summary>Earlier results · 171–172</summary>
 <div class="stats"><table><thead><tr><th scope="col">iPad Pro M5</th><th scope="col">171</th><th scope="col">172</th></tr></thead><tbody><tr><th scope="row">Visible changes</th><td>4</td><td>4</td></tr><tr><th scope="row">Rate from logs, FPS</th><td>0.125</td><td>0.139</td></tr><tr><th scope="row">Mean interval, s</th><td>8.02</td><td>7.18</td></tr><tr><th scope="row">Command lists per interval, s</th><td>4.78</td><td>3.80</td></tr><tr><th scope="row">Submission preparation per interval, s</th><td>1.24</td><td>1.08</td></tr><tr><th scope="row">Recorded draws in sample</th><td>13,166</td><td>12,155</td></tr><tr><th scope="row">Peak process memory, MiB</th><td>11,836.25</td><td>12,269.44</td></tr></tbody></table><p class="notes">Steps 10–13 in both runs. The number of draws and the lighting differ. Memory peaks cover each entire run. Command list time includes work by the calling thread.</p></div>
+</details>
 <details><summary>Earlier results · 170–171</summary>
 <div class="stats"><table><thead><tr><th scope="col">iPad Pro M5</th><th scope="col">170</th><th scope="col">171</th></tr></thead><tbody><tr><th scope="row">Visible changes</th><td>4</td><td>4</td></tr><tr><th scope="row">Rate from logs, FPS</th><td>0.151</td><td>0.125</td></tr><tr><th scope="row">Mean interval, s</th><td>6.64</td><td>8.02</td></tr><tr><th scope="row">Command lists per interval, s</th><td>4.35</td><td>4.78</td></tr><tr><th scope="row">Submission preparation per interval, s</th><td>0.73</td><td>1.24</td></tr><tr><th scope="row">Recorded draws in sample</th><td>12,076</td><td>13,166</td></tr><tr><th scope="row">Peak process memory, MiB</th><td>11,999.95</td><td>11,836.25</td></tr></tbody></table><p class="notes">Both samples cover steps 10–13. The fifth interval in 171 included a pipeline wait. The number of draws and the timing probes differed. Memory peaks cover the entire run.</p></div>
 </details>
@@ -142,14 +145,15 @@
 <details><summary>Earlier results · 157–159</summary>
 <div class="stats"><table><thead><tr><th scope="col">iPad Pro M5</th><th scope="col">157</th><th scope="col">158</th><th scope="col">159</th></tr></thead><tbody><tr><th scope="row">Early loading¹</th><td>146.27 s</td><td>6.04 s</td><td>6.05 s</td></tr><tr><th scope="row">Scene FPS²</th><td>0.071</td><td>0.068</td><td>0.061</td></tr><tr><th scope="row">Peak memory (MiB)</th><td>12,270</td><td>12,224</td><td>12,149</td></tr><tr><th scope="row">Storage requests³</th><td>149,893</td><td>125,923</td><td>122,073</td></tr></tbody></table>
 <p class="notes">¹ First sample after 4,200 operations. ² Short samples by the car in 157 and 158, inside it in 159. The street in 159 measured 0.068 FPS. ³ Last observed DirectStorage completions.</p><p>iPadOS stopped all three runs at the process memory limit. Cache contents, camera angles and stopping points varied. The lower peak in 159 alone cannot establish memory savings.</p><a href="data/madeira.csv" download>Download measurements · CSV ↓</a></div></details>
-<p><a href="data/madeira.csv" download>Download data through 172 · CSV ↓</a></p>
+<p><a href="data/madeira.csv" download>Download data through 173 · CSV ↓</a></p>
 <div class="metrics"><div><small>170 · Capture check</small><h3>Six changes in 38.486 s</h3><p>Starting one frame earlier at 16138 gives 0.156 FPS. Captures put it between 0.152 and 0.160 FPS. Both samples end at frame 16144 in the same run.</p><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/MEASUREMENTS.md#metal-170">Compare samples ↗</a></div>
 <div><small>170 · Metal Residency</small><h3>768 ms across five changes</h3><p>Two Metal calls took 768 of the 778 ms spent on early copy queue signals. That accounts for 98.7% of signal time. The full sample lasted 31.89 seconds.</p><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/MEASUREMENTS.md#metal-170">How we measured it ↗</a></div></div>
 <p class="archive">Earlier runs · <a href="data/loading.csv" download>Loading 136–139 ↓</a> · <a href="data/scene.csv" download>Scene 139 ↓</a></p>
 </section>
 <section class="wrap" id="builds"><div class="headline"><h2>Build log</h2><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/BUILDS.md">Full notes ↗</a></div>
 <div class="filters" hidden><button aria-pressed="true">All builds</button><button aria-pressed="false">VODKA</button><button aria-pressed="false">Madeira</button><button aria-pressed="false">MacBox</button><button aria-pressed="false">FEX</button><button aria-pressed="false">XMem</button></div>
-<details open data-latest id="build-172"><summary><b>172</b><strong>Street, car interior and daylight</strong><small>Madeira</small></summary><p>Four visible changes took 28.71 s with 12,155 draws and zero recorded skips. In a separate sample, six changes took 40.50 s. iPadOS ended the run after frame 14961 at the process memory limit.</p></details>
+<details open data-latest id="build-173"><summary><b>173</b><strong>Incremental updates and six visible changes</strong><small>Madeira</small></summary><p>All four heap passes on steps 10–13 were incremental. Processing 12,578 slots changed 8,185 views. The passes overlapped other work. A separate six-step sample confirmed 0.140–0.146 visible FPS. iPadOS ended the run at the process memory limit.</p></details>
+<details id="build-172"><summary><b>172</b><strong>Street, car interior and daylight</strong><small>Madeira</small></summary><p>Four visible changes took 28.71 s with 12,155 draws and zero recorded skips. In a separate sample, six changes took 40.50 s. iPadOS ended the run after frame 14961 at the process memory limit.</p></details>
 <details id="build-171"><summary><b>171</b><strong>Four changes in the opening scene</strong><small>Madeira</small></summary><p>Device captures confirmed four changes outside the overlay. Rates from the captures ranged from 0.123 to 0.131 changes per second. Glare and dark regions remain. The process reached its memory limit after frame 15695.</p></details>
 <details id="build-170"><summary><b>170</b><strong>Five changes on a night street</strong><small>Madeira</small></summary><p>Between frames 16139 and 16144, captures put the visible rate between 0.150 and 0.159 FPS. Preparing submissions took 3.96 seconds. The game reported 112,146 draws across 41 records. iPadOS stopped the app at its memory limit after frame 16165. The lower part of the last city view remained dark.</p></details>
 <details id="build-169"><summary><b>169</b><strong>Five visible changes in the car scene</strong><small>Madeira</small></summary><p>The street and car were visible through five consecutive changes with no reported pipeline work. The sample averaged 0.126 FPS. A later daylight shot showed a dark foreground. The memory ledger reached 11,996.78 MiB before iPadOS ended the process.</p></details>

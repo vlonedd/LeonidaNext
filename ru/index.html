@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GTA 6 на iPad Pro M5 — LeonidaNext</title>
-<meta name="description" content="LeonidaNext 172 на iPad Pro M5. Четыре смены сцены за 28,71 секунды. Время обработки команд, начало работы GPU и расход памяти.">
+<meta name="description" content="На iPad Pro M5 шесть смен изображения заняли 42,24 секунды. В сборке 173 измерены обработка команд и обновление представлений ресурсов.">
 <meta name="theme-color" content="#100c17">
 <link rel="icon" href="../assets/mark.svg">
 <link rel="canonical" href="https://vlonedd.github.io/LeonidaNext/ru/">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="ru" href="https://vlonedd.github.io/LeonidaNext/ru/">
 <link rel="alternate" hreflang="x-default" href="https://vlonedd.github.io/LeonidaNext/">
 <meta property="og:title" content="GTA 6 на iPad Pro M5 — LeonidaNext">
-<meta property="og:description" content="LeonidaNext 172 на iPad Pro M5. Четыре смены сцены за 28,71 секунды. Время обработки команд, начало работы GPU и расход памяти.">
+<meta property="og:description" content="На iPad Pro M5 шесть смен изображения заняли 42,24 секунды. В сборке 173 измерены обработка команд и обновление представлений ресурсов.">
 <meta property="og:url" content="https://vlonedd.github.io/LeonidaNext/ru/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://vlonedd.github.io/LeonidaNext/assets/captures/157-scene.webp">
@@ -33,9 +33,9 @@
 <main>
 <div class="hero"><div class="wrap lead">
 <div class="intro">
-<div class="edition"><b>Сборка 172</b> 25 декабря 2026</div>
+<div class="edition"><b>Сборка 173</b> 25 декабря 2026</div>
 <h1>GTA 6 <br><em>на iPad</em></h1>
-<p>В 172 видны ночная улица, салон машины и дневной ракурс. Четыре смены изображения заняли 28,71 с. Позже процесс достиг лимита памяти.</p>
+<p>В 173 видны улица, персонаж и машина. Шесть смен изображения заняли 42,24 секунды. Остались проблемы с освещением и лимитом памяти.</p>
 <p class="status">Управление в мире пока не подтверждено. Публичной сборки нет.</p>
 <div class="actions"><a href="#latest" class="primary">Что изменилось <span>↓</span></a><a href="#compare">До и после <span>→</span></a></div>
 </div>
@@ -48,14 +48,14 @@
 <section class="wrap" id="latest">
 <div class="headline"><h2>Последние сборки</h2><a href="#builds">Все сборки ↓</a></div>
 <div class="recent">
-<article><div class="buildno"><b>172</b><small>Последняя на M5</small></div>
+<article><div class="buildno"><b>173</b><small>Последняя на M5</small></div>
+<h3>Шесть смен за 42,24 с</h3><p>Снимки подтверждают 0,140–0,146 FPS. На шести шагах журнал зафиксировал 19 183 отрисовки без пропусков.</p><a href="#build-173">Результаты <span>↘</span></a></article>
+<article><div class="buildno"><b>172</b><small>Улица и дневной ракурс</small></div>
 <h3>Четыре смены за 28,71 с</h3><p>По журналу получилось 0,139 FPS. По снимкам подтверждено от 0,136 до 0,147 смены в секунду. Дефекты освещения сохраняются.</p><a href="#build-172">Результаты <span>↘</span></a></article>
 <article><div class="buildno"><b>171</b><small>Ночная улица</small></div>
 <h3>Четыре смены кадра за 32,08 с</h3><p>В среднем 0,125 FPS при 13 166 отрисовках за серию. После кадра 15695 приложение достигло лимита памяти iPadOS.</p><a href="#build-171">Результаты <span>↘</span></a></article>
-<article><div class="buildno"><b>170</b><small>Ночная улица</small></div>
-<h3>На подготовку отправки ушло 0,79 с</h3><p>В среднем на кадр ушло 6,38 с, из них 3,88 с на получение списков команд. За пять переходов журнал показал 15 474 отрисовки без пропусков.</p><a href="#build-170">Результаты <span>↘</span></a></article>
 </div>
-<div class="finding"><small>Время кадра</small><p>Обновление резидентности Metal ускорилось. При этом общее время от подачи буферов до старта GPU с учётом пересечений выросло <b>с 0,22 до 1,17 с</b> за четыре смены.</p><a href="#performance">Перейти к замерам ↓</a></div>
+<div class="finding"><small>Время кадра</small><p>На четырёх общих шагах получение списков заняло <b>на 4,73 с меньше</b>, чем в 172. Весь интервал сократился лишь на 0,26 с. Состав команд различался.</p><a href="#performance">Перейти к замерам ↓</a></div>
 </section>
 <section class="wrap comparison" id="compare" aria-labelledby="compare-title">
 <div class="comparison-copy">
@@ -114,7 +114,10 @@
 </section>
 <section id="performance" class="wrap">
 <div class="headline"><h2>Замеры</h2><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/MEASUREMENTS.md">Методика ↗</a></div>
+<div class="stats"><table><thead><tr><th scope="col">iPad Pro M5</th><th scope="col">172</th><th scope="col">173</th></tr></thead><tbody><tr><th scope="row">Смены кадра</th><td>4</td><td>4</td></tr><tr><th scope="row">Частота по журналу, FPS</th><td>0,139</td><td>0,141</td></tr><tr><th scope="row">Среднее время кадра, с</th><td>7,18</td><td>7,11</td></tr><tr><th scope="row">Получение списков на кадр, с</th><td>3,80</td><td>2,61</td></tr><tr><th scope="row">Подготовка отправки на кадр, с</th><td>1,08</td><td>0,90</td></tr><tr><th scope="row">Отрисовки за серию</th><td>12 155</td><td>12 444</td></tr><tr><th scope="row">Пиковая память процесса, МиБ</th><td>12 269,44</td><td>12 120,36</td></tr></tbody></table><p class="notes">В таблице только шаги 10–13. Время в журнале 173 вышло за границу по снимкам на 41,86 мс. Эту частоту используем только для диагностики. Шесть смен выше относятся к шагам 9–14. Пик памяти охватывает весь запуск.</p></div>
+<details><summary>Предыдущие результаты · 171–172</summary>
 <div class="stats"><table><thead><tr><th scope="col">iPad Pro M5</th><th scope="col">171</th><th scope="col">172</th></tr></thead><tbody><tr><th scope="row">Смены кадра</th><td>4</td><td>4</td></tr><tr><th scope="row">Частота по журналу, FPS</th><td>0,125</td><td>0,139</td></tr><tr><th scope="row">Среднее время кадра, с</th><td>8,02</td><td>7,18</td></tr><tr><th scope="row">Получение списков на кадр, с</th><td>4,78</td><td>3,80</td></tr><tr><th scope="row">Подготовка отправки на кадр, с</th><td>1,24</td><td>1,08</td></tr><tr><th scope="row">Отрисовки за серию</th><td>13 166</td><td>12 155</td></tr><tr><th scope="row">Пиковая память процесса, МиБ</th><td>11 836,25</td><td>12 269,44</td></tr></tbody></table><p class="notes">Взяты шаги 10–13 обеих сборок. Число отрисовок и освещение различаются. Пик памяти относится ко всему запуску. Время получения списков включает работу вызывающего потока.</p></div>
+</details>
 <details><summary>Предыдущие результаты · 170–171</summary>
 <div class="stats"><table><thead><tr><th scope="col">iPad Pro M5</th><th scope="col">170</th><th scope="col">171</th></tr></thead><tbody><tr><th scope="row">Смены кадра</th><td>4</td><td>4</td></tr><tr><th scope="row">Частота по журналу, FPS</th><td>0,151</td><td>0,125</td></tr><tr><th scope="row">Среднее время кадра, с</th><td>6,64</td><td>8,02</td></tr><tr><th scope="row">Получение списков на кадр, с</th><td>4,35</td><td>4,78</td></tr><tr><th scope="row">Подготовка отправки на кадр, с</th><td>0,73</td><td>1,24</td></tr><tr><th scope="row">Отрисовки за серию</th><td>12 076</td><td>13 166</td></tr><tr><th scope="row">Пиковая память процесса, МиБ</th><td>11 999,95</td><td>11 836,25</td></tr></tbody></table><p class="notes">В обеих сериях взяты шаги 10–13. В пятом интервале 171 было ожидание конвейера. Объём диагностики и число отрисовок различаются. Пики памяти относятся ко всему запуску.</p></div>
 </details>
@@ -142,14 +145,15 @@
 <details><summary>Ранние замеры · 157–159</summary>
 <div class="stats"><table><thead><tr><th scope="col">iPad Pro M5</th><th scope="col">157</th><th scope="col">158</th><th scope="col">159</th></tr></thead><tbody><tr><th scope="row">Начало загрузки¹</th><td>146,27 с</td><td>6,04 с</td><td>6,05 с</td></tr><tr><th scope="row">FPS сцены²</th><td>0,071</td><td>0,068</td><td>0,061</td></tr><tr><th scope="row">Пик памяти (МиБ)</th><td>12 270</td><td>12 224</td><td>12 149</td></tr><tr><th scope="row">Запросы³</th><td>149 893</td><td>125 923</td><td>122 073</td></tr></tbody></table>
 <p class="notes">¹ Первый замер после 4 200 операций. ² Короткие замеры у машины в 157 и 158, в салоне в 159. На улице в 159 получили 0,068 FPS. ³ Последний счётчик завершённых запросов DirectStorage.</p><p>iPadOS остановила все три запуска по лимиту памяти процесса. Содержимое кэша, ракурсы и точки остановки различались. По снижению пика в 159 пока нельзя судить об экономии памяти.</p><a href="../data/madeira.csv" download>Скачать замеры · CSV ↓</a></div></details>
-<p><a href="../data/madeira.csv" download>Скачать замеры до 172 · CSV ↓</a></p>
+<p><a href="../data/madeira.csv" download>Скачать замеры до 173 · CSV ↓</a></p>
 <div class="metrics"><div><small>170 · Сверка по снимкам</small><h3>Шесть переходов за 38,486 с</h3><p>Если начать с кадра 16138, на один кадр раньше, получим 0,156 FPS. Снимки дают 0,152–0,160 FPS. Обе выборки заканчиваются на кадре 16144 одного запуска.</p><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/MEASUREMENTS.md#metal-170">Сравнить замеры ↗</a></div>
 <div><small>170 · Metal Residency</small><h3>768 мс за пять переходов</h3><p>Два вызова Metal заняли 768 из 778 мс ранних сигналов очереди копирования. Это 98,7% времени сигналов. Для сравнения, за всю серию прошло 31,89 с.</p><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/MEASUREMENTS.md#metal-170">Как считали время ↗</a></div></div>
 <p class="archive">Ранние замеры · <a href="../data/loading.csv" download>Загрузка 136–139 ↓</a> · <a href="../data/scene.csv" download>Сцена 139 ↓</a></p>
 </section>
 <section class="wrap" id="builds"><div class="headline"><h2>История сборок</h2><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/BUILDS.md">Подробнее ↗</a></div>
 <div class="filters" hidden><button aria-pressed="true">Все сборки</button><button aria-pressed="false">VODKA</button><button aria-pressed="false">Madeira</button><button aria-pressed="false">MacBox</button><button aria-pressed="false">FEX</button><button aria-pressed="false">XMem</button></div>
-<details open data-latest id="build-172"><summary><b>172</b><strong>Улица, салон и дневной ракурс</strong><small>Madeira</small></summary><p>Четыре смены изображения заняли 28,71 с. Журнал показал 12 155 отрисовок без пропусков. В отдельной выборке шесть смен заняли 40,50 с. После кадра 14961 iPadOS завершила процесс по лимиту памяти.</p></details>
+<details open data-latest id="build-173"><summary><b>173</b><strong>Обновления кучи и шесть видимых смен</strong><small>Madeira</small></summary><p>На шагах 10–13 все четыре прохода обошлись без полного перебора кучи. Обработано 12 578 слотов, изменилось 8 185 представлений ресурсов. Проходы перекрывали другую работу. Отдельная серия из шести смен подтвердила 0,140–0,146 видимого FPS. iPadOS завершила процесс по лимиту памяти.</p></details>
+<details id="build-172"><summary><b>172</b><strong>Улица, салон и дневной ракурс</strong><small>Madeira</small></summary><p>Четыре смены изображения заняли 28,71 с. Журнал показал 12 155 отрисовок без пропусков. В отдельной выборке шесть смен заняли 40,50 с. После кадра 14961 iPadOS завершила процесс по лимиту памяти.</p></details>
 <details id="build-171"><summary><b>171</b><strong>Четыре смены кадра в первой сцене</strong><small>Madeira</small></summary><p>Снимки с устройства подтверждают четыре изменения самой сцены. По снимкам частота лежит в пределах 0,123–0,131 изменения в секунду. Остались засветка и тёмные участки. После кадра 15695 приложение достигло лимита памяти.</p></details>
 <details id="build-170"><summary><b>170</b><strong>Пять смен кадра на ночной улице</strong><small>Madeira</small></summary><p>Между кадрами 16139 и 16144 снимки дают диапазон 0,150–0,159 FPS. Подготовка отправки заняла 3,96 с. В 41 отчёте за запуск зарегистрировано 112 146 отрисовок. После 16165 iPadOS завершила приложение по лимиту памяти. На последнем городском плане нижняя часть кадра оставалась тёмной.</p></details>
 <details id="build-169"><summary><b>169</b><strong>Пять смен кадра в сцене с автомобилем</strong><small>Madeira</small></summary><p>В сцене с автомобилем подтверждены пять последовательных смен кадра без зарегистрированной работы компилятора. Получилось около 0,126 FPS. В последующей дневной сцене сохраняется тёмный передний план. Пик памяти процесса составил 11 996,78 МиБ. iPadOS завершила процесс по лимиту памяти.</p></details>

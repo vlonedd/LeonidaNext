@@ -498,3 +498,28 @@ Build 171 measured 31.944164 s between the first and last matching Present entri
 The later run spent less time updating residency and more time between command submission and GPU start. These intervals overlap other work. The command mix and scene timing differ, so the figures do not isolate a causal gain. Four scene changes were confirmed outside the controls and subtitles in each run. A separate 172 sample covered six changes in 40.502 s. The sustained 5 FPS target remains open.
 
 В 172 обновление резидентности заняло меньше времени, а интервал до старта GPU вырос. Эти интервалы перекрывают другую работу. Состав команд и момент сцены различались, поэтому выделить выигрыш от одного изменения по этой паре нельзя. В каждой сборке подтверждены четыре изменения изображения вне кнопок и субтитров. В отдельной выборке 172 шесть смен заняли 40,502 с. Устойчивые 5 FPS пока не достигнуты.
+
+<a name="metal-173"></a>
+
+## 173 · Six changes on screen and four diagnostic steps / Шесть видимых смен и четыре диагностических шага
+
+Frames 15715–15721 covered six changes in 42.240649 s by the guest clock. Physical capture bounds were 41.067929–42.836925 s, or **0.140066–0.146099 FPS**. The sample contained 19,183 draws and zero recorded skips. The shorter 15716–15720 interval exceeded the corresponding capture bounds by 41.857 ms. We use it only for timing comparisons.
+
+Кадры 15715–15721 охватывают шесть смен за 42,240649 с по часам гостя. По снимкам с iPad границы составили 41,067929–42,836925 с, или **0,140066–0,146099 FPS**. В этом отрезке 19 183 отрисовки без зарегистрированных пропусков. Для кадров 15716–15720 журнал вышел за границы по снимкам на 41,857 мс. Этот короткий отрезок используем только для сравнения таймеров.
+
+| Steps 10–13 · Шаги 10–13 | 172 | 173 |
+|---|---:|---:|
+| Guest duration, s · Интервал гостя, с | 28.710261 | 28.453594 |
+| Recorded draws · Отрисовки | 12 155 | 12 444 |
+| Recorded skips · Пропуски | 0 | 0 |
+| Command lists, s · Получение списков, с | 15.192398 | 10.459281 |
+| Of which inline, s · В том числе работа вызывающего потока, с | 12.733945 | 7.598881 |
+| Submission prep, s · Подготовка отправки, с | 4.303131 | 3.615686 |
+| GPU duration sum, s · Сумма интервалов GPU, с | 0.745 | 0.701 |
+| Set updates · Обновления набора | 111 | 121 |
+| Explicit residency request, ms · Явный запрос резидентности, мс | 0 | 0 |
+| Set commit, ms · Публикация набора, мс | 84.27 | 148.29 |
+
+On steps 10–13 in 173, four incremental heap passes processed 12,578 slots. Exactly 8,185 views changed. The passes took 4.736 s across workers. Two waits for updates totalled 265 ms and overlapped work by the owners. GPU intervals and worker times can overlap other work. The change in the full interval was only 257 ms. Different command mixes and instrumentation prevent attributing that difference to a single cause.
+
+На шагах 10–13 в 173 четыре прохода обработали 12 578 слотов без полного перебора кучи. Изменилось 8 185 представлений. Проходы заняли 4,736 с на рабочих потоках. Два ожидания обновлений заняли 265 мс и перекрывались с работой владельцев. Интервалы GPU и рабочих потоков могут пересекаться с другой работой. Весь отрезок сократился лишь на 257 мс. Состав команд и диагностика различались, поэтому объяснять разницу одной причиной пока нельзя.

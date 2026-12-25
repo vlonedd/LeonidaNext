@@ -444,3 +444,37 @@ build,device,window,metric,value,unit,scope
 172,iPad Pro M5,14933-14937,residency_lock_held,84384060,ns,Inclusive across all calling threads
 172,iPad Pro M5,14933-14937,residency_set_commit,84269124,ns,Native set commit within lock hold time
 172,iPad Pro M5,14933-14937,request_residency,0,ns,Queue-attached set with no per-update request
+173,iPad Pro M5,observed_run,peak_ledger_footprint,12120.36,MiB,Task high-water mark
+173,iPad Pro M5,observed_run,jit_generation_changes,178,changes,After initial grant
+173,iPad Pro M5,observed_run,frame_records,38,rows,Selected log rows
+173,iPad Pro M5,observed_run,draws,103315,calls,Recorded draws across these rows
+173,iPad Pro M5,observed_run,last_completed,15740,frame,Last complete frame record before process memory limit
+173,iPad Pro M5,task_observer,peak_sampled_footprint,12065.78,MiB,Task samples only
+173,iPad Pro M5,15716-15720,interval_time,28453594,us,Four scene intervals covering steps 10 to 13
+173,iPad Pro M5,15716-15720,present_entry_time,28448222100,ns,Between first and last matched Present entries
+173,iPad Pro M5,15716-15720,command_prefix,10459281,us,Time obtaining lists including inline work
+173,iPad Pro M5,15716-15720,inline_processing,7598881,us,Calling thread inside command prefix
+173,iPad Pro M5,15716-15720,submission_prep,3615686,us,Reported prep only
+173,iPad Pro M5,15716-15720,command_lists,933,lists,Lists in the four steps
+173,iPad Pro M5,15716-15720,draws,12444,calls,Draws across the four steps
+173,iPad Pro M5,15716-15720,draw_skips,0,calls,Recorded draw skips
+173,iPad Pro M5,15716-15720,generation_changes,9,changes,Changes of JIT generation
+173,iPad Pro M5,15716-15720,gpu_span_sum,701289622,ns,GPU duration sum across 100 buffers with possible overlap
+173,iPad Pro M5,15716-15720,timing_outside_optical,41857000,ns,Four-step guest duration exceeds capture brackets - diagnostic only
+173,iPad Pro M5,15716-15720,heap_passes,4,passes,One incremental pass per step
+173,iPad Pro M5,15716-15720,heap_full_walks,0,passes,No journal overflow or first pass in this window
+173,iPad Pro M5,15716-15720,heap_slots,12578,slots,Processed after deduplication
+173,iPad Pro M5,15716-15720,heap_changes,8185,views,Changed views only
+173,iPad Pro M5,15716-15720,heap_published_spans,26494,spans,Spans returned for publication
+173,iPad Pro M5,15716-15720,heap_processing,4735966,us,Inclusive across the four owners - overlaps other work
+173,iPad Pro M5,15716-15720,heap_settle,264954,us,Two waits overlapping other work
+173,iPad Pro M5,15716-15720,residency_updates,121,updates,Paired residency generations
+173,iPad Pro M5,15716-15720,residency_lock_wait,5420,ns,Total time acquiring the residency set lock
+173,iPad Pro M5,15716-15720,residency_lock_held,148400184,ns,Inclusive across all calling threads
+173,iPad Pro M5,15716-15720,residency_set_commit,148290125,ns,Native set commit within lock hold time
+173,iPad Pro M5,15716-15720,request_residency,0,ns,Queue-attached set with no per-update request
+173,iPad Pro M5,15715-15721,draws,19183,calls,Draws across six steps
+173,iPad Pro M5,15715-15721,draw_skips,0,calls,Recorded draw skips across six steps
+173,iPad Pro M5,15715-15721,interval_time,42240649,us,Six changes across steps 9 to 14 - separate sample
+173,iPad Pro M5,15715-15721,visible_rate_low,0.140066,Hz,Lower bound from optical capture brackets
+173,iPad Pro M5,15715-15721,visible_rate_high,0.146099,Hz,Upper bound from optical capture brackets
