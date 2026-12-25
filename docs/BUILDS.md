@@ -252,3 +252,11 @@ The control run on iPad Pro M5 kept the graphics settings and disabled the descr
 В контрольном запуске на iPad Pro M5 сохранили параметры графики и отключили эксперимент с дескрипторами из 174. На пяти снимках видны четыре смены сцены. За этот отрезок зарегистрировано 13 219 отрисовок без пропусков и 0,126–0,132 FPS. На другом участке получение списков заняло меньше времени. Общее время четырёх кадров выросло. После кадра 15949 процесс достиг лимита памяти.
 
 [Measurements / Замеры](MEASUREMENTS.md#metal-175)
+
+## 176 · One semaphore on the frame path / Один семафор на пути кадра
+
+Build 176 kept the graphics settings and added timing for thread waits. Seven screen captures confirmed six changes in the street scene. The sample contained 18,430 draws with no recorded skips or new guest pipelines. Two nearly white images later in the run were excluded. The last confirmed frame was 16358. The process reached its memory limit. No speedup was established.
+
+В 176 сохранены настройки графики и добавлено измерение ожиданий. Семь снимков подтвердили шесть смен уличной сцены. В выборке 18 430 отрисовок без зарегистрированных пропусков и новых гостевых конвейеров. Два почти белых изображения позднее в запуске исключены. Последний подтверждённый кадр 16358. Система завершила процесс по лимиту памяти. Ускорение не установлено.
+
+[Measurements / Измерения](MEASUREMENTS.md#metal-176)

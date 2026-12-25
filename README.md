@@ -2,17 +2,17 @@
 
 # LeonidaNext — GTA 6 on iPad Pro M5
 
-**Build 175 · 25 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
+**Build 176 · 25 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
 
-**Build 175 showed four changes in the street scene in about 31 seconds on iPad Pro M5.** Five captures show the characters, car and sunlit street. The process hit its memory limit after frame 15949. The run showed no confirmed speedup.
+**Build 176 showed six changes in the street scene in 41.09–42.67 seconds on iPad Pro M5.** The frame thread resumed after another thread released the same semaphore twice. The process reached its memory limit after frame 16358. The measurements do not establish a speedup.
 
-| Cutscene · 15941–15945 | Draws in sample | End of run |
+| Cutscene · 16334–16340 | Draws in sample | End of run |
 | :--- | :--- | :--- |
-| **0.126–0.132 FPS** · from captures | **13,219** · no recorded skips | **12 GiB** · process limit after frame 15949 |
+| **0.141–0.146 FPS** · from captures | **18,430** · no recorded skips | **12 GiB** · process limit after frame 16358 |
 
-In a separate four-frame comparison with 174, retrieving command lists took **6.96 seconds less**, but the four frames took **0.19 seconds longer** overall. The runs had different draw counts. A 5.10-second gap before resource binding lacked a recorded wake-up source.
+Two long gaps before command execution contained **1.517 seconds of semaphore waits**. Only **29 microseconds** elapsed in total between the two observed releases and the returns from the waits. The work preceding those releases remains unknown.
 
-[Builds 165–170](#m5-165-170) · [Metal timings](docs/MEASUREMENTS.md#metal-175) · [CSV data](data/madeira.csv)
+[Builds 165–170](#m5-165-170) · [Metal timings](docs/MEASUREMENTS.md#metal-176) · [CSV data](data/madeira.csv)
 
 **Device captures · Build 157** — Select a frame to open the full image.
 

@@ -557,3 +557,25 @@ On steps 10–13 in 173, four incremental heap passes processed 12,578 slots. Ex
 **Память.** Последний из 3 625 замеров сделан за 6,075 мс до системного события завершения. Пик по выборкам достиг 12 286,45 МиБ, пик за жизнь процесса составил 12 288,03 МиБ. Минимальный зарегистрированный запас снизился до 1,55 МиБ. Процесс завершён по лимиту памяти.
 
 [CSV](../data/madeira.csv)
+
+<a name="metal-176"></a>
+
+## 176 · Two semaphore waits / Два ожидания семафора
+
+**Frames 16334–16340.** Seven screen captures bracketed six changes within 41.094345–42.669367 s, or **0.140616–0.146005 FPS**. The guest recorded 18,430 draws, no skips and no new guest pipelines. The span between Present entries was 40.7470472 s, 347.298 ms below the lower capture bound. These measurements cannot confirm an improvement over 175.
+
+**Frames 16335–16339.** The four overlapping control intervals contained 12,251 draws and took 30.144986 s between Present entries. On the frame thread, 18.498781 s went to obtaining command lists, 5.906915 s to submission preparation and 5.739290 s to the rest. The internal command-list timer recorded 18.469103 s with slightly different boundaries. GPU durations across 115 buffers summed to 0.800 s and can overlap.
+
+Two gaps longer than 200 ms before command execution lasted 1,523.883 ms in total. The frame thread spent 1,516.778 ms inside two waits on one semaphore. One other thread released it both times. The two intervals from observed release to return totaled 29.042 µs. The work preceding release is still unknown. Four adjacent native reporting periods contained 22,368 thread-alert calls under 20 ms totaling 10.906 s. Those durations overlap the frame accounting. Earlier builds lack evidence to assign a signal source retrospectively.
+
+The last confirmed frame was 16358. The high-frequency memory observer recorded a peak of 12,273.69 MiB and 14.31 MiB of headroom. The system reported the per-process memory limit.
+
+**Кадры 16334–16340.** По семи снимкам шесть смен заняли 41,094345–42,669367 с, или **0,140616–0,146005 FPS**. Подтверждено 18 430 отрисовок без зарегистрированных пропусков и новых гостевых конвейеров. Между вызовами Present прошло 40,7470472 с, на 347,298 мс меньше нижней границы по снимкам. Ускорение относительно 175 не доказано.
+
+**Кадры 16335–16339.** Четыре контрольных интервала внутри этой серии заняли 30,144986 с, зафиксирована 12 251 отрисовка. На получение списков пришлось 18,498781 с, на подготовку отправки 5,906915 с, на остальные действия 5,739290 с. Внутренний таймер списков с другими границами показал 18,469103 с. Сумма длительностей 115 буферов GPU составила 0,800 с. Эти интервалы могут пересекаться.
+
+Две паузы длиннее 200 мс перед исполнением команд заняли 1 523,883 мс. Из них 1 516,778 мс поток показа ждал один семафор. В обоих случаях его освободил один и тот же поток. От двух отметок освобождения до возврата суммарно прошло 29,042 мкс. Работа отправителя до освобождения неизвестна. В четырёх смежных периодах нативной записи 22 368 вызовов ожидания уведомления короче 20 мс заняли 10,906 с. Они пересекаются с уже учтённым временем. В старых записях данных об источнике сигнала нет.
+
+Последний подтверждённый кадр 16358. Частый наблюдатель зафиксировал пик 12 273,69 МиБ и остаток 14,31 МиБ. Система сообщила о достижении лимита процесса.
+
+[CSV](../data/madeira.csv)
