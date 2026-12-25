@@ -398,3 +398,26 @@ build,device,window,metric,value,unit,scope
 170,iPad Pro M5,16138-16144,draws,18775,calls,Six intervals including all five from 16139-16144
 170,iPad Pro M5,16138-16144,draw_skips,0,calls,Recorded skips in extended sample
 170,iPad Pro M5,16138-16144,pipeline_compilations,0,compilations,Recorded new compilations in extended sample
+171,iPad Pro M5,observed_run,peak_ledger_footprint,11836.25,MiB,Task high-water mark
+171,iPad Pro M5,observed_run,jit_generation_changes,184,changes,After initial grant
+171,iPad Pro M5,observed_run,frame_records,39,rows,Selected log rows
+171,iPad Pro M5,observed_run,draws,113454,calls,Recorded draws across these rows
+171,iPad Pro M5,observed_run,last_completed,15695,frame,Last complete frame record before process memory limit
+171,iPad Pro M5,task_observer,peak_sampled_footprint,11769.3,MiB,Task samples only
+171,iPad Pro M5,15669-15673,interval_time,32082437,us,Four scene intervals covering steps 10 to 13
+171,iPad Pro M5,15669-15673,present_entry_time,31944164100,ns,Between first and last matched Present entries
+171,iPad Pro M5,15669-15673,command_prefix,19103511,us,Time obtaining lists including inline work
+171,iPad Pro M5,15669-15673,inline_processing,14435666,us,Calling thread inside command prefix
+171,iPad Pro M5,15669-15673,submission_prep,4948830,us,Reported prep only
+171,iPad Pro M5,15669-15673,command_lists,925,lists,Lists in the four steps
+171,iPad Pro M5,15669-15673,draws,13166,calls,Draws across the four steps
+171,iPad Pro M5,15669-15673,draw_skips,0,calls,Recorded draw skips
+171,iPad Pro M5,15669-15673,generation_changes,9,changes,Changes of JIT generation
+171,iPad Pro M5,15669-15673,gpu_span_sum,877868278,ns,GPU duration sum across 114 buffers with possible overlap
+171,iPad Pro M5,15669-15673,visible_rate_low,0.122559,Hz,Lower bound from optical capture brackets
+171,iPad Pro M5,15669-15673,visible_rate_high,0.130909,Hz,Upper bound from optical capture brackets
+171,iPad Pro M5,15669-15673,residency_updates,144,updates,Paired residency generations
+171,iPad Pro M5,15669-15673,residency_lock_wait,5337,ns,Total time acquiring the residency set lock
+171,iPad Pro M5,15669-15673,residency_lock_held,1150448808,ns,Inclusive across all calling threads
+171,iPad Pro M5,15669-15673,residency_set_commit,100241374,ns,Native set commit within lock hold time
+171,iPad Pro M5,15669-15673,request_residency,1050026123,ns,Explicit request within lock hold time

@@ -449,3 +449,28 @@ The longer sample includes the entire shorter one. Count each visible transition
 The first row measures two Metal calls. The second covers the residency update as a whole across a separate selection of signals. The samples may overlap. In the five-change sample the calls account for 98.7% of signal time. Their combined duration is equivalent to 2.4% of elapsed time. Work on other threads can overlap, so the timings alone cannot predict an FPS gain.
 
 В первой строке измерены два вызова Metal. Во второй учтено всё обновление резидентности на другой выборке сигналов. Выборки могут пересекаться. На отрезке из пяти переходов два вызова заняли 98,7% времени сигналов. Их суммарная длительность составляет 2,4% от времени всего отрезка. Работа других потоков может идти параллельно, поэтому по этим цифрам нельзя предсказать прирост FPS.
+
+<a name="metal-171"></a>
+
+## 171 · Same four steps on M5 / Четыре одинаковых шага на M5
+
+The comparison uses cutscene steps 10–13. We shortened the earlier 170 sample by one change because the next interval in 171 included 113.6 ms of pipeline waiting. Captures confirmed four image changes outside the overlay, buttons and subtitles. Each sample has 36 batches. The workloads differ by 1,090 draws.
+
+Сравнение охватывает шаги 10–13 катсцены. Серию 170 сократили на один переход, поскольку следующий интервал в 171 включал 113,6 мс ожидания конвейеров. Снимки подтверждают четыре изменения изображения вне интерфейса, кнопок и субтитров. В каждой серии 36 пакетов. Нагрузка отличается на 1 090 отрисовок.
+
+| Metric / Метрика | 170 · 16139–16143 | 171 · 15669–15673 |
+| --- | ---: | ---: |
+| Scene intervals / Время серии, s | 26.547807 | 32.082437 |
+| Log rate / По журналу, FPS | 0.150672 | 0.124679 |
+| Capture bounds / По снимкам, Hz | 0.141639–0.153846 | 0.122559–0.130909 |
+| Draws / Отрисовки | 12,076 | 13,166 |
+| Recorded skips / Пропуски | 0 | 0 |
+| Obtaining lists / Получение списков, s | 17.383838 | 19.103511 |
+| Of which on caller / Из них работа вызывающего потока, s | 10.965023 | 14.435666 |
+| Measured prep / Подготовка отправки, s | 2.912430 | 4.948830 |
+| GPU span sum / Сумма интервалов GPU, s | 0.693122 | 0.877868 |
+| Run peak / Пик процесса за запуск, MiB | 11,999.95 | 11,836.25 |
+
+Build 171 measured 31.944164 s between the first and last matching Present entries. The four scene intervals use a different timestamp. Across 144 updates, lock acquisition totalled 5.34 µs and lock hold time totalled 1.15045 s. That includes 100.24 ms for set commits and 1.05003 s for explicit residency requests. CPU and GPU intervals can overlap. These measurements do not establish a speedup from changing residency policy. Additional instrumentation and draw count changed together.
+
+Между первым и последним соответствующим входом в Present в 171 прошло 31,944164 с. Для четырёх интервалов сцены использована другая метка. За 144 обновления суммарное ожидание блокировки составило 5,34 мкс, а удержание 1,15045 с. Внутри этого времени публикация набора заняла 100,24 мс, явные запросы резидентности 1,05003 с. Интервалы CPU и GPU пересекаются. По этим цифрам нельзя предсказать выигрыш от изменения политики резидентности. Одновременно изменились объём диагностики и число отрисовок.

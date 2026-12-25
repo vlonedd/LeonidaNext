@@ -220,3 +220,9 @@ On iPad Pro M5, five visible changes in the opening scene took 31.890 seconds. T
 Starting one frame earlier gave six changes in 38.486 seconds, or 0.156 FPS. [Both samples](MEASUREMENTS.md#metal-170) come from the same run. The last city view still had a dark lower region. Two system records for the same process, from ReportSystemMemory and launchd, confirmed the memory limit. No separate JetsamEvent file was available.
 
 Если начать на кадр раньше, получим шесть переходов за 38,486 с, или 0,156 FPS. [Оба замера](MEASUREMENTS.md#metal-170) относятся к одному запуску. На последнем городском плане нижняя часть изображения осталась тёмной. Завершение по лимиту памяти подтвердили записи ReportSystemMemory и launchd для одного процесса. Отдельного файла JetsamEvent в выгрузке не было.
+
+## 171 · Timing the night street / Замер ночной сцены
+
+On iPad Pro M5, build 171 reached the night street and a close-up inside the car. Glare and dark areas remain. Four changes in the scene took 32.08 s. We counted 13,166 draws and zero recorded skips in that interval. The process reached the iPadOS memory limit after frame 15695. The run did not establish playable performance or entry into the open world.
+
+На iPad Pro M5 сборка 171 показала ночную улицу и крупный план в салоне машины. Остались засветка и тёмные участки. Четыре смены кадра заняли 32,08 с. В этом отрезке зафиксированы 13 166 отрисовок и ноль пропусков. После кадра 15695 iPadOS завершила процесс по лимиту памяти. Выход в открытый мир и пригодную для игры скорость подтвердить не удалось.
