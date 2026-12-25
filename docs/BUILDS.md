@@ -244,3 +244,11 @@ On iPad Pro M5 the camera showed a person, a car and a building. Captures confir
 The same graphics, memory policy and translation limits as in 173 ran on iPad Pro M5. The new descriptor path accepted none of the 8,012 groups that reached it. It will stay off in the control run. A character, a red car and a building remained visible. Highlights still clip and shadows remain too dark. Screen captures confirmed nine changes outside the controls and subtitles. The 41 scene records contained 111,841 draws, no reported skips and no failed pipelines. iPadOS ended the process at its memory limit after frame 17164. A different camera angle and incomplete timing data rule out a speedup claim.
 
 На iPad Pro M5 сохранены графика, политика памяти и лимиты переводчиков 173. В новую ветку поступило 8 012 групп дескрипторов, ни одна не подошла. В контрольном запуске она останется выключенной. На снимках видны персонаж, красный автомобиль и фасад. Есть пересвет и слишком тёмные тени. Подтверждено девять изменений изображения вне управления и субтитров. В 41 записи сцены 111 841 отрисовка без зарегистрированных пропусков и отказов конвейеров. После кадра 17164 iPadOS завершила процесс по лимиту памяти. Различия ракурсов и неполные данные о времени не позволяют утверждать, что игра ускорилась.
+
+## 175 · Tracking waits in the street scene / Ожидания в уличной сцене
+
+The control run on iPad Pro M5 kept the graphics settings and disabled the descriptor experiment from 174. Five screen captures showed four scene changes. The interval contained 13,219 recorded draws and no reported skips. The frame rate was 0.126–0.132 FPS. Shorter list retrieval in a separate four-frame sample did not shorten the total interval. The process reached its memory limit after frame 15949.
+
+В контрольном запуске на iPad Pro M5 сохранили параметры графики и отключили эксперимент с дескрипторами из 174. На пяти снимках видны четыре смены сцены. За этот отрезок зарегистрировано 13 219 отрисовок без пропусков и 0,126–0,132 FPS. На другом участке получение списков заняло меньше времени. Общее время четырёх кадров выросло. После кадра 15949 процесс достиг лимита памяти.
+
+[Measurements / Замеры](MEASUREMENTS.md#metal-175)
