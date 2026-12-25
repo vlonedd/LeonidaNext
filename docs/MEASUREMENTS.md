@@ -579,3 +579,21 @@ The last confirmed frame was 16358. The high-frequency memory observer recorded 
 Последний подтверждённый кадр 16358. Частый наблюдатель зафиксировал пик 12 273,69 МиБ и остаток 14,31 МиБ. Система сообщила о достижении лимита процесса.
 
 [CSV](../data/madeira.csv)
+
+<a name="metal-177"></a>
+
+## 177 · Four waits before execution / Четыре ожидания перед исполнением
+
+**Frames 16406–16413.** Eight captures showed seven changes over 49.980943–51.181901 seconds, or **0.136767–0.140053 FPS**. The guest logged 24,366 draws, no skips and no new pipelines. Its interval was 1.207 seconds above the upper capture bound. Six complete Present pairs were available for these seven changes. The optical rate uses only the capture bounds.
+
+**Frames 16406–16410.** Four intervals took 27.538124 seconds between Present entries. All four clocks agreed with the capture interval of 25.841213–28.322001 seconds. The guest logged 13,610 draws, compared with 12,251 in 176. In four long gaps before execution, waits for semaphores occupied 4.739801 seconds. The combined time from the release markers to the returns was 105.624 microseconds. The work done by the releasing thread is unknown.
+
+Four incremental heap passes touched 18,125 slots. The trial omitted 13,516 preliminary reads. Protected reads remained in place. Total logical header reads fell from 27,014 to 22,730. Time per thousand processed slots rose from 164.26 to 176.55 ms. The workload changed and the longest sequence showed no reliable speedup. The highest direct sample was 12,287.02 MiB with 0.98 MiB of headroom. The system reported the per-process memory limit.
+
+**Кадры 16406–16413.** На восьми снимках зафиксировано семь смен изображения за 49,980943–51,181901 с, или **0,136767–0,140053 FPS**. Журнал гостя содержит 24 366 отрисовок без пропусков и новых конвейеров. Время гостя превышает верхнюю границу по снимкам на 1,207 с. Из семи переходов для шести есть полные интервалы Present. Видимая частота рассчитана по снимкам.
+
+**Кадры 16406–16410.** Четыре интервала между входами в Present заняли 27,538124 с. Все четыре способа измерения согласуются с границами по снимкам 25,841213–28,322001 с. Отрисовок 13 610 против 12 251 в 176. В четырёх длинных паузах перед исполнением команд поток показа ждал семафоры 4,739801 с. От отметок освобождения до возврата прошло в сумме 105,624 мкс. Работа потока до сигнала пока неизвестна.
+
+В четырёх инкрементальных проходах обработано 18 125 слотов. Исключено 13 516 предварительных чтений. Чтения под защитой сохранены. Общее число логических чтений заголовка снизилось с 27 014 до 22 730. Время на тысячу слотов выросло со 164,26 до 176,55 мс. Состав работы изменился. На длинной серии ускорение не подтвердилось. Пик прямых замеров составил 12 287,02 МиБ при запасе 0,98 МиБ. Система сообщила о лимите процесса.
+
+[CSV](../data/madeira.csv)

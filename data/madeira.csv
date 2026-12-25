@@ -663,3 +663,59 @@ build,device,window,metric,value,unit,scope
 176,iPad Pro M5,fast_task_observer,peak_ledger_footprint,12273.6884,MiB,Highest reported lifetime peak - use instead of slow observer
 176,iPad Pro M5,fast_task_observer,minimum_available,14.3116,MiB,Lowest process headroom observed
 176,iPad Pro M5,fast_task_observer,last_sample_to_exit,237322,us,Gap from final high-frequency sample to system exit event
+177,iPad Pro M5,observed_run,peak_ledger_footprint,12209.33,MiB,Earlier low-frequency observer only - see fast_task_observer
+177,iPad Pro M5,observed_run,jit_generation_changes,188,changes,After initial grant
+177,iPad Pro M5,observed_run,frame_records,39,rows,Selected log rows
+177,iPad Pro M5,observed_run,draws,109519,calls,Recorded draws across these rows
+177,iPad Pro M5,observed_run,last_completed,16431,frame,Last complete frame record before process memory limit
+177,iPad Pro M5,task_observer,peak_sampled_footprint,11927.81,MiB,Task samples only
+177,iPad Pro M5,16406-16410,interval_time,27495204,us,Four scene intervals covering steps 10 to 13
+177,iPad Pro M5,16406-16410,present_entry_time,27538124000,ns,Between first and last matched Present entries
+177,iPad Pro M5,16406-16410,command_prefix,15462027,us,Time obtaining lists including inline work
+177,iPad Pro M5,16406-16410,inline_processing,10683107,us,Calling thread inside command prefix
+177,iPad Pro M5,16406-16410,submission_prep,2872226,us,Reported prep only
+177,iPad Pro M5,16406-16410,command_lists,930,lists,Lists in the four steps
+177,iPad Pro M5,16406-16410,draws,13610,calls,Draws across the four steps
+177,iPad Pro M5,16406-16410,draw_skips,0,calls,Recorded draw skips
+177,iPad Pro M5,16406-16410,generation_changes,8,changes,Changes of JIT generation
+177,iPad Pro M5,16406-16410,gpu_span_sum,722206954,ns,GPU duration sum across 97 buffers with possible overlap
+177,iPad Pro M5,16406-16410,new_pipelines,0,calls,New guest pipelines in these four steps - diagnostic only
+177,iPad Pro M5,16406-16410,hitch_pso_wait,0,us,Hitch counter only - separate from worker reports
+177,iPad Pro M5,16406-16410,heap_passes,4,passes,One incremental pass per step
+177,iPad Pro M5,16406-16410,heap_full_walks,0,passes,No journal overflow or first pass in this window
+177,iPad Pro M5,16406-16410,heap_slots,18125,slots,Processed after deduplication
+177,iPad Pro M5,16406-16410,heap_changes,13256,views,Changed views only
+177,iPad Pro M5,16406-16410,heap_published_spans,26471,spans,Spans returned for publication
+177,iPad Pro M5,16406-16410,heap_processing,3197794,us,Inclusive across four owners - overlaps other work
+177,iPad Pro M5,16406-16410,heap_slot_processing,3053119800,ns,Included in heap processing
+177,iPad Pro M5,16406-16410,heap_settle,2161887,us,Three waits overlapping other work
+177,iPad Pro M5,16406-16410,residency_updates,104,updates,Paired residency generations
+177,iPad Pro M5,16406-16410,residency_lock_wait,4061,ns,Total time acquiring the residency set lock
+177,iPad Pro M5,16406-16410,residency_lock_held,518066163,ns,Inclusive across all calling threads
+177,iPad Pro M5,16406-16410,residency_set_commit,517977501,ns,Native set commit within lock hold time
+177,iPad Pro M5,16406-16410,request_residency,0,ns,Queue-attached set with no per-update request
+177,iPad Pro M5,16406-16413,draws,24366,calls,Recorded draws across seven visible changes
+177,iPad Pro M5,16406-16413,draw_skips,0,calls,No reported skips in this sample
+177,iPad Pro M5,16406-16413,new_pipelines,0,calls,Guest counters in the seven intervals
+177,iPad Pro M5,16406-16413,interval_time,52388448,us,Seven changes across steps 10 to 16
+177,iPad Pro M5,16406-16413,callback_time,52387887625,ns,First to last post-present callback in the sample
+177,iPad Pro M5,16406-16413,visible_rate_low,0.136767,Hz,From USB observations only
+177,iPad Pro M5,16406-16413,visible_rate_high,0.140053,Hz,From USB observations only
+177,iPad Pro M5,16406-16413,guest_outside_usb,1206547000,ns,Guest interval exceeds the upper capture bound
+177,iPad Pro M5,16406-16413,complete_present_pairs,6,pairs,Six complete pairs for seven changes - no full Present duration
+177,iPad Pro M5,16406-16410,visible_rate_low,0.141233,Hz,Four clock intervals fall within the USB bound
+177,iPad Pro M5,16406-16410,visible_rate_high,0.154791,Hz,Upper rate from the same two outer observations
+177,iPad Pro M5,16406-16410,omitted_probes,13516,calls,Optional initial reads only
+177,iPad Pro M5,16406-16410,protected_reads,18121,calls,Reads inside writer protection
+177,iPad Pro M5,16406-16410,total_header_reads,22730,calls,Logical reads across four heap passes
+177,iPad Pro M5,16406-16410,heap_on_frame_path,1723686100,ns,Union of caller and directly required portions
+177,iPad Pro M5,16406-16410,long_before_execute,4758082100,ns,Four gaps longer than 200 ms
+177,iPad Pro M5,16406-16410,semaphore_calls,4739800667,ns,Nested in long gaps - one release source
+177,iPad Pro M5,16406-16410,signal_to_return,105624,ns,Four semaphore returns - no scheduler attribution
+177,iPad Pro M5,native_blocks_12_to_15,short_thread_alert_waits,22575,calls,Duration below 20 ms - frame thread
+177,iPad Pro M5,native_blocks_12_to_15,short_thread_alert_time,6231596694,ns,Sum inside adjacent native blocks - overlaps list and submission times
+177,iPad Pro M5,fast_task_observer,sample_count,3722,samples,High-frequency task series
+177,iPad Pro M5,fast_task_observer,peak_sampled_footprint,12287.0168,MiB,Highest observed point
+177,iPad Pro M5,fast_task_observer,peak_ledger_footprint,12288.0011,MiB,Highest reported lifetime peak - use instead of slow observer
+177,iPad Pro M5,fast_task_observer,minimum_available,0.9832,MiB,Lowest process headroom observed
+177,iPad Pro M5,fast_task_observer,last_sample_to_exit,105795,us,Gap from final high-frequency sample to system exit event

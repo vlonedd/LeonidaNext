@@ -260,3 +260,11 @@ Build 176 kept the graphics settings and added timing for thread waits. Seven sc
 В 176 сохранены настройки графики и добавлено измерение ожиданий. Семь снимков подтвердили шесть смен уличной сцены. В выборке 18 430 отрисовок без зарегистрированных пропусков и новых гостевых конвейеров. Два почти белых изображения позднее в запуске исключены. Последний подтверждённый кадр 16358. Система завершила процесс по лимиту памяти. Ускорение не установлено.
 
 [Measurements / Измерения](MEASUREMENTS.md#metal-176)
+
+## 177 · Heap reads and visible changes / Чтение кучи и смены изображения
+
+The same code and graphics settings as in 176 were used with one change to the preliminary descriptor check. The street scene reached the credits. Eight captures showed seven changes, with some parts of the scene still dark. The system ended the run at the process memory limit after frame 16431. The reduced check count did not establish a frame rate improvement. The next control will use the original setting.
+
+В 177 при том же коде и графических настройках изменили только режим предварительной проверки дескрипторов. В уличной сцене появились титры. Восемь снимков показали семь смен изображения, местами сцена осталась тёмной. После кадра 16431 система завершила процесс по лимиту памяти. Число проверок уменьшилось, ускорение не доказано. Для следующего контроля выбран прежний режим.
+
+[Measurements / Измерения](MEASUREMENTS.md#metal-177)
