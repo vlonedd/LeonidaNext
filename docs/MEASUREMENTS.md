@@ -597,3 +597,21 @@ Four incremental heap passes touched 18,125 slots. The trial omitted 13,516 prel
 В четырёх инкрементальных проходах обработано 18 125 слотов. Исключено 13 516 предварительных чтений. Чтения под защитой сохранены. Общее число логических чтений заголовка снизилось с 27 014 до 22 730. Время на тысячу слотов выросло со 164,26 до 176,55 мс. Состав работы изменился. На длинной серии ускорение не подтвердилось. Пик прямых замеров составил 12 287,02 МиБ при запасе 0,98 МиБ. Система сообщила о лимите процесса.
 
 [CSV](../data/madeira.csv)
+
+<a name="metal-178"></a>
+
+## 178 · What woke the frame thread? / Кто разбудил поток показа?
+
+**Thread trace.** In all 17 confirmed long semaphore waits, T264 called `NtReleaseSemaphore` and T268 returned from the wait. The waits totaled **21.769 s** across the trace. The time from the release markers to the returns totaled **0.841 ms**. These identifiers belong to this run. In the longest wait, T264 closed 14 of 32 command lists. When it signaled, 23 lists were still in progress. The frame thread could resume before the entire batch finished. The wait duration alone cannot tell us how much frame time we can save.
+
+**Four transitions.** XMem handled an estimated 2.413–2.421 million accesses. Two descriptor readers recorded 441,480 full 32-byte reads. Binding temporary descriptors took about 2.55 s. These counters cover different operations and may overlap with the waits. Steps 10–13 included two new guest pipelines. The most recent published capture-based rate for a warmed-up sequence remains [build 177](#metal-177).
+
+**Metal and memory.** All 106 command buffers in the control window completed before the error. Across the run, Metal reported `Internal` for buffer 499, one of 782 buffers. The next buffer waited 13.94 s to start on the GPU. The log listed 40 affected encoders without identifying a cause. The lowest sampled memory headroom was 37.06 MiB. iPadOS reported a per-process memory termination. The trace does not establish a causal link between the Metal error and termination.
+
+**Ожидания.** Во всех 17 подтверждённых длинных ожиданиях семафора T264 вызывал `NtReleaseSemaphore`, после чего T268 выходил из ожидания. За всю запись ожидания заняли **21,769 с**, а от отметок освобождения до возврата суммарно прошло **0,841 мс**. Номера потоков относятся к этому запуску. За самое длинное ожидание T264 закрыл 14 из 32 командных списков. В момент сигнала ещё 23 списка находились в обработке. Поток показа мог продолжить работу до завершения всей группы. По длительности ожидания нельзя определить возможный выигрыш.
+
+**Четыре перехода.** Окно XMem обслужило примерно 2,413–2,421 млн обращений. Две функции зарегистрировали 441 480 полных чтений дескрипторов по 32 байта. Привязки временных дескрипторов заняли около 2,55 с. Счётчики охватывают разные операции, которые могут пересекаться с ожиданиями. На шагах 10–13 появились два новых гостевых конвейера. Последний опубликованный замер по снимкам после прогрева относится к [сборке 177](#metal-177).
+
+**Metal и память.** Все 106 командных буферов контрольного участка завершились до ошибки. Из 782 буферов за весь запуск Metal сообщил об ошибке `Internal` у буфера 499. Следующий буфер ждал начала работы GPU 13,94 с. В журнале отмечены 40 затронутых энкодеров, причину сбоя пока установить не удалось. Минимальный измеренный запас памяти составил 37,06 МиБ. iPadOS завершила процесс по индивидуальному лимиту памяти. Связь завершения с ошибкой Metal не установлена.
+
+[CSV](../data/madeira.csv)

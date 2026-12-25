@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GTA 6 на iPad Pro M5 — LeonidaNext</title>
-<meta name="description" content="В 177 на iPad Pro M5 восемь снимков показали семь смен изображения. Игра дошла до титров первой сцены. Система завершила процесс по лимиту памяти.">
+<meta name="description" content="В сборке 178 на iPad Pro M5 видны салон автомобиля и улица. В 17 долгих ожиданиях потока показа сигнал подавал один и тот же поток.">
 <meta name="theme-color" content="#100c17">
 <link rel="icon" href="../assets/mark.svg">
 <link rel="canonical" href="https://vlonedd.github.io/LeonidaNext/ru/">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="ru" href="https://vlonedd.github.io/LeonidaNext/ru/">
 <link rel="alternate" hreflang="x-default" href="https://vlonedd.github.io/LeonidaNext/">
 <meta property="og:title" content="GTA 6 на iPad Pro M5 — LeonidaNext">
-<meta property="og:description" content="В 177 на iPad Pro M5 восемь снимков показали семь смен изображения. Игра дошла до титров первой сцены. Система завершила процесс по лимиту памяти.">
+<meta property="og:description" content="В сборке 178 на iPad Pro M5 видны салон автомобиля и улица. В 17 долгих ожиданиях потока показа сигнал подавал один и тот же поток.">
 <meta property="og:url" content="https://vlonedd.github.io/LeonidaNext/ru/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://vlonedd.github.io/LeonidaNext/assets/captures/157-scene.webp">
@@ -33,9 +33,9 @@
 <main>
 <div class="hero"><div class="wrap lead">
 <div class="intro">
-<div class="edition"><b>Сборка 177</b> 25 декабря 2026</div>
+<div class="edition"><b>Сборка 178</b> 25 декабря 2026</div>
 <h1>GTA 6 <br><em>на iPad</em></h1>
-<p>Восемь снимков на iPad Pro M5 показали семь смен уличной сцены. Предварительных чтений стало меньше. На длинной серии ускорение не подтвердилось.</p>
+<p>На iPad Pro M5 игра дошла до первой 3D-катсцены. Сначала видны руль и салон, затем персонаж и машина на улице. Позже iPadOS завершила процесс по лимиту памяти.</p>
 <p class="status">Управление в мире пока не подтверждено. Публичной сборки нет.</p>
 <div class="actions"><a href="#latest" class="primary">Что изменилось <span>↓</span></a><a href="#compare">До и после <span>→</span></a></div>
 </div>
@@ -48,14 +48,14 @@
 <section class="wrap" id="latest">
 <div class="headline"><h2>Последние сборки</h2><a href="#builds">Все сборки ↓</a></div>
 <div class="recent">
-<article><div class="buildno"><b>177</b><small>Последняя на M5</small></div>
+<article><div class="buildno"><b>178</b><small>Последняя на M5</small></div>
+<h3>Кто будит поток показа?</h3><p>Во всех 17 долгих ожиданиях сигнал подавал один поток. Во время самой длинной паузы он закрыл 14 из 32 командных списков.</p><a href="#build-178">Результаты <span>↘</span></a></article>
+<article><div class="buildno"><b>177</b><small>Замер по снимкам</small></div>
 <h3>Семь смен примерно за 51 с</h3><p>По снимкам получилось 0,137–0,140 FPS. Журнал зафиксировал 24 366 отрисовок без пропусков и новых гостевых конвейеров.</p><a href="#build-177">Результаты <span>↘</span></a></article>
 <article><div class="buildno"><b>176</b><small>Шесть видимых смен</small></div>
 <h3>Шесть смен примерно за 42 с</h3><p>По семи снимкам получилось 0,141–0,146 FPS. Журнал зафиксировал 18 430 отрисовок без пропусков и новых гостевых конвейеров.</p><a href="#build-176">Результаты <span>↘</span></a></article>
-<article><div class="buildno"><b>175</b><small>Четыре видимые смены</small></div>
-<h3>Четыре смены за 31 с</h3><p>По пяти снимкам получилось 0,126–0,132 FPS. За это время журнал зафиксировал 13 219 отрисовок без пропусков.</p><a href="#build-175">Результаты <span>↘</span></a></article>
 </div>
-<div class="finding"><small>Время кадра</small><p>В четырёх длинных паузах перед выполнением команд поток показа ждал семафоры <b>4,740 с</b>. От отметок освобождения до возврата суммарно прошло <b>106 мкс</b>.</p><a href="#performance">Перейти к замерам ↓</a></div>
+<div class="finding"><small>Сборка 178</small><p>За всю запись поток показа ждал семафоры <b>21,769 с</b>. От сигналов до выхода из ожидания прошло всего <b>0,841 мс</b> суммарно. Теперь проверяем, что происходило до сигнала.</p><a href="#performance">Перейти к замерам ↓</a></div>
 </section>
 <section class="wrap comparison" id="compare" aria-labelledby="compare-title">
 <div class="comparison-copy">
@@ -114,6 +114,16 @@
 </section>
 <section id="performance" class="wrap">
 <div class="headline"><h2>Замеры</h2><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/MEASUREMENTS.md">Методика ↗</a></div>
+<div class="stats" id="visible-rates"><table><thead><tr><th scope="col">Сборка</th><th scope="col">Смены кадра</th><th scope="col">FPS по снимкам</th></tr></thead><tbody>
+<tr><th scope="row">177</th><td>7</td><td>0,137–0,140</td></tr>
+<tr><th scope="row">176</th><td>6</td><td>0,141–0,146</td></tr>
+<tr><th scope="row">175</th><td>4</td><td>0,126–0,132</td></tr>
+<tr><th scope="row">174</th><td>9</td><td>0,132–0,136</td></tr>
+<tr><th scope="row">173</th><td>6</td><td>0,140–0,146</td></tr>
+<tr><th scope="row">172</th><td>4</td><td>0,136–0,147</td></tr>
+<tr><th scope="row">171</th><td>4</td><td>0,123–0,131</td></tr>
+</tbody></table><p class="notes">Диапазоны отражают точность замера по снимкам. Ракурсы и нагрузка менялись. В 178 на шагах 10–13 появились два новых конвейера, поэтому эту серию не включили в сравнение после прогрева. Ближайшая цель — 0,25 FPS с графикой 165.</p></div>
+<h3>Шаги 10–13 по журналу игры</h3>
 <div class="stats"><table><thead><tr><th scope="col">iPad Pro M5</th><th scope="col">176</th><th scope="col">177</th></tr></thead><tbody><tr><th scope="row">Интервалы по журналу</th><td>4</td><td>4</td></tr><tr><th scope="row">Частота по журналу, FPS</th><td>0,133</td><td>0,145</td></tr><tr><th scope="row">Среднее время кадра, с</th><td>7,54</td><td>6,87</td></tr><tr><th scope="row">Получение списков на кадр, с</th><td>4,62</td><td>3,87</td></tr><tr><th scope="row">Подготовка отправки на кадр, с</th><td>1,48</td><td>0,72</td></tr><tr><th scope="row">Отрисовки за серию</th><td>12 251</td><td>13 610</td></tr><tr><th scope="row">Пиковая память процесса, МиБ</th><td>12 273,69</td><td>12 288,00</td></tr></tbody></table><p class="notes">Оба столбца основаны на гостевом журнале шагов 10–13. Новых гостевых конвейеров не было, число отрисовок различалось. Семь видимых смен в 177 охватывают шаги 10–16. Время гостя на 1,207 с выше верхней границы по снимкам. Пик памяти указан за всю жизнь процесса.</p></div>
 <details><summary>Ранее · сборки 175–176</summary>
 <div class="stats"><table><thead><tr><th scope="col">iPad Pro M5</th><th scope="col">175</th><th scope="col">176</th></tr></thead><tbody><tr><th scope="row">Интервалы по журналу</th><td>4</td><td>4</td></tr><tr><th scope="row">Частота по журналу, FPS</th><td>0,151</td><td>0,133</td></tr><tr><th scope="row">Среднее время кадра, с</th><td>6,64</td><td>7,54</td></tr><tr><th scope="row">Получение списков на кадр, с</th><td>3,56</td><td>4,62</td></tr><tr><th scope="row">Подготовка отправки на кадр, с</th><td>0,44</td><td>1,48</td></tr><tr><th scope="row">Отрисовки за серию</th><td>10 970</td><td>12 251</td></tr><tr><th scope="row">Пиковая память процесса, МиБ</th><td>12 288,03</td><td>12 273,69</td></tr></tbody></table><p class="notes">Таблица сравнивает шаги 10–13 по журналу. В 175 на них появилось четыре новых гостевых конвейера, в 176 ни одного. Число отрисовок разное. Шесть видимых смен охватывают шаги 9–14 в 176. Время по Present на 347 мс меньше нижней границы по снимкам. Подтверждённого ускорения нет. Пик памяти указан за всю жизнь процесса.</p></div>
@@ -157,14 +167,15 @@
 <details><summary>Ранние замеры · 157–159</summary>
 <div class="stats"><table><thead><tr><th scope="col">iPad Pro M5</th><th scope="col">157</th><th scope="col">158</th><th scope="col">159</th></tr></thead><tbody><tr><th scope="row">Начало загрузки¹</th><td>146,27 с</td><td>6,04 с</td><td>6,05 с</td></tr><tr><th scope="row">FPS сцены²</th><td>0,071</td><td>0,068</td><td>0,061</td></tr><tr><th scope="row">Пик памяти (МиБ)</th><td>12 270</td><td>12 224</td><td>12 149</td></tr><tr><th scope="row">Запросы³</th><td>149 893</td><td>125 923</td><td>122 073</td></tr></tbody></table>
 <p class="notes">¹ Первый замер после 4 200 операций. ² Короткие замеры у машины в 157 и 158, в салоне в 159. На улице в 159 получили 0,068 FPS. ³ Последний счётчик завершённых запросов DirectStorage.</p><p>iPadOS остановила все три запуска по лимиту памяти процесса. Содержимое кэша, ракурсы и точки остановки различались. По снижению пика в 159 пока нельзя судить об экономии памяти.</p><a href="../data/madeira.csv" download>Скачать замеры · CSV ↓</a></div></details>
-<p><a href="../data/madeira.csv" download>Скачать замеры до 177 · CSV ↓</a></p>
+<p><a href="../data/madeira.csv" download>Скачать замеры до 178 · CSV ↓</a></p>
 <div class="metrics"><div><small>170 · Сверка по снимкам</small><h3>Шесть переходов за 38,486 с</h3><p>Если начать с кадра 16138, на один кадр раньше, получим 0,156 FPS. Снимки дают 0,152–0,160 FPS. Обе выборки заканчиваются на кадре 16144 одного запуска.</p><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/MEASUREMENTS.md#metal-170">Сравнить замеры ↗</a></div>
 <div><small>170 · Metal Residency</small><h3>768 мс за пять переходов</h3><p>Два вызова Metal заняли 768 из 778 мс ранних сигналов очереди копирования. Это 98,7% времени сигналов. Для сравнения, за всю серию прошло 31,89 с.</p><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/MEASUREMENTS.md#metal-170">Как считали время ↗</a></div></div>
 <p class="archive">Ранние замеры · <a href="../data/loading.csv" download>Загрузка 136–139 ↓</a> · <a href="../data/scene.csv" download>Сцена 139 ↓</a></p>
 </section>
 <section class="wrap" id="builds"><div class="headline"><h2>История сборок</h2><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/BUILDS.md">Подробнее ↗</a></div>
 <div class="filters" hidden><button aria-pressed="true">Все сборки</button><button aria-pressed="false">VODKA</button><button aria-pressed="false">Madeira</button><button aria-pressed="false">MacBox</button><button aria-pressed="false">FEX</button><button aria-pressed="false">XMem</button></div>
-<details open data-latest id="build-177"><summary><b>177</b><strong>Предварительных чтений меньше, выигрыш по FPS не подтверждён</strong><small>Madeira</small></summary><p>Восемь снимков показали семь смен изображения. В первой сцене появились титры. Местами изображение осталось тёмным. Четыре длинные паузы завершились, когда один поток освободил семафоры. После кадра 16431 система завершила игру по лимиту памяти.</p></details>
+<details open data-latest id="build-178"><summary><b>178</b><strong>В момент сигнала 23 списка ещё обрабатывались</strong><small>Madeira</small></summary><p>Поток показа продолжил работу до завершения всей группы. В 179 проверяем, можно ли ускорить чтение соседних дескрипторов. Результата по FPS пока нет.</p><p>Все 106 буферов контрольного участка завершились до ошибки Metal у буфера 499. Следующий буфер ждал начала работы GPU 13,94 с. Минимальный запас памяти составил 37,06 МиБ. Связь ошибки с завершением процесса по лимиту памяти не установлена.</p></details>
+<details id="build-177"><summary><b>177</b><strong>Предварительных чтений меньше, выигрыш по FPS не подтверждён</strong><small>Madeira</small></summary><p>Восемь снимков показали семь смен изображения. В первой сцене появились титры. Местами изображение осталось тёмным. Четыре длинные паузы завершились, когда один поток освободил семафоры. После кадра 16431 система завершила игру по лимиту памяти.</p></details>
 <details id="build-176"><summary><b>176</b><strong>Две длинные паузы завершились на одном семафоре</strong><small>Madeira</small></summary><p>По семи снимкам зафиксированы шесть смен изображения за 41,09–42,67 с. Местами сцена тёмная. На четырёх контрольных шагах поток показа дважды ждал один и тот же семафор. После кадра 16358 система завершила процесс по лимиту памяти.</p></details>
 <details id="build-175"><summary><b>175</b><strong>Получение списков заняло меньше времени, ускорения на экране нет</strong><small>Madeira</small></summary><p>Четыре смены уличной сцены заняли около 31 секунды. На шагах 10–13 отрисовок меньше, чем в 174. Во время паузы на 5,10 с перед привязкой ресурсов шла подготовка конвейера. Источник пробуждения не записан. Система завершила процесс по лимиту памяти.</p></details>
 <details id="build-174"><summary><b>174</b><strong>Девять смен изображения и проверка дескрипторов</strong><small>Madeira</small></summary><p>Ни одна группа не удовлетворила условиям. Все 8 012 запросов вернулись на обычный путь. Десять снимков показали девять смен без новых конвейеров по журналу. Обе подробные метки Present есть у семи интервалов. Система завершила процесс по лимиту памяти.</p></details>

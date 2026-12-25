@@ -2,17 +2,17 @@
 
 # LeonidaNext — GTA 6 on iPad Pro M5
 
-**Build 177 · 25 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
+**Build 178 · 25 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
 
-**Build 177 showed seven changes in the street scene in 49.98–51.18 seconds on iPad Pro M5.** The heap experiment removed 13,516 preliminary reads in a separate four-step sample. The longer scene sample showed no reliable speedup. The app reached its memory limit after frame 16431.
+**The opening 3D cutscene runs on iPad Pro M5.** Build 178 showed the car interior, then a character and a car on the street. iPadOS ended the run at the process memory limit. Player control in the game world remains unconfirmed.
 
-| Cutscene · 16406–16413 | Draws in sample | End of run |
+| Latest capture-based rate · 177 | Thread trace · 178 | Next target |
 | :--- | :--- | :--- |
-| **0.137–0.140 FPS** · from captures | **24,366** · no recorded skips | **12 GiB** · process limit after frame 16431 |
+| **0.137–0.140 FPS** across 7 visible changes | **17 of 17** long waits ended on a signal from the same thread | **0.25 FPS** · 4 s per frame with build 165 visuals |
 
-The frame thread spent **4.740 seconds** waiting on semaphores in four long gaps before command execution. Only **106 µs** elapsed in total from the release markers to the returns. Work before release remains the next question.
+The frame thread waited **21.769 s** in total in build 178. Only **0.841 ms** elapsed between the release markers and the returns combined. We’re tracing what the other thread does before it signals. Build 179 tests reading adjacent descriptors in one request. A frame rate gain remains unconfirmed.
 
-[Builds 165–170](#m5-165-170) · [Metal timings](docs/MEASUREMENTS.md#metal-177) · [CSV data](data/madeira.csv)
+[Builds 171–177](#m5-171-177) · [Build 178 measurements and Metal error](docs/MEASUREMENTS.md#metal-178) · [CSV data](data/madeira.csv)
 
 **Device captures · Build 157** — Select a frame to open the full image.
 
@@ -23,6 +23,22 @@ The frame thread spent **4.740 seconds** waiting on semaphores in four long gaps
 [**Slide between 154 and 157 →**](https://vlonedd.github.io/LeonidaNext/#compare) · [All captures](docs/GALLERY.md) · [Build history](docs/BUILDS.md) · [Measurements](docs/MEASUREMENTS.md)
 
 > Independent compatibility research. No playable release, game files, IPA or source distribution.
+
+<a name="m5-171-177"></a>
+
+## Opening cutscene on M5 · 171–177
+
+| Build | Frames | Visible changes | Draws | FPS from captures |
+| ---: | ---: | ---: | ---: | ---: |
+| [177](docs/MEASUREMENTS.md#metal-177) | 16406–16413 | 7 | 24,366 | 0.137–0.140 |
+| [176](docs/MEASUREMENTS.md#metal-176) | 16334–16340 | 6 | 18,430 | 0.141–0.146 |
+| [175](docs/MEASUREMENTS.md#metal-175) | 15941–15945 | 4 | 13,219 | 0.126–0.132 |
+| [174](docs/MEASUREMENTS.md#metal-174) | 17150–17159 | 9 | 19,979 | 0.132–0.136 |
+| [173](docs/MEASUREMENTS.md#metal-173) | 15715–15721 | 6 | 19,183 | 0.140–0.146 |
+| [172](docs/MEASUREMENTS.md#metal-172) | 14933–14937 | 4 | 12,155 | 0.136–0.147 |
+| [171](docs/MEASUREMENTS.md#metal-171) | 15669–15673 | 4 | 13,166 | 0.123–0.131 |
+
+The ranges reflect uncertainty in when the screen changed between captures. Camera angles and workloads varied. Two new pipelines appeared during steps 10–13 in build 178, so those steps are excluded from the warmed-up comparison.
 
 <a name="m5-165-170"></a>
 

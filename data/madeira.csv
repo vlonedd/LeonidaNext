@@ -719,3 +719,20 @@ build,device,window,metric,value,unit,scope
 177,iPad Pro M5,fast_task_observer,peak_ledger_footprint,12288.0011,MiB,Highest reported lifetime peak - use instead of slow observer
 177,iPad Pro M5,fast_task_observer,minimum_available,0.9832,MiB,Lowest process headroom observed
 177,iPad Pro M5,fast_task_observer,last_sample_to_exit,105795,us,Gap from final high-frequency sample to system exit event
+178,iPad Pro M5,frame_thread_trace,long_semaphore_waits,17,calls,Confirmed long waits with one release source
+178,iPad Pro M5,frame_thread_trace,semaphore_calls,21.769,s,Total across the 17 long waits
+178,iPad Pro M5,frame_thread_trace,signal_to_return,0.841,ms,Combined time from release markers to returns
+178,iPad Pro M5,longest_wait,command_lists,32,lists,Group associated with the longest wait
+178,iPad Pro M5,longest_wait,closed_by_signaler,14,lists,Closed by the releasing thread during this wait
+178,iPad Pro M5,longest_wait,in_progress_at_signal,23,lists,Still being processed at release
+178,iPad Pro M5,steps_10_13,new_pipelines,2,calls,Excluded from warmed-up FPS
+178,iPad Pro M5,four_transitions,xmem_accesses_low,2413000,calls,Approximate lower bound for all window accesses
+178,iPad Pro M5,four_transitions,xmem_accesses_high,2421000,calls,Approximate upper bound for all window accesses
+178,iPad Pro M5,four_transitions,full_descriptor_reads,441480,calls,Full 32-byte reads from two functions
+178,iPad Pro M5,four_transitions,temporary_descriptor_bind,2.55,s,Approximate duration with possible overlap
+178,iPad Pro M5,control_window,completed_buffers,106,buffers,All completed before the Metal error
+178,iPad Pro M5,observed_run,command_buffers,782,buffers,Command buffers in the run
+178,iPad Pro M5,observed_run,metal_internal_errors,1,buffers,Metal Internal on command buffer 499
+178,iPad Pro M5,buffer_499,affected_encoders,40,encoders,Attribution unresolved
+178,iPad Pro M5,after_buffer_499,gpu_start_wait,13.94,s,Next buffer only
+178,iPad Pro M5,observed_run,minimum_available,37.06,MiB,Lowest sampled process headroom

@@ -2,7 +2,7 @@
 
 # Build history · История сборок
 
-**Last documented checkpoint · 24 December 2026**  
+**Last documented checkpoint · 25 December 2026**  
 Selected runs on a physical iPad Pro M5. Build numbers cover both game runs and component tests. A later number may describe a different experiment.
 
 ## 126–128 · Storage and memory
@@ -268,3 +268,11 @@ The same code and graphics settings as in 176 were used with one change to the p
 В 177 при том же коде и графических настройках изменили только режим предварительной проверки дескрипторов. В уличной сцене появились титры. Восемь снимков показали семь смен изображения, местами сцена осталась тёмной. После кадра 16431 система завершила процесс по лимиту памяти. Число проверок уменьшилось, ускорение не доказано. Для следующего контроля выбран прежний режим.
 
 [Measurements / Измерения](MEASUREMENTS.md#metal-177)
+
+## 178 · Tracing the frame thread / Ожидания потока показа
+
+Build 178 restored the heap settings from 176. Frame 17138 showed the steering wheel and car interior. Frame 17140 showed the street, a character and a car. The capture series missed 17139, so we did not calculate FPS across that gap. The trace identified the thread that ended 17 long waits. Later, Metal reported one command buffer error. iPadOS ended the process at its memory limit.
+
+В 178 вернули настройки графической кучи из 176. На кадре 17138 видны руль и салон, на 17140 — улица, персонаж и машина. Снимка 17139 нет, поэтому через этот разрыв FPS не считали. Во всех 17 длинных ожиданиях удалось установить поток, который подавал сигнал. Позже Metal сообщил об ошибке одного командного буфера. iPadOS завершила процесс по лимиту памяти.
+
+[Measurements / Измерения](MEASUREMENTS.md#metal-178)
