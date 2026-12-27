@@ -2,7 +2,7 @@
 
 # Build history · История сборок
 
-**Last documented checkpoint · 25 December 2026**  
+**Last documented checkpoint · 27 December 2026**  
 Selected runs on a physical iPad Pro M5. Build numbers cover both game runs and component tests. A later number may describe a different experiment.
 
 ## 126–128 · Storage and memory
@@ -276,3 +276,22 @@ Build 178 restored the heap settings from 176. Frame 17138 showed the steering w
 В 178 вернули настройки графической кучи из 176. На кадре 17138 видны руль и салон, на 17140 — улица, персонаж и машина. Снимка 17139 нет, поэтому через этот разрыв FPS не считали. Во всех 17 длинных ожиданиях удалось установить поток, который подавал сигнал. Позже Metal сообщил об ошибке одного командного буфера. iPadOS завершила процесс по лимиту памяти.
 
 [Measurements / Измерения](MEASUREMENTS.md#metal-178)
+
+<a name="through-355"></a>
+## 179–355 · Opening scene on M5 / Первая сцена на M5
+
+**34 game runs with terminal records.** The [CSV](../data/madeira.csv) covers builds 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 197, 198, 210, 218, 219, 222, 233, 249, 258, 268, 275, 278, 307, 315, 324, 340, 344, 355. The gaps include component changes and isolated workloads. The operating system recorded a per-process memory limit in 31 runs and a memory high-water termination in 184, 190 and 324.
+
+**34 игровых запуска с подтверждённым завершением.** В [CSV](../data/madeira.csv) вынесены замеры каждого запуска из списка выше. Промежуточные номера также присваивались отдельным компонентам и коротким пробам. В 31 запуске система указала лимит процесса. Сборки 184, 190 и 324 завершились с причиной HIGHWATER.
+
+| Builds / Сборки | What the device showed | Что подтверждено на устройстве |
+| --- | --- | --- |
+| 179–190 | Seven changes in 179 gave a USB range of 0.146–0.152 FPS. Build 184 had no continuous visible interval. | В 179 семь смен дали 0,146–0,152 FPS по USB. В 184 непрерывной видимой серии нет. |
+| 191–194 | The 191 reference averaged 0.25725 FPS. The selected 192 and 194 intervals averaged 0.21454 and 0.19713 FPS. | Контроль 191 дал 0,25725 FPS. На выбранных участках 192 и 194 получены 0,21454 и 0,19713 FPS. |
+| 197–249 | Captures isolated parts of command translation and XMem. The 210 game interval took 60.21 s for ten visible changes. | Захваты позволили разобрать часть перевода команд и обращений XMem. В игре 210 десять смен заняли 60,21 с. |
+| 258–278 | The street, headlights and subtitles were visible in 258. The lit façade disappeared in a later view in 278. | В 258 видны улица, свет фар и субтитры. В одном из ракурсов 278 пропал освещённый фасад. |
+| 307–340 | Twenty changes in 324 took 69.88 s. A shorter interval in 340 took 42.95 s for eleven. Both ended under memory pressure. | В 324 двадцать смен заняли 69,88 с. В 340 одиннадцать смен заняли 42,95 с. Обе сборки завершились по памяти. |
+| 344 | Seventeen changes in 60.75 s. The lowest rolling eight-change USB bound was 0.24615 FPS. | Семнадцать смен за 60,75 с. Минимальная нижняя граница USB на восьми сменах составила 0,24615 FPS. |
+| 355 | Thirteen changes in 51.31 s. The run reached the lit street, then lost background detail and ended at the memory limit. | Тринадцать смен за 51,31 с. После освещённой улицы пропала часть окружения, затем система завершила процесс по лимиту памяти. |
+
+[Frame timing, graphics, XMem and Jetsam / Время кадра, графика, XMem и Jetsam](MEASUREMENTS.md#metal-355)

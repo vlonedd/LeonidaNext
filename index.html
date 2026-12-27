@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GTA 6 on iPad Pro M5 — LeonidaNext</title>
-<meta name="description" content="Build 178 on iPad Pro M5 showed the car interior and the street. The same thread signaled the end of all 17 long waits on the frame thread.">
+<meta name="description" content="Build 355 on iPad Pro M5 showed 13 scene changes in 51.31 seconds. Parts of the street disappeared before iPadOS ended the run at the memory limit.">
 <meta name="theme-color" content="#100c17">
 <link rel="icon" href="assets/mark.svg">
 <link rel="canonical" href="https://vlonedd.github.io/LeonidaNext/">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="ru" href="https://vlonedd.github.io/LeonidaNext/ru/">
 <link rel="alternate" hreflang="x-default" href="https://vlonedd.github.io/LeonidaNext/">
 <meta property="og:title" content="GTA 6 on iPad Pro M5 — LeonidaNext">
-<meta property="og:description" content="Build 178 on iPad Pro M5 showed the car interior and the street. The same thread signaled the end of all 17 long waits on the frame thread.">
+<meta property="og:description" content="Build 355 on iPad Pro M5 showed 13 scene changes in 51.31 seconds. Parts of the street disappeared before iPadOS ended the run at the memory limit.">
 <meta property="og:url" content="https://vlonedd.github.io/LeonidaNext/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://vlonedd.github.io/LeonidaNext/assets/captures/157-scene.webp">
@@ -33,9 +33,9 @@
 <main>
 <div class="hero"><div class="wrap lead">
 <div class="intro">
-<div class="edition"><b>Build 178</b> 25 Dec 2026</div>
+<div class="edition"><b>Build 355</b> 27 Dec 2026</div>
 <h1>GTA 6 <br><em>on iPad</em></h1>
-<p>The opening 3D cutscene runs on iPad Pro M5. The camera shows the steering wheel and interior, then a character and a car on the street. iPadOS later ended the run at the memory limit.</p>
+<p>In the opening 3D cutscene, build 355 showed a character beside a car, a lit façade and subtitles. Parts of the background disappeared later. iPadOS ended the run at the memory limit.</p>
 <p class="status">Player control remains unconfirmed. No playable release.</p>
 <div class="actions"><a href="#latest" class="primary">See what changed <span>↓</span></a><a href="#compare">Before &amp; after <span>→</span></a></div>
 </div>
@@ -48,14 +48,14 @@
 <section class="wrap" id="latest">
 <div class="headline"><h2>Recent builds</h2><a href="#builds">Build log ↓</a></div>
 <div class="recent">
-<article><div class="buildno"><b>178</b><small>Latest on M5</small></div>
-<h3>What woke the frame thread?</h3><p>The same thread signaled the end of all 17 long waits. During the longest wait, it closed 14 of 32 command lists.</p><a href="#build-178">Read the result <span>↘</span></a></article>
-<article><div class="buildno"><b>177</b><small>Capture-based FPS</small></div>
-<h3>Seven changes in about 51 seconds</h3><p>The capture interval gives 0.137–0.140 FPS. The game logged 24,366 draws, no skips and no new guest pipelines in this sequence.</p><a href="#build-177">Read the result <span>↘</span></a></article>
-<article><div class="buildno"><b>176</b><small>Six visible changes</small></div>
-<h3>Six changes in about 42 seconds</h3><p>Seven screen captures give 0.141–0.146 FPS. The game recorded 18,430 draws without reported skips or new guest pipelines in this interval.</p><a href="#build-176">Read the result <span>↘</span></a></article>
+<article><div class="buildno"><b>355</b><small>Latest on M5</small></div>
+<h3>13 changes in 51.31 seconds</h3><p>Build 355 averaged 0.253 FPS. The last fast memory sample left 1.70 MiB of headroom.</p><a href="#build-355">Read the result <span>↘</span></a></article>
+<article><div class="buildno"><b>344</b><small>Earlier run</small></div>
+<h3>17 changes in 60.75 seconds</h3><p>The process clock gave 0.280 FPS. Parts of the street disappeared in later views.</p><a href="#build-344">Read the result <span>↘</span></a></article>
+<article><div class="buildno"><b>191</b><small>Reference</small></div>
+<h3>11 changes in 42.76 seconds</h3><p>The reference interval averaged 0.257 FPS. Scene angles and new pipeline counts vary across runs.</p><a href="#build-191">Read the result <span>↘</span></a></article>
 </div>
-<div class="finding"><small>Build 178</small><p>The frame thread spent <b>21.769 s</b> waiting on semaphores across the trace. Just <b>0.841 ms</b> elapsed between the release markers and the returns combined. We’re tracing the work before each signal.</p><a href="#performance">See the measurements ↓</a></div>
+<div class="finding"><small>Frame time</small><p>A visible change took <b>3.95 s</b> on average in build 355. The 5 FPS target requires <b>0.20 s</b>. Even two changes without new pipelines took 8.48 s.</p><a href="#performance">See the measurements ↓</a></div>
 </section>
 <section class="wrap comparison" id="compare" aria-labelledby="compare-title">
 <div class="comparison-copy">
@@ -115,6 +115,17 @@
 <section id="performance" class="wrap">
 <div class="headline"><h2>Performance</h2><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/MEASUREMENTS.md">Methodology ↗</a></div>
 <div class="stats" id="visible-rates"><table><thead><tr><th scope="col">Build</th><th scope="col">Changes</th><th scope="col">Visible FPS</th></tr></thead><tbody>
+<tr><th scope="row">355</th><td>13</td><td>0.25212–0.25549</td></tr>
+<tr><th scope="row">344</th><td>17</td><td>0.27746–0.28156</td></tr>
+<tr><th scope="row">340</th><td>11</td><td>0.24891–0.25727</td></tr>
+<tr><th scope="row">324</th><td>20</td><td>0.28392–0.28860</td></tr>
+<tr><th scope="row">307</th><td>9</td><td>0.21470–0.22340</td></tr>
+<tr><th scope="row">278</th><td>12</td><td>0.26412–0.27393</td></tr>
+<tr><th scope="row">258</th><td>17</td><td>0.28401–0.29003</td></tr>
+<tr><th scope="row">210</th><td>10</td><td>0.16136–0.16649</td></tr>
+<tr><th scope="row">194</th><td>12</td><td>0.19603–0.20096</td></tr>
+<tr><th scope="row">192</th><td>16</td><td>0.21344–0.21822</td></tr>
+<tr><th scope="row">191</th><td>11</td><td>0.25313–0.25896</td></tr>
 <tr><th scope="row">177</th><td>7</td><td>0.137–0.140</td></tr>
 <tr><th scope="row">176</th><td>6</td><td>0.141–0.146</td></tr>
 <tr><th scope="row">175</th><td>4</td><td>0.126–0.132</td></tr>
@@ -167,14 +178,20 @@
 <details><summary>Earlier results · 157–159</summary>
 <div class="stats"><table><thead><tr><th scope="col">iPad Pro M5</th><th scope="col">157</th><th scope="col">158</th><th scope="col">159</th></tr></thead><tbody><tr><th scope="row">Early loading¹</th><td>146.27 s</td><td>6.04 s</td><td>6.05 s</td></tr><tr><th scope="row">Scene FPS²</th><td>0.071</td><td>0.068</td><td>0.061</td></tr><tr><th scope="row">Peak memory (MiB)</th><td>12,270</td><td>12,224</td><td>12,149</td></tr><tr><th scope="row">Storage requests³</th><td>149,893</td><td>125,923</td><td>122,073</td></tr></tbody></table>
 <p class="notes">¹ First sample after 4,200 operations. ² Short samples by the car in 157 and 158, inside it in 159. The street in 159 measured 0.068 FPS. ³ Last observed DirectStorage completions.</p><p>iPadOS stopped all three runs at the process memory limit. Cache contents, camera angles and stopping points varied. The lower peak in 159 alone cannot establish memory savings.</p><a href="data/madeira.csv" download>Download measurements · CSV ↓</a></div></details>
-<p><a href="data/madeira.csv" download>Download data through 178 · CSV ↓</a></p>
+<p><a href="data/madeira.csv" download>Download data through 355 · CSV ↓</a></p>
 <div class="metrics"><div><small>170 · Capture check</small><h3>Six changes in 38.486 s</h3><p>Starting one frame earlier at 16138 gives 0.156 FPS. Captures put it between 0.152 and 0.160 FPS. Both samples end at frame 16144 in the same run.</p><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/MEASUREMENTS.md#metal-170">Compare samples ↗</a></div>
 <div><small>170 · Metal Residency</small><h3>768 ms across five changes</h3><p>Two Metal calls took 768 of the 778 ms spent on early copy queue signals. That accounts for 98.7% of signal time. The full sample lasted 31.89 seconds.</p><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/MEASUREMENTS.md#metal-170">How we measured it ↗</a></div></div>
 <p class="archive">Earlier runs · <a href="data/loading.csv" download>Loading 136–139 ↓</a> · <a href="data/scene.csv" download>Scene 139 ↓</a></p>
 </section>
 <section class="wrap" id="builds"><div class="headline"><h2>Build log</h2><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/BUILDS.md">Full notes ↗</a></div>
 <div class="filters" hidden><button aria-pressed="true">All builds</button><button aria-pressed="false">VODKA</button><button aria-pressed="false">Madeira</button><button aria-pressed="false">MacBox</button><button aria-pressed="false">FEX</button><button aria-pressed="false">XMem</button></div>
-<details open data-latest id="build-178"><summary><b>178</b><strong>23 lists were still in progress at the signal</strong><small>Madeira</small></summary><p>The frame thread could resume before the entire batch finished. Build 179 tests reading adjacent descriptors together. No FPS result is available yet.</p><p>All 106 buffers in the control window completed before Metal reported an error on buffer 499. The next buffer waited 13.94 s to start on the GPU. Minimum sampled memory headroom was 37.06 MiB. No link between the Metal error and the memory termination has been established.</p></details>
+<details open data-latest id="build-355"><summary><b>355</b><strong>The lit street returns, then fades from view</strong><small>Madeira</small></summary><p>The 13-change interval contained 40,683 draws with no reported skips and 13 new pipelines. The slowest eight-change window had a USB lower bound of 0.222 FPS. The scene still falls short of steady 0.25 FPS with build 165 visuals.</p><p>Fast sampling measured a peak of 12,286.30 MiB. The system reported a per-process termination.</p></details>
+<details id="build-344"><summary><b>344</b><strong>17 visible changes on the street</strong><small>XMem</small></summary><p>The direct path served 47,513,771 of 47,798,743 tracked XMem accesses. Busy mappings accounted for the remaining 284,972.</p><p>The interval contained 46,885 draws and 15 new pipelines. The run ended at the process memory limit.</p></details>
+<details id="build-324"><summary><b>324</b><strong>20 changes in just under 70 seconds</strong><small>Madeira</small></summary><p>The selected interval averaged 0.286 FPS across 70,435 draws and 37 new pipelines. The system recorded a memory high-water termination.</p></details>
+<details id="build-258"><summary><b>258</b><strong>Headlights and subtitles</strong><small>Madeira</small></summary><p>The night street was visible for 17 changes in 58.98 s. The camera differs from the reference in 165.</p></details>
+<details id="build-191"><summary><b>191</b><strong>Reference interval for the opening scene</strong><small>FEX</small></summary><p>The process and guest clocks measured 42.76 s and 42.89 s across 11 visible changes. USB captures put the rate between 0.25313 and 0.25896 FPS.</p></details>
+<details id="build-179"><summary><b>179</b><strong>Seven visible changes</strong><small>XMem</small></summary><p>The capture range for frames 14940–14947 was 0.146–0.152 FPS. The run ended at the process memory limit.</p></details>
+<details id="build-178"><summary><b>178</b><strong>23 lists were still in progress at the signal</strong><small>Madeira</small></summary><p>The frame thread could resume before the entire batch finished. Build 179 then measured a new interval.</p><p>All 106 buffers in the control window completed before Metal reported an error on buffer 499. The next buffer waited 13.94 s to start on the GPU. Minimum sampled memory headroom was 37.06 MiB. No link between the Metal error and the memory termination has been established.</p></details>
 <details id="build-177"><summary><b>177</b><strong>Fewer preliminary reads, no clear frame rate gain</strong><small>Madeira</small></summary><p>Eight captures showed seven changes. The cutscene reached the credits, with parts of the image still dark. Four long waits ended when the same thread released semaphores. The operating system ended the run at the memory limit after frame 16431.</p></details>
 <details id="build-176"><summary><b>176</b><strong>Two long waits ended on the same semaphore</strong><small>Madeira</small></summary><p>Seven captures showed six changes in 41.09–42.67 seconds, with some dark areas. A separate four-step timing comparison shows the frame thread waiting for the same semaphore twice. The system ended the run at the process memory limit after frame 16358.</p></details>
 <details id="build-175"><summary><b>175</b><strong>Shorter list retrieval without a visible gain</strong><small>Madeira</small></summary><p>Four changes in the street scene took about 31 seconds. Steps 10–13 had fewer draws than 174. A 5.10-second gap before binding overlapped pipeline preparation. The wake-up source was not recorded. The process hit its memory limit.</p></details>

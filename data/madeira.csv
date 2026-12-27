@@ -736,3 +736,320 @@ build,device,window,metric,value,unit,scope
 178,iPad Pro M5,buffer_499,affected_encoders,40,encoders,Attribution unresolved
 178,iPad Pro M5,after_buffer_499,gpu_start_wait,13.94,s,Next buffer only
 178,iPad Pro M5,observed_run,minimum_available,37.06,MiB,Lowest sampled process headroom
+179,iPad Pro M5,periodic_task_samples,sampled_peak_phys,12075.2,MiB,Periodic process samples only. Higher peaks may occur between samples.
+179,iPad Pro M5,periodic_task_samples,minimum_available,212.8,MiB,Minimum headroom in periodic process samples
+179,iPad Pro M5,periodic_task_samples,samples,380,samples,Periodic task monitor
+179,iPad Pro M5,observed_run,jit_generations,163,changes,Recorded generation changes. Joined requests excluded.
+179,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_PERPROCESSLIMIT
+180,iPad Pro M5,periodic_task_samples,sampled_peak_phys,12074.56,MiB,Periodic process samples only. Higher peaks may occur between samples.
+180,iPad Pro M5,periodic_task_samples,minimum_available,213.44,MiB,Minimum headroom in periodic process samples
+180,iPad Pro M5,periodic_task_samples,samples,452,samples,Periodic task monitor
+180,iPad Pro M5,observed_run,jit_generations,184,changes,Recorded generation changes. Joined requests excluded.
+180,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_PERPROCESSLIMIT
+181,iPad Pro M5,periodic_task_samples,sampled_peak_phys,11809.19,MiB,Periodic process samples only. Higher peaks may occur between samples.
+181,iPad Pro M5,periodic_task_samples,minimum_available,478.81,MiB,Minimum headroom in periodic process samples
+181,iPad Pro M5,periodic_task_samples,samples,425,samples,Periodic task monitor
+181,iPad Pro M5,observed_run,jit_generations,185,changes,Recorded generation changes. Joined requests excluded.
+181,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_PERPROCESSLIMIT
+182,iPad Pro M5,periodic_task_samples,sampled_peak_phys,11981.36,MiB,Periodic process samples only. Higher peaks may occur between samples.
+182,iPad Pro M5,periodic_task_samples,minimum_available,306.64,MiB,Minimum headroom in periodic process samples
+182,iPad Pro M5,periodic_task_samples,samples,389,samples,Periodic task monitor
+182,iPad Pro M5,observed_run,jit_generations,60,changes,Recorded generation changes. Joined requests excluded.
+182,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_PERPROCESSLIMIT
+183,iPad Pro M5,periodic_task_samples,sampled_peak_phys,12212.84,MiB,Periodic process samples only. Higher peaks may occur between samples.
+183,iPad Pro M5,periodic_task_samples,minimum_available,75.16,MiB,Minimum headroom in periodic process samples
+183,iPad Pro M5,periodic_task_samples,samples,296,samples,Periodic task monitor
+183,iPad Pro M5,observed_run,jit_generations,68,changes,Recorded generation changes. Joined requests excluded.
+183,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_PERPROCESSLIMIT
+184,iPad Pro M5,periodic_task_samples,sampled_peak_phys,11868.86,MiB,Periodic process samples only. Higher peaks may occur between samples.
+184,iPad Pro M5,periodic_task_samples,minimum_available,419.11,MiB,Minimum headroom in periodic process samples
+184,iPad Pro M5,periodic_task_samples,samples,255,samples,Periodic task monitor
+184,iPad Pro M5,observed_run,jit_generations,41,changes,Recorded generation changes. Joined requests excluded.
+184,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_HIGHWATER
+185,iPad Pro M5,periodic_task_samples,sampled_peak_phys,12105.36,MiB,Periodic process samples only. Higher peaks may occur between samples.
+185,iPad Pro M5,periodic_task_samples,minimum_available,182.64,MiB,Minimum headroom in periodic process samples
+185,iPad Pro M5,periodic_task_samples,samples,297,samples,Periodic task monitor
+185,iPad Pro M5,observed_run,jit_generations,82,changes,Recorded generation changes. Joined requests excluded.
+185,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_PERPROCESSLIMIT
+186,iPad Pro M5,periodic_task_samples,sampled_peak_phys,12123.14,MiB,Periodic process samples only. Higher peaks may occur between samples.
+186,iPad Pro M5,periodic_task_samples,minimum_available,164.86,MiB,Minimum headroom in periodic process samples
+186,iPad Pro M5,periodic_task_samples,samples,381,samples,Periodic task monitor
+186,iPad Pro M5,observed_run,jit_generations,106,changes,Recorded generation changes. Joined requests excluded.
+186,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_PERPROCESSLIMIT
+187,iPad Pro M5,periodic_task_samples,sampled_peak_phys,12161.13,MiB,Periodic process samples only. Higher peaks may occur between samples.
+187,iPad Pro M5,periodic_task_samples,minimum_available,126.87,MiB,Minimum headroom in periodic process samples
+187,iPad Pro M5,periodic_task_samples,samples,311,samples,Periodic task monitor
+187,iPad Pro M5,observed_run,jit_generations,92,changes,Recorded generation changes. Joined requests excluded.
+187,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_PERPROCESSLIMIT
+188,iPad Pro M5,periodic_task_samples,sampled_peak_phys,11923.53,MiB,Periodic process samples only. Higher peaks may occur between samples.
+188,iPad Pro M5,periodic_task_samples,minimum_available,364.47,MiB,Minimum headroom in periodic process samples
+188,iPad Pro M5,periodic_task_samples,samples,297,samples,Periodic task monitor
+188,iPad Pro M5,observed_run,jit_generations,66,changes,Recorded generation changes. Joined requests excluded.
+188,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_PERPROCESSLIMIT
+189,iPad Pro M5,periodic_task_samples,sampled_peak_phys,12034.86,MiB,Periodic process samples only. Higher peaks may occur between samples.
+189,iPad Pro M5,periodic_task_samples,minimum_available,253.14,MiB,Minimum headroom in periodic process samples
+189,iPad Pro M5,periodic_task_samples,samples,313,samples,Periodic task monitor
+189,iPad Pro M5,observed_run,jit_generations,72,changes,Recorded generation changes. Joined requests excluded.
+189,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_PERPROCESSLIMIT
+190,iPad Pro M5,periodic_task_samples,sampled_peak_phys,11980.89,MiB,Periodic process samples only. Higher peaks may occur between samples.
+190,iPad Pro M5,periodic_task_samples,minimum_available,307.11,MiB,Minimum headroom in periodic process samples
+190,iPad Pro M5,periodic_task_samples,samples,303,samples,Periodic task monitor
+190,iPad Pro M5,observed_run,jit_generations,74,changes,Recorded generation changes. Joined requests excluded.
+190,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_HIGHWATER
+191,iPad Pro M5,periodic_task_samples,sampled_peak_phys,11979.89,MiB,Periodic process samples only. Higher peaks may occur between samples.
+191,iPad Pro M5,periodic_task_samples,minimum_available,308.11,MiB,Minimum headroom in periodic process samples
+191,iPad Pro M5,periodic_task_samples,samples,295,samples,Periodic task monitor
+191,iPad Pro M5,observed_run,jit_generations,42,changes,Recorded generation changes. Joined requests excluded.
+191,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_PERPROCESSLIMIT
+192,iPad Pro M5,periodic_task_samples,sampled_peak_phys,12154.0,MiB,Periodic process samples only. Higher peaks may occur between samples.
+192,iPad Pro M5,periodic_task_samples,minimum_available,134.0,MiB,Minimum headroom in periodic process samples
+192,iPad Pro M5,periodic_task_samples,samples,293,samples,Periodic task monitor
+192,iPad Pro M5,observed_run,jit_generations,52,changes,Recorded generation changes. Joined requests excluded.
+192,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_PERPROCESSLIMIT
+193,iPad Pro M5,periodic_task_samples,sampled_peak_phys,12126.45,MiB,Periodic process samples only. Higher peaks may occur between samples.
+193,iPad Pro M5,periodic_task_samples,minimum_available,161.53,MiB,Minimum headroom in periodic process samples
+193,iPad Pro M5,periodic_task_samples,samples,292,samples,Periodic task monitor
+193,iPad Pro M5,observed_run,jit_generations,45,changes,Recorded generation changes. Joined requests excluded.
+193,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_PERPROCESSLIMIT
+194,iPad Pro M5,periodic_task_samples,sampled_peak_phys,11986.8,MiB,Periodic process samples only. Higher peaks may occur between samples.
+194,iPad Pro M5,periodic_task_samples,minimum_available,301.2,MiB,Minimum headroom in periodic process samples
+194,iPad Pro M5,periodic_task_samples,samples,285,samples,Periodic task monitor
+194,iPad Pro M5,observed_run,jit_generations,52,changes,Recorded generation changes. Joined requests excluded.
+194,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_PERPROCESSLIMIT
+197,iPad Pro M5,periodic_task_samples,sampled_peak_phys,12067.53,MiB,Periodic process samples only. Higher peaks may occur between samples.
+197,iPad Pro M5,periodic_task_samples,minimum_available,220.47,MiB,Minimum headroom in periodic process samples
+197,iPad Pro M5,periodic_task_samples,samples,342,samples,Periodic task monitor
+197,iPad Pro M5,observed_run,jit_generations,40,changes,Recorded generation changes. Joined requests excluded.
+197,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_PERPROCESSLIMIT
+198,iPad Pro M5,periodic_task_samples,sampled_peak_phys,12074.66,MiB,Periodic process samples only. Higher peaks may occur between samples.
+198,iPad Pro M5,periodic_task_samples,minimum_available,213.34,MiB,Minimum headroom in periodic process samples
+198,iPad Pro M5,periodic_task_samples,samples,319,samples,Periodic task monitor
+198,iPad Pro M5,observed_run,jit_generations,25,changes,Recorded generation changes. Joined requests excluded.
+198,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_PERPROCESSLIMIT
+210,iPad Pro M5,periodic_task_samples,sampled_peak_phys,12206.5,MiB,Periodic process samples only. Higher peaks may occur between samples.
+210,iPad Pro M5,periodic_task_samples,minimum_available,81.5,MiB,Minimum headroom in periodic process samples
+210,iPad Pro M5,periodic_task_samples,samples,318,samples,Periodic task monitor
+210,iPad Pro M5,observed_run,jit_generations,348,changes,Recorded generation changes. Joined requests excluded.
+210,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_PERPROCESSLIMIT
+218,iPad Pro M5,periodic_task_samples,sampled_peak_phys,12093.92,MiB,Periodic process samples only. Higher peaks may occur between samples.
+218,iPad Pro M5,periodic_task_samples,minimum_available,194.08,MiB,Minimum headroom in periodic process samples
+218,iPad Pro M5,periodic_task_samples,samples,283,samples,Periodic task monitor
+218,iPad Pro M5,observed_run,jit_generations,72,changes,Recorded generation changes. Joined requests excluded.
+218,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_PERPROCESSLIMIT
+219,iPad Pro M5,periodic_task_samples,sampled_peak_phys,11909.66,MiB,Periodic process samples only. Higher peaks may occur between samples.
+219,iPad Pro M5,periodic_task_samples,minimum_available,378.34,MiB,Minimum headroom in periodic process samples
+219,iPad Pro M5,periodic_task_samples,samples,247,samples,Periodic task monitor
+219,iPad Pro M5,observed_run,jit_generations,27,changes,Recorded generation changes. Joined requests excluded.
+219,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_PERPROCESSLIMIT
+222,iPad Pro M5,periodic_task_samples,sampled_peak_phys,11985.63,MiB,Periodic process samples only. Higher peaks may occur between samples.
+222,iPad Pro M5,periodic_task_samples,minimum_available,302.36,MiB,Minimum headroom in periodic process samples
+222,iPad Pro M5,periodic_task_samples,samples,294,samples,Periodic task monitor
+222,iPad Pro M5,observed_run,jit_generations,45,changes,Recorded generation changes. Joined requests excluded.
+222,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_PERPROCESSLIMIT
+233,iPad Pro M5,periodic_task_samples,sampled_peak_phys,12040.67,MiB,Periodic process samples only. Higher peaks may occur between samples.
+233,iPad Pro M5,periodic_task_samples,minimum_available,247.33,MiB,Minimum headroom in periodic process samples
+233,iPad Pro M5,periodic_task_samples,samples,280,samples,Periodic task monitor
+233,iPad Pro M5,observed_run,jit_generations,38,changes,Recorded generation changes. Joined requests excluded.
+233,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_PERPROCESSLIMIT
+249,iPad Pro M5,periodic_task_samples,sampled_peak_phys,12137.53,MiB,Periodic process samples only. Higher peaks may occur between samples.
+249,iPad Pro M5,periodic_task_samples,minimum_available,150.47,MiB,Minimum headroom in periodic process samples
+249,iPad Pro M5,periodic_task_samples,samples,299,samples,Periodic task monitor
+249,iPad Pro M5,observed_run,jit_generations,96,changes,Recorded generation changes. Joined requests excluded.
+249,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_PERPROCESSLIMIT
+258,iPad Pro M5,periodic_task_samples,sampled_peak_phys,12203.67,MiB,Periodic process samples only. Higher peaks may occur between samples.
+258,iPad Pro M5,periodic_task_samples,minimum_available,84.33,MiB,Minimum headroom in periodic process samples
+258,iPad Pro M5,periodic_task_samples,samples,271,samples,Periodic task monitor
+258,iPad Pro M5,observed_run,jit_generations,95,changes,Recorded generation changes. Joined requests excluded.
+258,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_PERPROCESSLIMIT
+268,iPad Pro M5,periodic_task_samples,sampled_peak_phys,11987.14,MiB,Periodic process samples only. Higher peaks may occur between samples.
+268,iPad Pro M5,periodic_task_samples,minimum_available,300.86,MiB,Minimum headroom in periodic process samples
+268,iPad Pro M5,periodic_task_samples,samples,381,samples,Periodic task monitor
+268,iPad Pro M5,observed_run,jit_generations,135,changes,Recorded generation changes. Joined requests excluded.
+268,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_PERPROCESSLIMIT
+275,iPad Pro M5,periodic_task_samples,sampled_peak_phys,12180.27,MiB,Periodic process samples only. Higher peaks may occur between samples.
+275,iPad Pro M5,periodic_task_samples,minimum_available,107.72,MiB,Minimum headroom in periodic process samples
+275,iPad Pro M5,periodic_task_samples,samples,278,samples,Periodic task monitor
+275,iPad Pro M5,observed_run,jit_generations,95,changes,Recorded generation changes. Joined requests excluded.
+275,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_PERPROCESSLIMIT
+278,iPad Pro M5,periodic_task_samples,sampled_peak_phys,12234.92,MiB,Periodic process samples only. Higher peaks may occur between samples.
+278,iPad Pro M5,periodic_task_samples,minimum_available,53.08,MiB,Minimum headroom in periodic process samples
+278,iPad Pro M5,periodic_task_samples,samples,320,samples,Periodic task monitor
+278,iPad Pro M5,observed_run,jit_generations,86,changes,Recorded generation changes. Joined requests excluded.
+278,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_PERPROCESSLIMIT
+307,iPad Pro M5,periodic_task_samples,sampled_peak_phys,12185.7,MiB,Periodic process samples only. Higher peaks may occur between samples.
+307,iPad Pro M5,periodic_task_samples,minimum_available,102.3,MiB,Minimum headroom in periodic process samples
+307,iPad Pro M5,periodic_task_samples,samples,279,samples,Periodic task monitor
+307,iPad Pro M5,observed_run,jit_generations,113,changes,Recorded generation changes. Joined requests excluded.
+307,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_PERPROCESSLIMIT
+315,iPad Pro M5,periodic_task_samples,sampled_peak_phys,12192.27,MiB,Periodic process samples only. Higher peaks may occur between samples.
+315,iPad Pro M5,periodic_task_samples,minimum_available,95.73,MiB,Minimum headroom in periodic process samples
+315,iPad Pro M5,periodic_task_samples,samples,383,samples,Periodic task monitor
+315,iPad Pro M5,observed_run,jit_generations,164,changes,Recorded generation changes. Joined requests excluded.
+315,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_PERPROCESSLIMIT
+324,iPad Pro M5,periodic_task_samples,sampled_peak_phys,12141.67,MiB,Periodic process samples only. Higher peaks may occur between samples.
+324,iPad Pro M5,periodic_task_samples,minimum_available,146.31,MiB,Minimum headroom in periodic process samples
+324,iPad Pro M5,periodic_task_samples,samples,280,samples,Periodic task monitor
+324,iPad Pro M5,observed_run,jit_generations,78,changes,Recorded generation changes. Joined requests excluded.
+324,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_HIGHWATER
+340,iPad Pro M5,periodic_task_samples,sampled_peak_phys,12132.56,MiB,Periodic process samples only. Higher peaks may occur between samples.
+340,iPad Pro M5,periodic_task_samples,minimum_available,155.44,MiB,Minimum headroom in periodic process samples
+340,iPad Pro M5,periodic_task_samples,samples,303,samples,Periodic task monitor
+340,iPad Pro M5,observed_run,jit_generations,90,changes,Recorded generation changes. Joined requests excluded.
+340,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_PERPROCESSLIMIT
+344,iPad Pro M5,periodic_task_samples,sampled_peak_phys,12173.24,MiB,Periodic process samples only. Higher peaks may occur between samples.
+344,iPad Pro M5,periodic_task_samples,minimum_available,114.76,MiB,Minimum headroom in periodic process samples
+344,iPad Pro M5,periodic_task_samples,samples,323,samples,Periodic task monitor
+344,iPad Pro M5,observed_run,jit_generations,99,changes,Recorded generation changes. Joined requests excluded.
+344,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_PERPROCESSLIMIT
+344,iPad Pro M5,fast_task_samples,sampled_peak_phys,12858639112,bytes,Peak of fast stream
+344,iPad Pro M5,fast_task_samples,available_at_peak,26262776,bytes,At sampled peak only
+344,iPad Pro M5,fast_task_samples,last_sample_phys,12833932160,bytes,Last fast sample
+344,iPad Pro M5,fast_task_samples,last_sample_room,50969728,bytes,Last fast sample
+344,iPad Pro M5,fast_task_samples,samples,1871,samples,One fast stream per run
+344,iPad Pro M5,fast_task_samples,last_to_launchd,128338,us,Gap from the last sample to the termination record
+344,iPad Pro M5,xmem_counted_subset,direct_requests,47798743,operations,Covered operations only. Not a count of all memory accesses.
+344,iPad Pro M5,xmem_counted_subset,direct_reads,11124700,operations,Covered operations only. Not a count of all memory accesses.
+344,iPad Pro M5,xmem_counted_subset,direct_writes,36389071,operations,Covered operations only. Not a count of all memory accesses.
+344,iPad Pro M5,xmem_counted_subset,busy_fallback,284972,operations,Covered operations only. Not a count of all memory accesses.
+355,iPad Pro M5,periodic_task_samples,sampled_peak_phys,12140.55,MiB,Periodic process samples only. Higher peaks may occur between samples.
+355,iPad Pro M5,periodic_task_samples,minimum_available,147.45,MiB,Minimum headroom in periodic process samples
+355,iPad Pro M5,periodic_task_samples,samples,341,samples,Periodic task monitor
+355,iPad Pro M5,observed_run,jit_generations,98,changes,Recorded generation changes. Joined requests excluded.
+355,iPad Pro M5,termination,jetsam,1,event,JETSAM_REASON_MEMORY_PERPROCESSLIMIT
+355,iPad Pro M5,fast_task_samples,sampled_peak_phys,12883116832,bytes,Peak of fast stream
+355,iPad Pro M5,fast_task_samples,available_at_peak,1785056,bytes,At sampled peak only
+355,iPad Pro M5,fast_task_samples,last_sample_phys,12883116832,bytes,Last fast sample
+355,iPad Pro M5,fast_task_samples,last_sample_room,1785056,bytes,Last fast sample
+355,iPad Pro M5,fast_task_samples,samples,1859,samples,One fast stream per run
+355,iPad Pro M5,fast_task_samples,last_to_launchd,115611,us,Gap from the last sample to the termination record
+355,iPad Pro M5,xmem_counted_subset,direct_requests,47912568,operations,Covered operations only. Not a count of all memory accesses.
+355,iPad Pro M5,xmem_counted_subset,direct_reads,10880150,operations,Covered operations only. Not a count of all memory accesses.
+355,iPad Pro M5,xmem_counted_subset,direct_writes,36763662,operations,Covered operations only. Not a count of all memory accesses.
+355,iPad Pro M5,xmem_counted_subset,busy_fallback,268756,operations,Covered operations only. Not a count of all memory accesses.
+191,iPad Pro M5,11923-11934,visible_changes,11,changes,Adjacent captured images verified for this interval
+191,iPad Pro M5,11923-11934,process_time,42759336750,ns,Process clock
+191,iPad Pro M5,11923-11934,guest_time,42885720000,ns,Guest clock
+191,iPad Pro M5,11923-11934,draws,51027,draws,Guest summary covering this interval
+191,iPad Pro M5,11923-11934,skipped,0,draws,Reported skips in this interval
+191,iPad Pro M5,11923-11934,new_pipelines,31,PSOs,New work recorded during this interval
+191,iPad Pro M5,11923-11934,visible_rate_low,0.253129,Hz,USB capture timing lower bound
+191,iPad Pro M5,11923-11934,visible_rate_high,0.25896,Hz,USB capture timing upper bound
+191,iPad Pro M5,11923-11934,visible_rate_process,0.25725376,Hz,Visible changes divided by process duration
+191,iPad Pro M5,11923-11934,visible_rate_guest,0.25649564,Hz,Visible changes divided by guest duration
+191,iPad Pro M5,11923-11934,slowest_rolling_eight_lower,0.2427825,Hz,Min USB lower bound across eight consecutive transitions
+192,iPad Pro M5,11912-11928,visible_changes,16,changes,Adjacent captured images verified for this interval
+192,iPad Pro M5,11912-11928,process_time,74580021042,ns,Process clock
+192,iPad Pro M5,11912-11928,guest_time,74383183000,ns,Guest clock
+192,iPad Pro M5,11912-11928,draws,74492,draws,Guest summary covering this interval
+192,iPad Pro M5,11912-11928,skipped,0,draws,Reported skips in this interval
+192,iPad Pro M5,11912-11928,new_pipelines,46,PSOs,New work recorded during this interval
+192,iPad Pro M5,11912-11928,visible_rate_low,0.213442,Hz,USB capture timing lower bound
+192,iPad Pro M5,11912-11928,visible_rate_high,0.218218,Hz,USB capture timing upper bound
+192,iPad Pro M5,11912-11928,visible_rate_process,0.21453467,Hz,Visible changes divided by process duration
+192,iPad Pro M5,11912-11928,visible_rate_guest,0.21510238,Hz,Visible changes divided by guest duration
+194,iPad Pro M5,11642-11654,visible_changes,12,changes,Adjacent captured images verified for this interval
+194,iPad Pro M5,11642-11654,process_time,60874184041,ns,Process clock
+194,iPad Pro M5,11642-11654,guest_time,60648721000,ns,Guest clock
+194,iPad Pro M5,11642-11654,draws,51028,draws,Guest summary covering this interval
+194,iPad Pro M5,11642-11654,skipped,0,draws,Reported skips in this interval
+194,iPad Pro M5,11642-11654,new_pipelines,37,PSOs,New work recorded during this interval
+194,iPad Pro M5,11642-11654,visible_rate_low,0.196028,Hz,USB capture timing lower bound
+194,iPad Pro M5,11642-11654,visible_rate_high,0.200964,Hz,USB capture timing upper bound
+194,iPad Pro M5,11642-11654,visible_rate_process,0.1971279,Hz,Visible changes divided by process duration
+194,iPad Pro M5,11642-11654,visible_rate_guest,0.19786073,Hz,Visible changes divided by guest duration
+210,iPad Pro M5,11224-11234,visible_changes,10,changes,Adjacent captured images verified for this interval
+210,iPad Pro M5,11224-11234,process_time,60205497209,ns,Process clock
+210,iPad Pro M5,11224-11234,guest_time,60220809000,ns,Guest clock
+210,iPad Pro M5,11224-11234,draws,42667,draws,Guest summary covering this interval
+210,iPad Pro M5,11224-11234,skipped,0,draws,Reported skips in this interval
+210,iPad Pro M5,11224-11234,new_pipelines,37,PSOs,New work recorded during this interval
+210,iPad Pro M5,11224-11234,visible_rate_low,0.16136,Hz,USB capture timing lower bound
+210,iPad Pro M5,11224-11234,visible_rate_high,0.166492,Hz,USB capture timing upper bound
+210,iPad Pro M5,11224-11234,visible_rate_process,0.16609779,Hz,Visible changes divided by process duration
+210,iPad Pro M5,11224-11234,visible_rate_guest,0.16605556,Hz,Visible changes divided by guest duration
+258,iPad Pro M5,10841-10858,visible_changes,17,changes,Adjacent captured images verified for this interval
+258,iPad Pro M5,10841-10858,process_time,58978709584,ns,Process clock
+258,iPad Pro M5,10841-10858,guest_time,59008405000,ns,Guest clock
+258,iPad Pro M5,10841-10858,draws,67391,draws,Guest summary covering this interval
+258,iPad Pro M5,10841-10858,skipped,0,draws,Reported skips in this interval
+258,iPad Pro M5,10841-10858,new_pipelines,27,PSOs,New work recorded during this interval
+258,iPad Pro M5,10841-10858,visible_rate_low,0.284005,Hz,USB capture timing lower bound
+258,iPad Pro M5,10841-10858,visible_rate_high,0.29003,Hz,USB capture timing upper bound
+258,iPad Pro M5,10841-10858,visible_rate_process,0.28823961,Hz,Visible changes divided by process duration
+258,iPad Pro M5,10841-10858,visible_rate_guest,0.28809455,Hz,Visible changes divided by guest duration
+278,iPad Pro M5,11703-11715,visible_changes,12,changes,Adjacent captured images verified for this interval
+278,iPad Pro M5,11703-11715,process_time,44141291042,ns,Process clock
+278,iPad Pro M5,11703-11715,guest_time,44218885000,ns,Guest clock
+278,iPad Pro M5,11703-11715,draws,37514,draws,Guest summary covering this interval
+278,iPad Pro M5,11703-11715,skipped,0,draws,Reported skips in this interval
+278,iPad Pro M5,11703-11715,new_pipelines,11,PSOs,New work recorded during this interval
+278,iPad Pro M5,11703-11715,visible_rate_low,0.264117,Hz,USB capture timing lower bound
+278,iPad Pro M5,11703-11715,visible_rate_high,0.273929,Hz,USB capture timing upper bound
+278,iPad Pro M5,11703-11715,visible_rate_process,0.27185431,Hz,Visible changes divided by process duration
+278,iPad Pro M5,11703-11715,visible_rate_guest,0.27137726,Hz,Visible changes divided by guest duration
+307,iPad Pro M5,10903-10912,visible_changes,9,changes,Adjacent captured images verified for this interval
+307,iPad Pro M5,10903-10912,process_time,40375200792,ns,Process clock
+307,iPad Pro M5,10903-10912,guest_time,40377423000,ns,Guest clock
+307,iPad Pro M5,10903-10912,draws,43250,draws,Guest summary covering this interval
+307,iPad Pro M5,10903-10912,skipped,0,draws,Reported skips in this interval
+307,iPad Pro M5,10903-10912,new_pipelines,20,PSOs,New work recorded during this interval
+307,iPad Pro M5,10903-10912,visible_rate_low,0.214699,Hz,USB capture timing lower bound
+307,iPad Pro M5,10903-10912,visible_rate_high,0.223405,Hz,USB capture timing upper bound
+307,iPad Pro M5,10903-10912,visible_rate_process,0.22290911,Hz,Visible changes divided by process duration
+307,iPad Pro M5,10903-10912,visible_rate_guest,0.22289684,Hz,Visible changes divided by guest duration
+324,iPad Pro M5,10353-10373,visible_changes,20,changes,Adjacent captured images verified for this interval
+324,iPad Pro M5,10353-10373,process_time,69878392334,ns,Process clock
+324,iPad Pro M5,10353-10373,guest_time,69930011000,ns,Guest clock
+324,iPad Pro M5,10353-10373,draws,70435,draws,Guest summary covering this interval
+324,iPad Pro M5,10353-10373,skipped,0,draws,Reported skips in this interval
+324,iPad Pro M5,10353-10373,new_pipelines,37,PSOs,New work recorded during this interval
+324,iPad Pro M5,10353-10373,visible_rate_low,0.283916,Hz,USB capture timing lower bound
+324,iPad Pro M5,10353-10373,visible_rate_high,0.288601,Hz,USB capture timing upper bound
+324,iPad Pro M5,10353-10373,visible_rate_process,0.28621151,Hz,Visible changes divided by process duration
+324,iPad Pro M5,10353-10373,visible_rate_guest,0.28600024,Hz,Visible changes divided by guest duration
+340,iPad Pro M5,10268-10279,visible_changes,11,changes,Adjacent captured images verified for this interval
+340,iPad Pro M5,10268-10279,process_time,42948599917,ns,Process clock
+340,iPad Pro M5,10268-10279,guest_time,42952328000,ns,Guest clock
+340,iPad Pro M5,10268-10279,draws,46183,draws,Guest summary covering this interval
+340,iPad Pro M5,10268-10279,skipped,0,draws,Reported skips in this interval
+340,iPad Pro M5,10268-10279,new_pipelines,23,PSOs,New work recorded during this interval
+340,iPad Pro M5,10268-10279,visible_rate_low,0.248913,Hz,USB capture timing lower bound
+340,iPad Pro M5,10268-10279,visible_rate_high,0.257273,Hz,USB capture timing upper bound
+340,iPad Pro M5,10268-10279,visible_rate_process,0.25612011,Hz,Visible changes divided by process duration
+340,iPad Pro M5,10268-10279,visible_rate_guest,0.25609788,Hz,Visible changes divided by guest duration
+344,iPad Pro M5,11113-11130,visible_changes,17,changes,Adjacent captured images verified for this interval
+344,iPad Pro M5,11113-11130,process_time,60746736334,ns,Process clock
+344,iPad Pro M5,11113-11130,guest_time,60801446000,ns,Guest clock
+344,iPad Pro M5,11113-11130,draws,46885,draws,Guest summary covering this interval
+344,iPad Pro M5,11113-11130,skipped,0,draws,Reported skips in this interval
+344,iPad Pro M5,11113-11130,new_pipelines,15,PSOs,New work recorded during this interval
+344,iPad Pro M5,11113-11130,visible_rate_low,0.277462,Hz,USB capture timing lower bound
+344,iPad Pro M5,11113-11130,visible_rate_high,0.281561,Hz,USB capture timing upper bound
+344,iPad Pro M5,11113-11130,visible_rate_process,0.27985043,Hz,Visible changes divided by process duration
+344,iPad Pro M5,11113-11130,visible_rate_guest,0.27959861,Hz,Visible changes divided by guest duration
+344,iPad Pro M5,11113-11130,slowest_rolling_eight_lower,0.2461516,Hz,Min USB lower bound across eight consecutive transitions
+355,iPad Pro M5,12189-12202,visible_changes,13,changes,Adjacent captured images verified for this interval
+355,iPad Pro M5,12189-12202,process_time,51314746375,ns,Process clock
+355,iPad Pro M5,12189-12202,guest_time,51298927000,ns,Guest clock
+355,iPad Pro M5,12189-12202,draws,40683,draws,Guest summary covering this interval
+355,iPad Pro M5,12189-12202,skipped,0,draws,Reported skips in this interval
+355,iPad Pro M5,12189-12202,new_pipelines,13,PSOs,New work recorded during this interval
+355,iPad Pro M5,12189-12202,visible_rate_low,0.252121,Hz,USB capture timing lower bound
+355,iPad Pro M5,12189-12202,visible_rate_high,0.255494,Hz,USB capture timing upper bound
+355,iPad Pro M5,12189-12202,visible_rate_process,0.25333848,Hz,Visible changes divided by process duration
+355,iPad Pro M5,12189-12202,visible_rate_guest,0.25341661,Hz,Visible changes divided by guest duration
+355,iPad Pro M5,12189-12202,slowest_rolling_eight_lower,0.2219529,Hz,Min USB lower bound across eight consecutive transitions
+355,iPad Pro M5,12189-12202,changed_generations,30,changes,Changes within the chosen window
+355,iPad Pro M5,12189-12202,joined_generation_requests,51,requests,Excluded from changes
+355,iPad Pro M5,12189-12202,below_reuse_headroom,26,changes,Under 768 MiB even with a free 128 MiB slot
+355,iPad Pro M5,12146-12193,primary_file_calls,2534640,calls,Measured subset. Overlapping worker times.
+355,iPad Pro M5,12146-12193,compared_equal,342697,calls,File still read on every call
+355,iPad Pro M5,12146-12193,mean_lookup,71.7,us,Elapsed on the calling worker including scheduling
+355,iPad Pro M5,12146-12193,mean_file_call,53.7,us,Nested inside mean lookup. Not physical storage latency.
+355,iPad Pro M5,12194-12196,no_new_pso_process,9.373,s,Two changes. No logged new pipelines.
+355,iPad Pro M5,12197-12199,no_new_pso_process,8.483,s,Two changes. No logged new pipelines.
+355,iPad Pro M5,guest_scene_records,draws,207484,draws,69 guest records. Wider than the visible window.
+355,iPad Pro M5,guest_scene_records,skipped,0,draws,Recorded skips. Late imagery remains incomplete.
+355,iPad Pro M5,gpu_completion_records,recorded,1536,records,Reported callbacks including 36 after the closed interval
+355,iPad Pro M5,gpu_completion_records,closed,1500,records,Closed through frame 12204
+355,iPad Pro M5,gpu_completion_records,pending,1,buffers,Outstanding at end of observation

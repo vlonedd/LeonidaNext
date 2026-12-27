@@ -2,17 +2,19 @@
 
 # LeonidaNext — GTA 6 on iPad Pro M5
 
-**Build 178 · 25 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
+**Build 355 · 27 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
 
-**The opening 3D cutscene runs on iPad Pro M5.** Build 178 showed the car interior, then a character and a car on the street. iPadOS ended the run at the process memory limit. Player control in the game world remains unconfirmed.
+**The opening 3D cutscene runs on iPad Pro M5.** Build 355 showed a character, a car, a lit façade and subtitles. Parts of the background disappeared later. iPadOS ended the run at the process memory limit. Player control in the game world remains unconfirmed.
 
-| Latest capture-based rate · 177 | Thread trace · 178 | Next target |
-| :--- | :--- | :--- |
-| **0.137–0.140 FPS** across 7 visible changes | **17 of 17** long waits ended on a signal from the same thread | **0.25 FPS** · 4 s per frame with build 165 visuals |
+| Build | Visible changes | Process time | Process FPS | USB range |
+| :--- | ---: | ---: | ---: | ---: |
+| 191 · reference | 11 | 42.759 s | 0.25725 | 0.25313–0.25896 |
+| 344 | 17 | 60.747 s | 0.27985 | 0.27746–0.28156 |
+| **355** | **13** | **51.315 s** | **0.25334** | **0.25212–0.25549** |
 
-The frame thread waited **21.769 s** in total in build 178. Only **0.841 ms** elapsed between the release markers and the returns combined. We’re tracing what the other thread does before it signals. Build 179 tests reading adjacent descriptors in one request. A frame rate gain remains unconfirmed.
+Build 355 averaged **3.95 seconds per visible change**. The slowest eight-change window had a USB lower bound of **0.222 FPS**. Sustained 0.25 FPS with build 165 visuals and the 5 FPS target remain unverified. Camera angles and new pipeline counts vary across these runs.
 
-[Builds 171–177](#m5-171-177) · [Build 178 measurements and Metal error](docs/MEASUREMENTS.md#metal-178) · [CSV data](data/madeira.csv)
+[What changed after 178](docs/BUILDS.md#through-355) · [11 intervals and memory data](docs/MEASUREMENTS.md#metal-355) · [CSV data](data/madeira.csv)
 
 **Device captures · Build 157** — Select a frame to open the full image.
 

@@ -615,3 +615,58 @@ Four incremental heap passes touched 18,125 slots. The trial omitted 13,516 prel
 **Metal и память.** Все 106 командных буферов контрольного участка завершились до ошибки. Из 782 буферов за весь запуск Metal сообщил об ошибке `Internal` у буфера 499. Следующий буфер ждал начала работы GPU 13,94 с. В журнале отмечены 40 затронутых энкодеров, причину сбоя пока установить не удалось. Минимальный измеренный запас памяти составил 37,06 МиБ. iPadOS завершила процесс по индивидуальному лимиту памяти. Связь завершения с ошибкой Metal не установлена.
 
 [CSV](../data/madeira.csv)
+
+<a name="metal-355"></a>
+## 179–355 · Visible scene changes / Смены изображения
+
+A transition counts when adjacent captures show a changed scene. Process and guest FPS divide that count by their respective elapsed times. The USB range comes from capture timing uncertainty. One selected continuous interval per listed run is shown below. Camera angles, work per frame and pipeline creation vary. The rows do not isolate the effect of a single change.
+
+Переход учитывается, когда на соседних снимках меняется сама сцена. Для расчёта FPS число переходов делится на время процесса и гостевой среды по отдельности. Диапазон USB учитывает неопределённость времени снимков. Для каждой указанной сборки выбран один непрерывный участок. Различаются ракурсы, нагрузка и число новых конвейеров. По таблице нельзя выделить эффект отдельной правки.
+
+| Build | Frames | Changes | Process s | Guest s | Process FPS | Guest FPS | USB FPS | Draws | Skips | New PSO |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | --- | ---: | ---: | ---: |
+| 191 | 11923–11934 | 11 | 42.759337 | 42.885720 | 0.25725 | 0.25650 | 0.25313–0.25896 | 51027 | 0 | 31 |
+| 192 | 11912–11928 | 16 | 74.580021 | 74.383183 | 0.21453 | 0.21510 | 0.21344–0.21822 | 74492 | 0 | 46 |
+| 194 | 11642–11654 | 12 | 60.874184 | 60.648721 | 0.19713 | 0.19786 | 0.19603–0.20096 | 51028 | 0 | 37 |
+| 210 | 11224–11234 | 10 | 60.205497 | 60.220809 | 0.16610 | 0.16606 | 0.16136–0.16649 | 42667 | 0 | 37 |
+| 258 | 10841–10858 | 17 | 58.978710 | 59.008405 | 0.28824 | 0.28809 | 0.28401–0.29003 | 67391 | 0 | 27 |
+| 278 | 11703–11715 | 12 | 44.141291 | 44.218885 | 0.27185 | 0.27138 | 0.26412–0.27393 | 37514 | 0 | 11 |
+| 307 | 10903–10912 | 9 | 40.375201 | 40.377423 | 0.22291 | 0.22290 | 0.21470–0.22340 | 43250 | 0 | 20 |
+| 324 | 10353–10373 | 20 | 69.878392 | 69.930011 | 0.28621 | 0.28600 | 0.28392–0.28860 | 70435 | 0 | 37 |
+| 340 | 10268–10279 | 11 | 42.948600 | 42.952328 | 0.25612 | 0.25610 | 0.24891–0.25727 | 46183 | 0 | 23 |
+| 344 | 11113–11130 | 17 | 60.746736 | 60.801446 | 0.27985 | 0.27960 | 0.27746–0.28156 | 46885 | 0 | 15 |
+| 355 | 12189–12202 | 13 | 51.314746 | 51.298927 | 0.25334 | 0.25342 | 0.25212–0.25549 | 40683 | 0 | 13 |
+
+### 355 · Image and timing / Изображение и время
+
+Frame 12148 shows the character, car and lit façade. A subtitle is visible at 12150. Parts of the environment are missing at 12203 and 12205–12207. Those views fall outside the selected interval. Across 69 guest summaries, the run recorded 207,484 draws and zero reported skips. The GPU trace contains 1,500 completions through issue frame 12204, another 36 records and one pending buffer. No GPU error was observed in the returned records. Visual parity with 165 across the scene remains open.
+
+На 12148 видны героиня, автомобиль и освещённый фасад. На 12150 виден субтитр. На 12203 и 12205–12207 часть окружения отсутствует. Эти ракурсы исключены из выбранного интервала. В 69 сводках гостя учтены 207 484 отрисовки без зарегистрированных пропусков. Подтверждены 1 500 завершений GPU до отправок кадра 12204 включительно. Есть ещё 36 записей и один незавершённый буфер. В полученных записях ошибок GPU не обнаружено. Совпадение с графикой 165 на всей сцене не доказано.
+
+Two pairs of transitions without logged pipeline creation still took 9.373 s at 12194–12196 and 8.483 s at 12197–12199 on the process clock. The lowest rolling eight-change USB bounds were 0.24278 FPS in 191, 0.24615 in 344 and 0.22195 in 355. Some shorter intervals disagree across clocks. Sustained 0.25 FPS remains unconfirmed.
+
+Даже без зарегистрированного создания конвейеров две пары переходов заняли 9,373 с на 12194–12196 и 8,483 с на 12197–12199 по часам процесса. Минимальные нижние границы USB на восьми сменах составили 0,24278 FPS в 191, 0,24615 в 344 и 0,22195 в 355. На части коротких отрезков часы расходятся. Устойчивые 0,25 FPS не подтверждены.
+
+### 355 · Memory and CPU / Память и CPU
+
+| Process measurements / Замеры процесса | 344 | 355 |
+| --- | ---: | ---: |
+| Periodic peak / Пик редких замеров, MiB | 12,173.24 | 12,140.55 |
+| Fast samples / Частые замеры | 1,871 | 1,859 |
+| Fast peak / Пик частых замеров, MiB | 12,262.95 | 12,286.30 |
+| Headroom at fast peak / Запас в момент пика, MiB | 25.05 | 1.70 |
+| Last sample to launchd / От последнего замера до launchd, ms | 128.338 | 115.611 |
+
+The last fast sample in 355 was also the highest. In 344 the peak preceded the last sample. Each series measures the same task on a different schedule. GPU allocations, resident bytes and compressed pages can overlap with the footprint. iPadOS reported a per-process limit in both runs.
+
+Последний частый замер в 355 оказался максимальным. В 344 пик был раньше. Оба ряда измеряют один процесс с разной частотой. Показатели GPU, резидентной и сжатой памяти могут пересекаться с расходом процесса. В обеих сборках iPadOS указала лимит процесса.
+
+In 355 the direct XMem path handled 47,643,812 of 47,912,568 counted accesses. A busy mapping sent 268,756 to the fallback. The 13-change interval included 30 JIT generation changes and 51 requests that joined an existing change. In 26 of the 30 changes, headroom fell below 768 MiB despite a free 128 MiB block.
+
+В 355 прямой путь XMem обработал 47 643 812 из 47 912 568 учтённых обращений. Для 268 756 сработал резервный путь из-за занятой области. За 13 смен изображения произошли 30 смен поколения JIT. Ещё 51 запрос присоединился к уже начатой смене. В 26 случаях из 30 запас был меньше 768 МиБ при свободном блоке 128 МиБ.
+
+The FEX sample at 12146–12193 covered 88.36% of the counter range. All 2,534,640 observed primary lookups read the cache file. On average, 53.7 of 71.7 µs elapsed inside the file call, including time the worker was descheduled. Overlapping worker times cannot be added to frame duration. Full-frame replay and an end-to-end gain from a different read path remain unverified.
+
+Выборка FEX на 12146–12193 покрыла 88,36% диапазона счётчика. Все 2 534 640 первичных поисков обращались к файлу кэша. В среднем 53,7 из 71,7 мкс прошли внутри файлового вызова с учётом вытеснения потока. Пересекающиеся интервалы рабочих потоков нельзя прибавлять ко времени кадра. Полное воспроизведение кадра и выигрыш от изменения пути чтения пока не подтверждены.
+
+[CSV](../data/madeira.csv) · [Build history / История сборок](BUILDS.md#through-355)
