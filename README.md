@@ -2,19 +2,22 @@
 
 # LeonidaNext — GTA 6 on iPad Pro M5
 
-**Build 355 · 27 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
+**Build 439 · 28 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
 
-**The opening 3D cutscene runs on iPad Pro M5.** Build 355 showed a character, a car, a lit façade and subtitles. Parts of the background disappeared later. iPadOS ended the run at the process memory limit. Player control in the game world remains unconfirmed.
+**Build 439 confirmed player movement and camera control on iPad Pro M5.** The player walked a few steps and turned the camera in a room with bunk beds. iPadOS ended the run at the **12,288 MiB** process limit before five minutes of control elapsed. Free roaming outdoors remains unverified.
 
-| Build | Visible changes | Process time | Process FPS | USB range |
-| :--- | ---: | ---: | ---: | ---: |
-| 191 · reference | 11 | 42.759 s | 0.25725 | 0.25313–0.25896 |
-| 344 | 17 | 60.747 s | 0.27985 | 0.27746–0.28156 |
-| **355** | **13** | **51.315 s** | **0.25334** | **0.25212–0.25549** |
+### Measurements on iPad Pro M5
 
-Build 355 averaged **3.95 seconds per visible change**. The slowest eight-change window had a USB lower bound of **0.222 FPS**. Sustained 0.25 FPS with build 165 visuals and the 5 FPS target remain unverified. Camera angles and new pipeline counts vary across these runs.
+| Build | Frames | Changes | Time, s | FPS | Check |
+| --- | --- | ---: | ---: | ---: | --- |
+| 430 | 10962–10984 | 22 | 28.817 | 0.763 | Car dialogue, USB 0.753–0.779 FPS |
+| 436 | 9635–9646 | 11 | 11.69 | 0.941 | USB lower bound 0.922 FPS |
+| 439 | 9503–9506 | 3 | — | 0.79 | First short sample |
+| 439 | 9516–9523 | 7 | — | 0.76 | Second short sample |
 
-[What changed after 178](docs/BUILDS.md#through-355) · [11 intervals and memory data](docs/MEASUREMENTS.md#metal-355) · [CSV data](data/madeira.csv)
+Build 436 reached **0.941 FPS** over 11.69 seconds. The two samples from 439 cover different parts of the 3D scene. We did not measure a separate frame rate during player input. The next test is five minutes of uninterrupted control.
+
+[Build history](docs/BUILDS.md#through-439) · [Measurements and limits](docs/MEASUREMENTS.md#metal-439) · [CSV data](data/madeira.csv)
 
 **Device captures · Build 157** — Select a frame to open the full image.
 
@@ -149,7 +152,7 @@ The last task ledger sample in 165 was 12,254.05 MiB. The system termination rep
 
 ## 24 December 2026 · Builds 161 and 162
 
-**Build 162 rendered the opening cutscene on iPad Pro M5. The car and city came into view, then the picture barely moved during a long loading stall.** The game ended with a guest exception. Lighting and missing objects are still visible problems. Player control in the world remains unconfirmed.
+**Build 162 rendered the opening cutscene on iPad Pro M5. The car and city came into view, then the picture barely moved during a long loading stall.** The game ended with a guest exception. Lighting and missing objects are still visible problems. This build did not confirm player control.
 
 Build 161 reached the storage checkpoint in 392.83 s. A dark rectangle covered part of the city view. iPadOS later stopped the app at its memory limit. The monitor saw 190,882 completed storage requests. File-backed memory and GPU allocations can overlap in the process totals.
 
@@ -159,7 +162,7 @@ All 118,193 inspected audio blocks matched immediately after copying into the ri
 
 ## 24 December 2026 · Build 160
 
-On iPad Pro M5, **build 160 rendered the opening cutscene of GTA VI locally and reached the credits**. The character, car and building are visible. Two frame intervals by the car averaged **15.15 seconds per frame**. Lighting flickers and parts of the scene disappear when the camera moves. Player control remains unconfirmed.
+On iPad Pro M5, **build 160 rendered the opening cutscene of GTA VI locally and reached the credits**. The character, car and building are visible. Two frame intervals by the car averaged **15.15 seconds per frame**. Lighting flickers and parts of the scene disappear when the camera moves. This build did not confirm player control.
 
 - **Frames.** The game log recorded two frame intervals by the red car in 30.30 s. Capture timing gave 0.065–0.072 FPS. A separate sample without new pipeline compilation took 37.59 s for three intervals (about 0.080 FPS).
 - **Graphics.** All 1,940 recorded compute skips occurred while binding an unavailable ray tracing acceleration structure. Before the scene began, the compiler rejected `Load4` in the position copy shader and VODKA disabled construction of those structures. A fix passed a standalone test but was disabled in the game run. Its effect on lighting remains unverified.
@@ -184,7 +187,7 @@ In 39 heavy frame intervals across builds 157–159, the submitting thread spent
 
 **For the first time in our Madeira runs, a character and the street are visible together.** The camera moves to the driver. After the credits, two silhouettes appear against the sky. The iPad Pro M5 rendered all three views locally.
 
-**About 14 seconds per frame (0.071 FPS)** in the sequence by the car. We matched four captures to the log across three consecutive intervals without new pipeline compilation. Player control remains unverified.
+**About 14 seconds per frame (0.071 FPS)** in the sequence by the car. We matched four captures to the log across three consecutive intervals without new pipeline compilation. This build did not confirm player control.
 
 **iPadOS ended the run at the per-process memory limit.** The last DirectStorage snapshot showed 149,893 completed requests, up from 128,908 in 154. The highest recorded process footprint was 12,270.44 MiB. One 17 MiB output took 191.67 s to decompress while the scene continued to render.
 

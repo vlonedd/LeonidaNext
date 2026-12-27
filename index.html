@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GTA 6 on iPad Pro M5 — LeonidaNext</title>
-<meta name="description" content="Build 355 on iPad Pro M5 showed 13 scene changes in 51.31 seconds. Parts of the street disappeared before iPadOS ended the run at the memory limit.">
+<meta name="description" content="Build 439 on iPad Pro M5 confirmed walking and camera control indoors. iPadOS ended the run at the 12,288 MiB process limit.">
 <meta name="theme-color" content="#100c17">
 <link rel="icon" href="assets/mark.svg">
 <link rel="canonical" href="https://vlonedd.github.io/LeonidaNext/">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="ru" href="https://vlonedd.github.io/LeonidaNext/ru/">
 <link rel="alternate" hreflang="x-default" href="https://vlonedd.github.io/LeonidaNext/">
 <meta property="og:title" content="GTA 6 on iPad Pro M5 — LeonidaNext">
-<meta property="og:description" content="Build 355 on iPad Pro M5 showed 13 scene changes in 51.31 seconds. Parts of the street disappeared before iPadOS ended the run at the memory limit.">
+<meta property="og:description" content="Build 439 on iPad Pro M5 confirmed walking and camera control indoors. iPadOS ended the run at the 12,288 MiB process limit.">
 <meta property="og:url" content="https://vlonedd.github.io/LeonidaNext/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://vlonedd.github.io/LeonidaNext/assets/captures/157-scene.webp">
@@ -33,10 +33,10 @@
 <main>
 <div class="hero"><div class="wrap lead">
 <div class="intro">
-<div class="edition"><b>Build 355</b> 27 Dec 2026</div>
+<div class="edition"><b>Build 439</b> 28 Dec 2026</div>
 <h1>GTA 6 <br><em>on iPad</em></h1>
-<p>In the opening 3D cutscene, build 355 showed a character beside a car, a lit façade and subtitles. Parts of the background disappeared later. iPadOS ended the run at the memory limit.</p>
-<p class="status">Player control remains unconfirmed. No playable release.</p>
+<p>Build 439 on iPad Pro M5 confirmed walking and camera control indoors. iPadOS ended the run at the 12,288 MiB process limit.</p>
+<p class="status">Outdoor free roaming remains unverified. No playable release.</p>
 <div class="actions"><a href="#latest" class="primary">See what changed <span>↓</span></a><a href="#compare">Before &amp; after <span>→</span></a></div>
 </div>
 <figure class="viewer">
@@ -48,14 +48,14 @@
 <section class="wrap" id="latest">
 <div class="headline"><h2>Recent builds</h2><a href="#builds">Build log ↓</a></div>
 <div class="recent">
-<article><div class="buildno"><b>355</b><small>Latest on M5</small></div>
-<h3>13 changes in 51.31 seconds</h3><p>Build 355 averaged 0.253 FPS. The last fast memory sample left 1.70 MiB of headroom.</p><a href="#build-355">Read the result <span>↘</span></a></article>
-<article><div class="buildno"><b>344</b><small>Earlier run</small></div>
-<h3>17 changes in 60.75 seconds</h3><p>The process clock gave 0.280 FPS. Parts of the street disappeared in later views.</p><a href="#build-344">Read the result <span>↘</span></a></article>
-<article><div class="buildno"><b>191</b><small>Reference</small></div>
-<h3>11 changes in 42.76 seconds</h3><p>The reference interval averaged 0.257 FPS. Scene angles and new pipeline counts vary across runs.</p><a href="#build-191">Read the result <span>↘</span></a></article>
+<article><div class="buildno"><b>439</b><small>FAUST-001</small></div>
+<h3>First player input</h3><p>The player walked and turned the camera indoors. Jetsam ended the run before five minutes of control.</p><a href="#build-439">Read the result <span>↘</span></a></article>
+<article><div class="buildno"><b>436</b><small>XMem</small></div>
+<h3>11 changes in 11.69 seconds</h3><p>The car dialogue reached 0.941 FPS. The log recorded 36,794 draws and no skips in this interval.</p><a href="#build-436">Read the result <span>↘</span></a></article>
+<article><div class="buildno"><b>430</b><small>FEX</small></div>
+<h3>22 changes in 28.82 seconds</h3><p>The car dialogue ran at 0.763 FPS. FEX kept the same generation throughout the interval.</p><a href="#build-430">Read the result <span>↘</span></a></article>
 </div>
-<div class="finding"><small>Frame time</small><p>A visible change took <b>3.95 s</b> on average in build 355. The 5 FPS target requires <b>0.20 s</b>. Even two changes without new pipelines took 8.48 s.</p><a href="#performance">See the measurements ↓</a></div>
+<div class="finding"><small>Texture memory</small><p>The <b>256 px</b> filter matched <b>zero textures</b> in 439. Process memory grew by 240.52 MiB in the last half second.</p><a href="#performance">See measurements ↓</a></div>
 </section>
 <section class="wrap comparison" id="compare" aria-labelledby="compare-title">
 <div class="comparison-copy">
@@ -97,7 +97,7 @@
 <img src="assets/captures/157-city.webp" width="2048" height="1411" alt="Build 157. Pink credits over the night skyline with lit windows and a dark foreground."><span aria-hidden="true">⤢</span></a>
 <figcaption><small>Madeira 157 · iPad Pro M5</small><h3>City lights</h3><p>The camera looks across the city. Windows are visible behind the credits, but the foreground is mostly black.</p>
 <a href="#compare">Compare with 154 ↑</a></figcaption></figure>
-<p class="timing"><strong>About 14 seconds per frame (0.071 FPS)</strong> in the sequence by the car. We matched four captures to the log across three consecutive intervals without new pipeline compilation. Player control remains unverified.</p></div>
+<p class="timing"><strong>About 14 seconds per frame (0.071 FPS)</strong> in the sequence by the car. We matched four captures to the log across three consecutive intervals without new pipeline compilation.</p></div>
 <div class="grid"><figure><a class="frame" href="assets/captures/136-exposure.webp" aria-label="Enlarge · First light">
 <img src="assets/captures/136-exposure.webp" width="2048" height="1411" alt="The frame is almost entirely white. The overlay is legible, but the scene is still hard to identify."><span aria-hidden="true">⤢</span></a>
 <figcaption><small>VODKA 136</small><h3>First light</h3><p>The frame is almost entirely white. The overlay is legible, but the scene is still hard to identify.</p></figcaption></figure><figure><a class="frame" href="assets/captures/136-horizon.webp" aria-label="Enlarge · The horizon">
@@ -114,6 +114,17 @@
 </section>
 <section id="performance" class="wrap">
 <div class="headline"><h2>Performance</h2><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/MEASUREMENTS.md">Methodology ↗</a></div>
+<h3>Recent samples · Process clock</h3>
+<div class="stats"><table><thead><tr><th scope="col">Build</th><th scope="col">Frames</th><th scope="col">Changes</th><th scope="col">FPS</th></tr></thead><tbody>
+<tr><th scope="row">439</th><td>9516–9523</td><td>7</td><td>0.76</td></tr>
+<tr><th scope="row">439</th><td>9503–9506</td><td>3</td><td>0.79</td></tr>
+<tr><th scope="row">436</th><td>9635–9646</td><td>11</td><td>0.941</td></tr>
+<tr><th scope="row">430</th><td>10962–10984</td><td>22</td><td>0.763</td></tr>
+<tr><th scope="row">424</th><td>10538–10546</td><td>8</td><td>0.243</td></tr>
+<tr><th scope="row">412</th><td>11061–11077</td><td>16</td><td>0.267</td></tr>
+<tr><th scope="row">405</th><td>—</td><td>17</td><td>0.225</td></tr>
+</tbody></table><p class="notes">The two short samples in 439 do not establish the rate during player input. USB timing ruled out a separate 1.003 FPS result. Scenes and workloads differ.</p></div>
+<h3>Earlier samples · Capture bounds</h3>
 <div class="stats" id="visible-rates"><table><thead><tr><th scope="col">Build</th><th scope="col">Changes</th><th scope="col">Visible FPS</th></tr></thead><tbody>
 <tr><th scope="row">355</th><td>13</td><td>0.25212–0.25549</td></tr>
 <tr><th scope="row">344</th><td>17</td><td>0.27746–0.28156</td></tr>
@@ -133,7 +144,7 @@
 <tr><th scope="row">173</th><td>6</td><td>0.140–0.146</td></tr>
 <tr><th scope="row">172</th><td>4</td><td>0.136–0.147</td></tr>
 <tr><th scope="row">171</th><td>4</td><td>0.123–0.131</td></tr>
-</tbody></table><p class="notes">The ranges reflect capture timing uncertainty. Camera angles and workloads varied. Two new pipelines appeared in steps 10–13 of build 178, so we excluded those steps from this warmed-up comparison. The next target is 0.25 FPS with build 165 visuals.</p></div>
+</tbody></table><p class="notes">The ranges reflect capture timing uncertainty. Camera angles and workloads varied. Two new pipelines appeared in steps 10–13 of build 178, so we excluded those steps from this warmed-up comparison.</p></div>
 <h3>Steps 10–13 from the game log</h3>
 <div class="stats"><table><thead><tr><th scope="col">iPad Pro M5</th><th scope="col">176</th><th scope="col">177</th></tr></thead><tbody><tr><th scope="row">Logged intervals</th><td>4</td><td>4</td></tr><tr><th scope="row">Rate from logs, FPS</th><td>0.133</td><td>0.145</td></tr><tr><th scope="row">Mean interval, s</th><td>7.54</td><td>6.87</td></tr><tr><th scope="row">Command lists per interval, s</th><td>4.62</td><td>3.87</td></tr><tr><th scope="row">Submission preparation per interval, s</th><td>1.48</td><td>0.72</td></tr><tr><th scope="row">Recorded draws in sample</th><td>12,251</td><td>13,610</td></tr><tr><th scope="row">Peak process memory, MiB</th><td>12,273.69</td><td>12,288.00</td></tr></tbody></table><p class="notes">Both columns use the guest log for steps 10–13. No new guest pipelines were recorded, but the draw counts differ. The seven visible changes in 177 span steps 10–16. Guest time exceeded the upper capture bound by 1.207 seconds. Peak memory uses the lifetime process ledger.</p></div>
 <details><summary>Earlier · builds 175–176</summary>
@@ -178,14 +189,22 @@
 <details><summary>Earlier results · 157–159</summary>
 <div class="stats"><table><thead><tr><th scope="col">iPad Pro M5</th><th scope="col">157</th><th scope="col">158</th><th scope="col">159</th></tr></thead><tbody><tr><th scope="row">Early loading¹</th><td>146.27 s</td><td>6.04 s</td><td>6.05 s</td></tr><tr><th scope="row">Scene FPS²</th><td>0.071</td><td>0.068</td><td>0.061</td></tr><tr><th scope="row">Peak memory (MiB)</th><td>12,270</td><td>12,224</td><td>12,149</td></tr><tr><th scope="row">Storage requests³</th><td>149,893</td><td>125,923</td><td>122,073</td></tr></tbody></table>
 <p class="notes">¹ First sample after 4,200 operations. ² Short samples by the car in 157 and 158, inside it in 159. The street in 159 measured 0.068 FPS. ³ Last observed DirectStorage completions.</p><p>iPadOS stopped all three runs at the process memory limit. Cache contents, camera angles and stopping points varied. The lower peak in 159 alone cannot establish memory savings.</p><a href="data/madeira.csv" download>Download measurements · CSV ↓</a></div></details>
-<p><a href="data/madeira.csv" download>Download data through 355 · CSV ↓</a></p>
+<p><a href="data/madeira.csv" download>Download data through 439 · CSV ↓</a></p>
 <div class="metrics"><div><small>170 · Capture check</small><h3>Six changes in 38.486 s</h3><p>Starting one frame earlier at 16138 gives 0.156 FPS. Captures put it between 0.152 and 0.160 FPS. Both samples end at frame 16144 in the same run.</p><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/MEASUREMENTS.md#metal-170">Compare samples ↗</a></div>
 <div><small>170 · Metal Residency</small><h3>768 ms across five changes</h3><p>Two Metal calls took 768 of the 778 ms spent on early copy queue signals. That accounts for 98.7% of signal time. The full sample lasted 31.89 seconds.</p><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/MEASUREMENTS.md#metal-170">How we measured it ↗</a></div></div>
 <p class="archive">Earlier runs · <a href="data/loading.csv" download>Loading 136–139 ↓</a> · <a href="data/scene.csv" download>Scene 139 ↓</a></p>
 </section>
 <section class="wrap" id="builds"><div class="headline"><h2>Build log</h2><a href="https://github.com/vlonedd/LeonidaNext/blob/main/docs/BUILDS.md">Full notes ↗</a></div>
 <div class="filters" hidden><button aria-pressed="true">All builds</button><button aria-pressed="false">VODKA</button><button aria-pressed="false">Madeira</button><button aria-pressed="false">MacBox</button><button aria-pressed="false">FEX</button><button aria-pressed="false">XMem</button></div>
-<details open data-latest id="build-355"><summary><b>355</b><strong>The lit street returns, then fades from view</strong><small>Madeira</small></summary><p>The 13-change interval contained 40,683 draws with no reported skips and 13 new pipelines. The slowest eight-change window had a USB lower bound of 0.222 FPS. The scene still falls short of steady 0.25 FPS with build 165 visuals.</p><p>Fast sampling measured a peak of 12,286.30 MiB. The system reported a per-process termination.</p></details>
+<details open data-latest id="build-439"><summary><b>439</b><strong>First player input</strong><small>Madeira</small></summary><p>The player walked and turned the camera indoors. Jetsam ended the run before five minutes of control.</p><p>The ground had gaps in the courtyard. The next target is five minutes of continuous control.</p></details>
+<details id="build-436"><summary><b>436</b><strong>11 changes in 11.69 seconds</strong><small>XMem</small></summary><p>The car dialogue reached 0.941 FPS. The log recorded 36,794 draws and no skips in this interval.</p></details>
+<details id="build-430"><summary><b>430</b><strong>22 changes in 28.82 seconds</strong><small>FEX</small></summary><p>The car dialogue ran at 0.763 FPS. FEX kept the same generation throughout the interval.</p></details>
+<details id="build-424"><summary><b>424</b><strong>GPU recovery and memory pressure</strong><small>Madeira</small></summary><p>GPU recovery preceded the memory termination by about 125 seconds. Eight changes took 32.90 seconds on the verified interval.</p></details>
+<details id="build-418"><summary><b>418</b><strong>An interior after the street</strong><small>Madeira</small></summary><p>The interior appeared after missing street geometry. Seven guest breakpoints were recorded.</p></details>
+<details id="build-412"><summary><b>412</b><strong>Six slow intervals</strong><small>FEX</small></summary><p>Six of 16 visible changes took more than four seconds each. The sample averaged 0.267 FPS.</p></details>
+<details id="build-405"><summary><b>405</b><strong>17 visible changes</strong><small>FEX</small></summary><p>The full sample averaged 0.225 FPS. Eleven transitions without recorded pipeline work averaged 0.241 FPS.</p></details>
+<details id="build-364"><summary><b>364</b><strong>Tracing a 10.64-second frame</strong><small>FEX</small></summary><p>The sender waited 9.22 seconds for a worker. FEX did not change generations during this interval.</p></details>
+<details id="build-355"><summary><b>355</b><strong>The lit street returns, then fades from view</strong><small>Madeira</small></summary><p>The 13-change interval contained 40,683 draws with no reported skips and 13 new pipelines. The slowest eight-change window had a USB lower bound of 0.222 FPS. The scene still falls short of steady 0.25 FPS with build 165 visuals.</p><p>Fast sampling measured a peak of 12,286.30 MiB. The system reported a per-process termination.</p></details>
 <details id="build-344"><summary><b>344</b><strong>17 visible changes on the street</strong><small>XMem</small></summary><p>The direct path served 47,513,771 of 47,798,743 tracked XMem accesses. Busy mappings accounted for the remaining 284,972.</p><p>The interval contained 46,885 draws and 15 new pipelines. The run ended at the process memory limit.</p></details>
 <details id="build-324"><summary><b>324</b><strong>20 changes in just under 70 seconds</strong><small>Madeira</small></summary><p>The selected interval averaged 0.286 FPS across 70,435 draws and 37 new pipelines. The system recorded a memory high-water termination.</p></details>
 <details id="build-258"><summary><b>258</b><strong>Headlights and subtitles</strong><small>Madeira</small></summary><p>The night street was visible for 17 changes in 58.98 s. The camera differs from the reference in 165.</p></details>

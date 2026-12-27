@@ -2,8 +2,10 @@
 
 # Build history · История сборок
 
-**Last documented checkpoint · 27 December 2026**  
+**Last documented checkpoint · 28 December 2026**  
 Selected runs on a physical iPad Pro M5. Build numbers cover both game runs and component tests. A later number may describe a different experiment.
+
+[Latest on M5 · Первое управление на M5](#through-439)
 
 ## 126–128 · Storage and memory
 
@@ -295,3 +297,23 @@ Build 178 restored the heap settings from 176. Frame 17138 showed the steering w
 | 355 | Thirteen changes in 51.31 s. The run reached the lit street, then lost background detail and ended at the memory limit. | Тринадцать смен за 51,31 с. После освещённой улицы пропала часть окружения, затем система завершила процесс по лимиту памяти. |
 
 [Frame timing, graphics, XMem and Jetsam / Время кадра, графика, XMem и Jetsam](MEASUREMENTS.md#metal-355)
+
+<a name="through-439"></a>
+## 364–439 · First player input / Первое управление
+
+| Build | Observation | Наблюдение |
+| --- | --- | --- |
+| 364 | The sender waited 9.22 seconds for a worker. FEX did not change generations during this interval. | Поток отправки ждал рабочий поток 9,22 с. За это время поколение FEX не сменилось. |
+| 405 | The full sample averaged 0.225 FPS. Eleven transitions without recorded pipeline work averaged 0.241 FPS. | На всём отрезке получили 0,225 FPS. На 11 переходах без зарегистрированной работы над конвейерами получили 0,241 FPS. |
+| 412 | Six of 16 visible changes took more than four seconds each. The sample averaged 0.267 FPS. | Шесть из 16 смен заняли больше четырёх секунд каждая. Средняя частота на участке составила 0,267 FPS. |
+| 418 | The interior appeared after missing street geometry. Seven guest breakpoints were recorded. | После пропадания части уличной геометрии появился интерьер. В гостевом коде семь раз сработал INT3. |
+| 424 | GPU recovery preceded the memory termination by about 125 seconds. Eight changes took 32.90 seconds on the verified interval. | Между восстановлением GPU и завершением по памяти прошло около 125 с. На проверенном участке восемь смен заняли 32,90 с. |
+| 430 | The car dialogue ran at 0.763 FPS. FEX kept the same generation throughout the interval. | Диалог в машине шёл с частотой 0,763 FPS. За этот отрезок FEX ни разу не сменил поколение. |
+| 436 | The car dialogue reached 0.941 FPS. The log recorded 36,794 draws and no skips in this interval. | В диалоге в машине получили 0,941 FPS. На этом отрезке журнал зафиксировал 36 794 отрисовки без пропусков. |
+| 439 | The player walked and turned the camera indoors. Jetsam ended the run before five minutes of control. | В помещении удалось пройти несколько шагов и повернуть камеру. До пяти минут управления iPadOS завершила игру по лимиту памяти. |
+
+**439 · FAUST-001.** The experimental profile requested half scale, disabled ray tracing effects and set a 256 px cap for eligible streamed textures. The filter matched zero textures. The courtyard still showed gaps in the ground. The next test will trace which active textures the filter excludes.
+
+**439 · FAUST-001.** В экспериментальном профиле задали масштаб ½, отключили эффекты трассировки лучей и ограничили подходящие потоковые текстуры до 256 пикселей. Под фильтр не попала ни одна текстура. Во дворе оставались провалы в покрытии. Следующий тест покажет, почему фильтр пропускает активные текстуры.
+
+[Measurements / Замеры](MEASUREMENTS.md#metal-439) · [CSV](../data/madeira.csv)

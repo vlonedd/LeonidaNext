@@ -1053,3 +1053,43 @@ build,device,window,metric,value,unit,scope
 355,iPad Pro M5,gpu_completion_records,recorded,1536,records,Reported callbacks including 36 after the closed interval
 355,iPad Pro M5,gpu_completion_records,closed,1500,records,Closed through frame 12204
 355,iPad Pro M5,gpu_completion_records,pending,1,buffers,Outstanding at end of observation
+364,iPad Pro M5,11267-11268,process_time_seconds,10.64,s,Reported interval duration
+405,iPad Pro M5,sample,visible_changes,17,changes,Selected 3D interval
+405,iPad Pro M5,sample,visible_fps,0.225,Hz,Rounded rate for this sample only
+412,iPad Pro M5,11061-11077,visible_changes,16,changes,Selected 3D interval
+412,iPad Pro M5,11061-11077,process_time_seconds,59.96,s,Reported interval duration
+412,iPad Pro M5,11061-11077,visible_fps,0.267,Hz,Rounded rate for this sample only
+424,iPad Pro M5,10538-10546,visible_changes,8,changes,Selected 3D interval
+424,iPad Pro M5,10538-10546,process_time_seconds,32.9,s,Reported interval duration
+424,iPad Pro M5,10538-10546,visible_fps,0.243,Hz,Rounded rate for this sample only
+430,iPad Pro M5,10962-10984,visible_changes,22,changes,Selected 3D interval
+430,iPad Pro M5,10962-10984,process_time_seconds,28.817,s,Reported interval duration
+430,iPad Pro M5,10962-10984,visible_fps,0.763,Hz,Rounded rate for this sample only
+436,iPad Pro M5,9635-9646,visible_changes,11,changes,Selected 3D interval
+436,iPad Pro M5,9635-9646,process_time_seconds,11.69,s,Reported interval duration
+436,iPad Pro M5,9635-9646,visible_fps,0.941,Hz,Rounded rate for this sample only
+439,iPad Pro M5,9503-9506,visible_changes,3,changes,Selected 3D interval
+439,iPad Pro M5,9503-9506,visible_fps,0.79,Hz,Rounded rate for this sample only
+439,iPad Pro M5,9516-9523,visible_changes,7,changes,Selected 3D interval
+439,iPad Pro M5,9516-9523,visible_fps,0.76,Hz,Rounded rate for this sample only
+364,iPad Pro M5,11267-11268,sender_wait,9.22,s,Included in the 10.64 s interval
+424,iPad Pro M5,fast_task_samples,sampled_peak_mib,12283.16,MiB,Fast sample before termination
+430,iPad Pro M5,10962-10984,guest_time_seconds,28.809,s,Game clock
+430,iPad Pro M5,10962-10984,visible_rate_low,0.753,Hz,USB lower bound
+430,iPad Pro M5,10962-10984,visible_rate_high,0.779,Hz,USB upper bound
+430,iPad Pro M5,10962-10984,jit_generations,0,changes,FEX generation changes
+436,iPad Pro M5,9635-9646,visible_rate_low,0.922,Hz,USB lower bound
+436,iPad Pro M5,9635-9646,draws,36794,draws,Guest summary
+436,iPad Pro M5,9635-9646,skipped,0,draws,Reported skips
+436,iPad Pro M5,observed_run,ledger_peak_mib,12117.34,MiB,Process peak counter
+436,iPad Pro M5,termination,jetsam,1,event,MEMORY_HIGHWATER
+439,iPad Pro M5,observed_run,ledger_peak_mib,12288,MiB,Process peak counter
+439,iPad Pro M5,termination,jetsam,1,event,Process memory limit
+439,iPad Pro M5,last_sample,last_sample_room_mib,23.86,MiB,Last sample only. Not the peak.
+439,iPad Pro M5,final_half_second,footprint_growth,240.52,MiB,Increase during the last half second
+439,iPad Pro M5,dxgi,samples,83,samples,Reported graphics budget
+439,iPad Pro M5,dxgi,min_budget,768,MiB,Graphics budget only
+439,iPad Pro M5,dxgi,max_budget,3354,MiB,Graphics budget only
+439,iPad Pro M5,observed_run,texture_cap_hits,0,textures,256 px filter only
+439,iPad Pro M5,indoor_input,movement_confirmed,1,boolean,Manual input and captures
+439,iPad Pro M5,indoor_input,camera_confirmed,1,boolean,Manual input and captures

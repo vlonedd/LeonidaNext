@@ -670,3 +670,40 @@ The FEX sample at 12146–12193 covered 88.36% of the counter range. All 2,534,6
 Выборка FEX на 12146–12193 покрыла 88,36% диапазона счётчика. Все 2 534 640 первичных поисков обращались к файлу кэша. В среднем 53,7 из 71,7 мкс прошли внутри файлового вызова с учётом вытеснения потока. Пересекающиеся интервалы рабочих потоков нельзя прибавлять ко времени кадра. Полное воспроизведение кадра и выигрыш от изменения пути чтения пока не подтверждены.
 
 [CSV](../data/madeira.csv) · [Build history / История сборок](BUILDS.md#through-355)
+
+<a name="metal-439"></a>
+## 364–439 · Timing and player input / Время кадра и управление
+
+| Build | Frames | Changes | Seconds | FPS | Check / Проверка |
+| --- | --- | ---: | ---: | ---: | --- |
+| 405 | — | 17 | — | 0.225 | 17 visible changes / 17 смен изображения |
+| 412 | 11061–11077 | 16 | 59.96 | 0.267 | Six intervals exceeded 4 s / Шесть интервалов дольше 4 с |
+| 424 | 10538–10546 | 8 | 32.90 | 0.243 | USB agreed on each interval / Каждый интервал согласуется с USB |
+| 430 | 10962–10984 | 22 | 28.817 | 0.763 | Car dialogue, USB 0.753–0.779 FPS / Диалог в машине, по USB 0,753–0,779 FPS |
+| 436 | 9635–9646 | 11 | 11.69 | 0.941 | USB lower bound 0.922 FPS / Нижняя граница по USB 0,922 FPS |
+| 439 | 9503–9506 | 3 | — | 0.79 | First short sample / Первый короткий отрезок |
+| 439 | 9516–9523 | 7 | — | 0.76 | Second short sample / Второй короткий отрезок |
+
+**Timing.** We count visible scene changes. A dash means the report did not give a value. In 430 the game clock gave 28.809 s against 28.817 s on the process clock. In 436 both clocks gave 0.941 FPS. Camera angles and sample lengths differ, so these runs cannot isolate the effect of faster memory copies. We excluded 0.324 FPS in 424 and 1.003 FPS in 439 because USB timing disagreed.
+
+**Время кадра.** Считаем видимые смены изображения. Прочерк означает, что в отчёте нет значения. В 430 игровые часы показали 28,809 с, часы процесса — 28,817 с. В 436 по обоим источникам получили 0,941 FPS. Ракурсы и длина отрезков различались, поэтому вклад ускоренного копирования отдельно не установлен. Из-за расхождения с USB исключили 0,324 FPS в 424 и 1,003 FPS в 439.
+
+### 439 · FAUST-001
+
+**Control.** The player confirmed walking and turning the camera. Captures showed stick deflection, a change in character position and a new camera angle indoors. Neither FPS sample measures the entire period of manual input. Outdoor traversal and five minutes of continuous control remain unverified.
+
+**Управление.** Игрок подтвердил движение и поворот камеры. На снимках видны отклонение стика, смена положения персонажа и ракурса в помещении. Ни один замер FPS не охватывает весь период ручного управления. Выход на улицу под управлением игрока и пять минут непрерывной игры ещё не подтверждены.
+
+| Metric / Показатель | Result / Результат |
+| --- | ---: |
+| Process peak / Пик процесса | 12 288 MiB |
+| Last sampled headroom / Запас в последнем замере | 23.86 MiB |
+| Growth in final 0.5 s / Рост за последние 0,5 с | 240.52 MiB |
+| DXGI budget across 83 samples / Бюджет DXGI по 83 замерам | 768–3 354 MiB |
+| Textures reduced by the 256 px filter / Текстур уменьшено фильтром 256 пикселей | 0 |
+
+The peak and last sample came from different counters. Both system reports attributed termination to the process memory limit. The graphics budget stayed below 10 GiB. Resource sharing was active, with 271 texture and 127 buffer placements and no refusals through step 63.
+
+Пик и последний замер получены из разных счётчиков. Оба системных отчёта подтвердили завершение по лимиту памяти процесса. Графический бюджет оставался ниже 10 ГиБ. Совместное использование памяти работало. К шагу 63 удалось разместить 271 текстуру и 127 буферов без отказов.
+
+[CSV](../data/madeira.csv) · [Build history / История сборок](BUILDS.md#through-439)
