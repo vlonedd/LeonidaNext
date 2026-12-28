@@ -2,7 +2,12 @@
 
 # LeonidaNext — GTA 6 on iPad Pro M5
 
-**Build 439 · 28 Dec 2026**　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
+> [!IMPORTANT]
+> **Project closed indefinitely · 28 Dec 2026**
+>
+> Development of LeonidaNext has stopped. There is no scheduled return. Build notes, measurements and screenshots remain available. Thank you to everyone who followed the project and helped with testing.
+
+[Final BareMetalVI notes · BM-010–013](docs/BUILDS.md#baremetalvi)　 / 　[**Interactive site ↗**](https://vlonedd.github.io/LeonidaNext/)　 / 　[Русский](README.ru.md)
 
 **Build 439 confirmed player movement and camera control on iPad Pro M5.** The player walked a few steps and turned the camera in a room with bunk beds. iPadOS ended the run at the **12,288 MiB** process limit before five minutes of control elapsed. Free roaming outdoors remains unverified.
 
@@ -15,7 +20,7 @@
 | 439 | 9503–9506 | 3 | — | 0.79 | First short sample |
 | 439 | 9516–9523 | 7 | — | 0.76 | Second short sample |
 
-Build 436 reached **0.941 FPS** over 11.69 seconds. The two samples from 439 cover different parts of the 3D scene. We did not measure a separate frame rate during player input. The next test is five minutes of uninterrupted control.
+Build 436 reached **0.941 FPS** over 11.69 seconds. The two samples from 439 cover different parts of the 3D scene. We did not measure a separate frame rate during player input.
 
 [Build history](docs/BUILDS.md#through-439) · [Measurements and limits](docs/MEASUREMENTS.md#metal-439) · [CSV data](data/madeira.csv)
 
@@ -133,7 +138,7 @@ In one shot of the palms, two visible frame changes took **14.32 seconds**. Obta
 
 Across two frame intervals without new pipeline compilation, build 160 spent **22.41 s obtaining ready commands**. Recorded GPU spans totalled 299 ms. These spans can overlap and do not measure total GPU time.
 
-In a 15-second Time Profiler recording, about **45% of CPU samples** landed in a wait in `enter_jit` and **14%** in the FEX allocator lock. These percentages cover all threads. The next step is to identify which waits delayed the frame.
+In a 15-second Time Profiler recording, about **45% of CPU samples** landed in a wait in `enter_jit` and **14%** in the FEX allocator lock. These percentages cover all threads. Which waits delayed the frame remains unresolved.
 
 </details>
 

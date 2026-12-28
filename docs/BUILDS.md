@@ -312,8 +312,24 @@ Build 178 restored the heap settings from 176. Frame 17138 showed the steering w
 | 436 | The car dialogue reached 0.941 FPS. The log recorded 36,794 draws and no skips in this interval. | В диалоге в машине получили 0,941 FPS. На этом отрезке журнал зафиксировал 36 794 отрисовки без пропусков. |
 | 439 | The player walked and turned the camera indoors. Jetsam ended the run before five minutes of control. | В помещении удалось пройти несколько шагов и повернуть камеру. До пяти минут управления iPadOS завершила игру по лимиту памяти. |
 
-**439 · FAUST-001.** The experimental profile requested half scale, disabled ray tracing effects and set a 256 px cap for eligible streamed textures. The filter matched zero textures. The courtyard still showed gaps in the ground. The next test will trace which active textures the filter excludes.
+**439 · FAUST-001.** The experimental profile requested half scale, disabled ray tracing effects and set a 256 px cap for eligible streamed textures. The filter matched zero textures. The courtyard still showed gaps in the ground. The reason the filter missed active textures remains unresolved.
 
-**439 · FAUST-001.** В экспериментальном профиле задали масштаб ½, отключили эффекты трассировки лучей и ограничили подходящие потоковые текстуры до 256 пикселей. Под фильтр не попала ни одна текстура. Во дворе оставались провалы в покрытии. Следующий тест покажет, почему фильтр пропускает активные текстуры.
+**439 · FAUST-001.** В экспериментальном профиле задали масштаб ½, отключили эффекты трассировки лучей и ограничили подходящие потоковые текстуры до 256 пикселей. Под фильтр не попала ни одна текстура. Во дворе оставались провалы в покрытии. Причину пропуска активных текстур установить не удалось.
 
 [Measurements / Замеры](MEASUREMENTS.md#metal-439) · [CSV](../data/madeira.csv)
+
+<a id="baremetalvi"></a>
+
+## BareMetalVI · 28 Dec 2026
+
+**LeonidaNext is closed indefinitely.** The following results cover a separate experiment on iPad Pro M5. Indoor movement and camera control were confirmed in the earlier Madeira build 439.
+
+- **BM-010** reached a recorded peak of 12,268 MiB during loading. The system confirmed termination at the process memory limit. Only a loading or black screen was reported.
+- **BM-012** crashed after 119.4 seconds with `EXC_BAD_ACCESS` (`SIGSEGV`). The last capture was black. Metal reported memory pressure despite about 5.2 GiB of process headroom. The cause of the crash remains unresolved.
+- **BM-013** enabled prewarming of recorded graphics pipelines and lowered the system wired-memory threshold for texture reclamation from 8 to 7 GiB. Eighteen checks passed on Mac. No M5 result was confirmed before closure.
+
+**Проект LeonidaNext закрыт на неопределённый срок.** Ниже приведены результаты отдельного эксперимента на iPad Pro M5. Управление персонажем и камерой в помещении удалось подтвердить в сборке 439 на Madeira.
+
+- **BM-010** во время загрузки достигла зарегистрированного пика в 12 268 МиБ. Система подтвердила завершение по лимиту памяти процесса. На экране видели только загрузку или чёрный фон.
+- **BM-012** завершилась через 119,4 секунды с ошибкой `EXC_BAD_ACCESS` (`SIGSEGV`). Последний снимок был чёрным. Metal сообщил о нехватке памяти при запасе процесса около 5,2 ГиБ. Причина сбоя осталась неустановленной.
+- **BM-013** включила прогрев записанных графических конвейеров. Порог системной wired-памяти для начала освобождения текстур снизили с 8 до 7 ГиБ. На Mac прошли 18 проверок. К моменту закрытия подтверждённых результатов на M5 не было.
